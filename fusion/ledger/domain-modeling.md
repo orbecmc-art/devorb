@@ -27,6 +27,7 @@ O caso que justifica a regra própria é o caso realista da Task 9, como o plano
 | `Connects to` | DevOrb. `devorb:improve-architecture` como quem também nomeia conceitos vem de `improve-codebase-architecture`, que chama `domain-modeling` no Matt |
 | `references/GLOSSARY-FORMAT.md` | Matt, quase inteiro. "Não o que faz" ganhou "nem como o código guarda" |
 | `references/ADR-FORMAT.md` | Matt. A lista das três perguntas saiu e aponta para `SKILL.md`; ficou a explicação de cada uma. "Marcar a antiga como `superseded by ADR-NNNN`" é do DevOrb |
+| `references/GLOSSARY-FORMAT.md`: outros termos do glossário em negrito dentro de uma definição, com os exemplos de Invoice e Customer reescritos (ciclo 2026-11) | Matt (`GLOSSARY-FORMAT.md` em `255351f`), texto adaptado (MIT) |
 
 ## Conflitos resolvidos
 
@@ -71,6 +72,7 @@ Opus 5.5, nível leve, comparado com o Matt. `fusion/results/2026-11-11-domain-m
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/domain-modeling/agents/openai.yaml` | recusado | metadado de outra ferramenta
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/setup-matt-pocock-skills/domain.md` | adotado | só três ideias: arquivo ausente não se relata nem se cria antes, usar o vocabulário do glossário e apontar conflito com ADR em vez de sobrescrever
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/setup-matt-pocock-skills/domain.md` | recusado | lista do que ler antes de explorar, já coberta nas skills que consomem o glossário, e formato de citação de conflito
+- `mattpocock-skills@255351f0a1d3a3a1b6fcf87200c1110f5e8c5777:skills/engineering/domain-modeling/GLOSSARY-FORMAT.md` | adotado | marcar em negrito os outros termos do glossário dentro de uma definição, para o leitor ver qual palavra é termo definido e como os dois se ligam
 
 ## Revisões
 
