@@ -54,6 +54,8 @@ A skill foi escrita sem abrir `evals/ui-review-*`, `evals-reserved/` nem `fusion
 | `overflow-wrap`: `anywhere` em dados, `break-word` em títulos | Conflito da Task D5 (Emil pede `anywhere`; gstack e o piso pedem `break-word` em títulos) |
 | `references/critique.md`, `## Tells of a generated page`: os 7 sinais, cada um com o que se vê no print e o que entra no lugar; régua de `finish` (10 é nenhum sinal; com um ou mais, 7 ou menos) e de `visual-moment` (ícone no lugar de UI real ou "Feature 1/2/3" como momento, 5 ou menos) | DevOrb: nossos estudos A e B (`docs/specs/2026-11-18-referencias/study-A.md`, "What separates these from AI-generated pages"; `study-B.md`, "Craft vs AI pages"), sínteses e palavras nossas, sem texto de site. O que entra no lugar cita os ids do cardápio da Task 7 e os checks `display-weight` e `accent-count` da Task 5 |
 | Autorizado é a exceção que `DESIGN.md` ou o contrato nomeia para esta página; token que só existe na tabela não autoriza, e um token usado como sinal continua sinal | DevOrb, decisão do controlador na Task 8 da Fase 2, para a regra de valores autorizados não anular os sinais |
+| `references/a11y.md`, linha 2.4.3: diálogo modal recebe o foco ao abrir, segura o Tab dentro dele e devolve o foco ao gatilho ao fechar; medida por `document.activeElement` em três momentos (ciclo 2026-11) | UI UX Pro Max (`ux-guidelines.csv` em `968fb31`), só ideia. Nota própria: "Ao abrir uma janela modal, o foco entra nela, fica preso ali enquanto ela está aberta e, ao fechar, volta para o controle que a abriu." A medida é do DevOrb |
+| `references/a11y.md`, linha 3.3.7: envio recusado volta com os valores digitados; medida com um campo inválido entre válidos (ciclo 2026-11) | UI UX Pro Max (`ux-guidelines.csv` em `968fb31`), só ideia. Nota própria: "Depois de um envio recusado, o formulário volta com tudo o que a pessoa digitou, e só o campo errado pede correção." A exceção da senha vem da mesma linha da fonte; a medida é do DevOrb |
 
 ## Conflitos resolvidos
 
@@ -249,3 +251,9 @@ Plano de regras de cor e referências, 2026-11-19, Opus 5.5, 2 rodadas, `--arms 
 - `genjutsu@5e00595ab7495d6bb966639f2f5ff1dbee364389:skills/_jutsu/desktop-principles/references/keyboard-patterns.md` | recusado | tabelas de atalhos canônicos, acordes, descoberta
 - `reanimate@3f7a55a2986a84ca2173e86ee9127eefe31d046d:skills/reanimate/references/capture.md` | adotado | ler duração, atraso e curva reais com `document.getAnimations()`
 - `reanimate@3f7a55a2986a84ca2173e86ee9127eefe31d046d:skills/reanimate/references/capture.md` | recusado | captura de quadros, clonagem, scripts e WebGL
+- `ui-ux-pro-max@968fb3156775cd86f2b2be8652fa25971b9ecacd:src/ui-ux-pro-max/data/ux-guidelines.csv` | adotado | foco em diálogo modal na linha 2.4.3 e valores mantidos depois de envio recusado na linha 3.3.7 de `references/a11y.md`
+- `ui-ux-pro-max@968fb3156775cd86f2b2be8652fa25971b9ecacd:src/ui-ux-pro-max/data/ux-guidelines.csv` | recusado | linhas de mapas e regras de comportamento sem critério WCAG, sem cenário
+- `gstack@d4f6d47c0ebf6384ec1705e3a94613b539fa12e4:design-review/sections/craft-audit.md.tmpl` | recusado | pasta temporária e comandos da ferramenta da fonte
+- `impeccable@89dd7ea1627fa5a68fc528212293fa9e46ee8972:skill/reference/audit.md` | recusado | instrução embutida recusada, com o texto só no rascunho do ciclo 2026-11 (gravar o relatório por comando da fonte)
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/break-ui/SKILL.md` | recusado | troca de palavra, vírgula e receitas de correção: a skill relata e para
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/mobile-native/SKILL.md` | recusado | frase sobre `interactive-widget`, parte nunca usada

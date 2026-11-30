@@ -66,6 +66,7 @@ Opus 5.5, nível leve, 2 rodadas, comparado com o Matt. `fusion/results/2026-11-
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/prototype/UI.md` | adotado | base de `references/UI.md`: subformas A e B, variantes estruturalmente diferentes, `?variant=`, barra flutuante oculta em produção, anti-padrões
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/prototype/agents/openai.yaml` | recusado | metadado de outra ferramenta
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:docs/engineering/prototype.md` | adotado | só ideias, fora dos caminhos acompanhados: o nome `prototype/<name>` do branch e a skill errada quando o que construir já está decidido
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/prototype/SKILL.md` | recusado | descrição e exceções de valores de movimento, nunca usadas; o critério de pronto que põe o vencedor em produção contraria a regra própria 1
 
 ## Revisões
 

@@ -10,15 +10,16 @@ A 60Hz screen gives each frame about 16.7ms; a 120Hz phone gives about 8ms. Desi
 
 | Cost | Properties | Use |
 |---|---|---|
-| Cheapest (compositor) | `transform`, `opacity`; in current engines also `filter`, `clip-path` | Default |
+| Cheapest (compositor) | `transform`, `opacity` | Default |
+| Compositor in some engines only | `filter`, `clip-path` | Measure in every engine the project supports |
 | Repaint each frame | `box-shadow`, `border-radius`, `color` | Short, small elements only |
 | Layout, paint and composite | `width`, `height`, `top`, `left`, `margin`, `padding`, `border-width` | Avoid |
 
-Swaps: grow with `scale()` instead of size; move with `translate()` (a percentage is a fraction of the element's own box) instead of `top`, `left` or `margin`; fade with `opacity` instead of toggling `display` or `visibility`; animate `filter: drop-shadow()` instead of `box-shadow`. A layout property also pushes its neighbours every frame: a sidebar animating `margin` re-lays out the whole page.
+Swaps: grow with `scale()` instead of size; move with `translate()` (a percentage is a fraction of the element's own box) instead of `top`, `left` or `margin`; fade with `opacity` instead of toggling `display` or `visibility`, and end a fade-out at `visibility: hidden`, because an element at `opacity: 0` still takes clicks and focus; animate `filter: drop-shadow()` instead of `box-shadow` only after measuring outside Chromium, where the filter may repaint. A layout property also pushes its neighbours every frame: a sidebar animating `margin` re-lays out the whole page.
 
 ## Where it runs
 
-- CSS transitions, keyframes and `element.animate()` can run off the main thread, so they stay smooth while the page fetches, hydrates or navigates.
+- CSS transitions, keyframes and `element.animate()` leave the main thread only while they animate `transform` or `opacity`: there they stay smooth while the page fetches, hydrates or navigates. On any other property they stall with the page.
 - A `requestAnimationFrame` loop always runs on the main thread and drops frames when it is busy. Use CSS or WAAPI for motion that plays during loading or route changes.
 - In Motion, `transform`, `opacity`, `filter` and `clip-path` can be accelerated. `onUpdate`, layout animations, SVG and values set every frame fall back to the main thread.
 

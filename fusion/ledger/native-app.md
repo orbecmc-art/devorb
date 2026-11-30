@@ -126,6 +126,15 @@ Nenhuma regra do dono nova nesta skill. As decisões acima vêm da spec e da Tas
 - `genjutsu@5e00595:skills/_jutsu/compose-motion/references/recomposition-and-anim.md` | adotado em parte | três notas de desempenho; o resto é de `motion`
 - `genjutsu@5e00595:skills/_jutsu/compose-multiplatform/references/cmp-platform-quirks.md` | adotado em parte | Material 3 estranho no iOS; recusado no resto
 - `emil-skills@715c180:skills/animate-expo/SKILL.md` | adotado em parte | transições, sheets e abas nativas, `npx expo install`, sensação só em build de release; recusado no bloco de resposta fixa e nos valores
+- `emil-skills@cdc447a:skills/animate-expo/SKILL.md` | adotado em parte | mola só quando o dedo move o elemento, em `motion/references/native.md`; recusado no resto (ledger de `motion`)
+- `genjutsu@a22540b:skills/_jutsu/mobile-principles/SKILL.md` | recusado | manter o gesto de voltar e declarar o custo de trocar a pilha: a skill já proíbe esconder o header e desenhar o voltar à mão, e o detalhe em sheet é rota da pilha
+- `expo-skills@8f2b6c0:plugins/expo/skills/expo-data-fetching/SKILL.md` | recusado | descrição reescrita; instrução embutida recusada, com o texto só no rascunho do ciclo 2026-11 (parágrafo de feedback)
+- `expo-skills@8f2b6c0:plugins/expo/skills/expo-design-system/SKILL.md` | recusado | descrição reescrita; instrução embutida recusada, com o texto só no rascunho do ciclo 2026-11 (parágrafo de feedback)
+- `expo-skills@8f2b6c0:plugins/expo/skills/expo-native-ui/SKILL.md` | recusado | passos do Expo Go pelo CLI de agente da fonte; instrução embutida recusada, com o texto só no rascunho do ciclo 2026-11 (parágrafo de feedback)
+- `expo-skills@8f2b6c0:plugins/expo/skills/expo-overview/SKILL.md` | recusado | scaffold e versão pelo CLI de agente, já cobertos; instrução embutida recusada, com o texto só no rascunho do ciclo 2026-11 (rodar tudo pelo CLI de agente, configurar agente, instalação que liga skills de pacotes, feedback)
+- `android-skills@7f7b217:jetpack-compose/adaptive/SKILL.md` | recusado | data e palavras-chave do frontmatter
+- `android-skills@7f7b217:security/android-intent-security/SKILL.md` | recusado | cerca de código do molde de relatório e data
+- `android-skills@7f7b217:security/android-permissions-security/SKILL.md` | recusado | data do frontmatter
 
 ## Resultados
 

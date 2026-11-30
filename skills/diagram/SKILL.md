@@ -77,11 +77,11 @@ When the SVG is placed inline in a page, give it a `min-width` equal to the view
 
 In Mermaid, add `accTitle:` and `accDescr:` lines with the same content.
 
-Animate only when the user asks. The static file must already show the whole diagram, with every node and label visible without script; motion only reveals it in order, and a user who set `prefers-reduced-motion: reduce` gets the complete static frame with no playback.
+Animate only when the user asks. The static file must already show the whole diagram, with every node and label visible without script, hover or click, since an exported, printed or embedded copy is that frame alone; motion only reveals it in order, and a user who set `prefers-reduced-motion: reduce` gets the complete static frame with no playback.
 
 ## Finish
 
-Check the file parses (`xmllint --noout <file>` when present) and that `role="img"` and `<title` are in it. Reply with the path, the type, and anything the budget cut or the plan assumed.
+Check the file parses (`xmllint --noout <file>` when present) and that `role="img"` and `<title` are in it. Then render it and look at the image at full size: text that is cut or sits over other text, a line running through an unrelated box, or anything outside the frame is fixed by rearranging. With no way to render, say in the reply that nobody saw the image. Reply with the path, the type, and anything the budget cut or the plan assumed.
 
 ## Connects to
 

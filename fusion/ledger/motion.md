@@ -65,6 +65,9 @@ A skill foi escrita sem abrir `evals/motion-*`, `evals-reserved/` nem `fusion/re
 | `references/shaders.md` | `paper-shaders` (`README.md`: textura de fundo, fixar a versão por quebra em `0.0.x`; `CHANGELOG.md`: troca para WebGL2 na 0.0.46, props que mudam de nome). Ignorar reduced motion, erro sem captura sem WebGL2 e `minPixelRatio` vêm do texto da Task D4: não estão no README nem no CHANGELOG lidos. A checagem de `webgl2` antes de montar e o motivo de uma instância por vista (limite de contextos) são meus |
 | `references/dial.md` (Fase 2, Task 10) | Tabela dos três níveis e números de referência: Pilar 4 da spec da Fase 1 (`docs/specs/2026-11-17-design-quality-design.md`), cujos números são escritos com palavras próprias a partir das regras públicas do transitions.dev, só a ideia. Faixas por nível: estudo próprio, sem cabeça, de cinco sites de referência (`tools/motion-study.mjs`, sites da Call 2 da spec da Fase 2); entram só números medidos e descrições nossas, sem nome de site. Registry de React Bits e transitions.dev: Pilar 4 da Fase 1 |
 | `references/three.md` | three.js (`docs/llms.txt`: `WebGLRenderer` padrão, `WebGPURenderer` com `init()` para TSL), genjutsu (`threejs-r3f`: CSS para inclinar, Canvas 2D, `dpr={[1, 2]}`, `Suspense`, `frameloop="demand"`, sem `setState` em `useFrame`, instâncias, Draco e KTX2, versão de Fiber por React) e Monich (`performance.md`: import dinâmico, `dispose()`). Pôster nos três casos é do plano |
+| `references/performance.md`, "Which properties": `filter` e `clip-path` em faixa própria, medida por motor; fade que termina em `visibility: hidden`; `drop-shadow` no lugar de `box-shadow` só depois de medir fora do Chromium (ciclo 2026-11) | Emil (`animation-performance` em `cdc447a`), só ideias. Notas próprias: "Só `transform` e `opacity` têm custo de compositor garantido; `filter` (com `drop-shadow`) e `clip-path` dependem do motor, e a troca de sombra pede medição fora do Chromium." e "Quem some só por `opacity` continua clicável e focável; terminado o fade, o elemento sai da interação com `visibility: hidden`." |
+| `references/performance.md`, "Where it runs", e passo 2 do `SKILL.md`: CSS só sai da thread principal em `transform` e `opacity` (ciclo 2026-11) | Emil (`animate` em `cdc447a`, repetido em `emil-design-eng`), só ideia. Nota própria: "Animação em CSS só escapa da thread principal quando mexe em `transform` ou `opacity`; nas outras propriedades ela trava junto com a página." |
+| `references/native.md`, "Spring or timing": mola só quando o dedo move o elemento; pressionar e segurar usam curva com duração (ciclo 2026-11) | Emil (`animate-expo` em `cdc447a`), só ideia. Nota própria: "Em tela de app, a mola fica para arrasto, arremesso e soltura; o retorno de pressionar é troca de estado e usa curva com duração." Acaba o desencontro com `gestures.md`, onde segurar é linear |
 
 ## Conflitos resolvidos
 
@@ -103,6 +106,7 @@ Nenhuma. As candidatas da spec ("O foco usa `outline`", e `animation-timeline` e
 - **Impeccable:** o resto de `audit` (notas de 0 a 4, outros eixos), que é de `ui-review`.
 - **three.js:** o import map por CDN com "sempre a mais nova", o guia de TSL e de materiais por nós.
 - **Plano, Fora:** `will-change` preventivo, animar blur em tela cheia, geração de vídeo.
+- **Saiu no ciclo 2026-11, por correção do Emil (`cdc447a`):** `filter` e `clip-path` na faixa mais barata "nos motores atuais"; CSS fora da thread principal sem dizer em quais propriedades; mola para pressionar e segurar em `references/native.md`.
 
 ## Revisões
 
@@ -201,3 +205,14 @@ Opus 5.5, nível leve. Braço: sem plugin. `fusion/results/2026-11-13-motion*.md
 - `impeccable@cf7ea4a8fe56f3e186e9ffaca3124937e36e6430:skill/reference/audit.md` | recusado | o resto da auditoria (é de `ui-review`)
 - `three.js@0a980dcf032223a274fcdd60ab56330f1321cca0:docs/llms.txt` | adotado | `WebGLRenderer` padrão, `WebGPURenderer` só para TSL ou compute, com `await renderer.init()`
 - `three.js@0a980dcf032223a274fcdd60ab56330f1321cca0:docs/llms.txt` | recusado | import map por CDN com a versão mais nova (conflito), TSL e materiais por nós
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/animation-performance/SKILL.md` | adotado | `filter` e `clip-path` saem da faixa garantida do compositor, `drop-shadow` só depois de medir fora do Chromium, fade termina em `visibility: hidden`
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/animation-performance/SKILL.md` | recusado | descrição e parágrafo de padding contra scale, partes nunca usadas
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/animate/SKILL.md` | adotado | CSS só sai da thread principal em `transform` e `opacity`
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/animate/SKILL.md` | recusado | ponteiro para skill irmã e trecho de reduced motion que a skill não tem
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/animate-expo/SKILL.md` | adotado | mola só quando o dedo move o elemento, em `references/native.md`
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/animate-expo/SKILL.md` | recusado | razão do `Animated` reescrita e namespace de Haptics, detalhe de API
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/apple-design/SKILL.md` | recusado | linha de estrobo removida, parte nunca usada
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/choreograph/SKILL.md` | recusado | descrição, explicação do modo sync, agrupamento por título e linha removida, sem mudança de regra
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/emil-design-eng/SKILL.md` | recusado | descrição, exemplo de `useSpring` e trecho de keyframes; a correção do compositor já entrou por `animate`
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/gestures/SKILL.md` | recusado | descrição e acabamento por transição CSS em gaveta de biblioteca: as regras daqui são de gesto feito à mão
+- `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/remove-animations/SKILL.md` | recusado | redação do critério de pronto, já pedido a cada remoção

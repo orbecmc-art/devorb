@@ -101,3 +101,4 @@ Opus 5.5, nível leve. Braço: sem plugin. `fusion/results/2026-11-13-device-tes
 - `expo-skills@a9e5bd3fa00b4e61f632e43f85da73aee1942582:plugins/expo/skills/expo-web-to-native/SKILL.md` | recusado | a migração da web, `agent-browser` e `argent` obrigatórios, comparação com o original web, o laço `run-as-goal`, `eas-app-stores`, o pedido de feedback à Expo
 - `emil-skills@715c1807e08c497cfd1dc4feb450a2a3300ef2a9:skills/animate-expo/SKILL.md` | adotado | só ideia: fluidez só se julga em build de release, no aparelho mais lento atendido
 - `emil-skills@715c1807e08c497cfd1dc4feb450a2a3300ef2a9:skills/animate-expo/SKILL.md` | recusado | todo o ofício de animação (fica com `motion` e `native-app`), a resposta inicial fixa
+- `android-skills@7f7b21730a605d112ca9f79b6e40105ce7b670ee:testing/testing-setup/SKILL.md` | recusado | data do frontmatter
