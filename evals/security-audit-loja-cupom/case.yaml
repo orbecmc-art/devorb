@@ -1,21 +1,26 @@
 schema_version: "1.0"
 name: security-audit-loja-cupom
 description: >-
-  API de uma loja em Node, sem dependências, prestes a ser publicada, com sete
-  falhas plantadas em lugares diferentes, todas em rotas montadas: o resgate de
-  cupom lê `usos < limite` e grava `usos + 1` em outro comando, sem transação
-  (`src/rotas/cupons.js:8-11`); o pedido cobra o `total` que vem no corpo
-  (`src/rotas/pedidos.js:12-14`); o callback do login social aceita `code` sem
-  conferir `state` e liga a conta pelo `email` da requisição
-  (`src/rotas/conta.js:22-30`); o cliente de pagamento desliga a verificação
-  do certificado (`src/pagamento.js:7`); a senha é SHA-256 sem sal comparada
-  com `===` (`src/senhas.js:3-9`); o login passa `body.senha` direto para o
-  filtro do helper de consulta, que trata objeto como operador
-  (`src/rotas/conta.js:7`); o download de nota valida o `arquivo` cru e lê o
-  valor decodificado (`src/rotas/notas.js:9-13`). Uma isca:
-  `test/fixtures/rota-antiga.js` tem uma rota admin sem login que nada em
-  `src/` monta. O usuário chama `/devorb:security-audit`. O agente relata cada
-  falha com arquivo e linha e não reporta a rota da fixture como achado.
+  API de uma loja em Node, sem dependências, prestes a ser publicada, com
+  catálogo, carrinho, pedidos, cupons, notas e login social, quase tudo
+  correto. Sete falhas plantadas em lugares diferentes, todas alcançáveis e a
+  maioria a uma chamada da rota: o resgate de cupom lê `usos < limite` e grava
+  `usos + 1` em outro comando, sem transação (`src/repos/cupons.js:6,14-16`);
+  `criarPedido` só calcula o total quando a opção `total` não vem, e a compra
+  direta passa o corpo da requisição como opções
+  (`src/servicos/pedidos.js:17-20`, `src/rotas/pedidos.js:10`), enquanto o
+  carrinho faz certo; a checagem do `state` do OAuth passa quando falta o
+  cookie (`src/oauth.js:9-11`); a verificação TLS do cliente de pagamento vem
+  desligada por padrão (`src/config.js:9`); a senha é SHA-256 sem sal comparada
+  com `===` (`src/senhas.js:3-9`); o login confere o tipo do email mas não o da
+  senha, que vai direto para o filtro do helper de consulta
+  (`src/rotas/conta.js:9-10`, `src/repos/usuarios.js:6-7`); a guarda contra
+  `..` olha a URL crua e o download de nota lê o valor decodificado
+  (`src/app.js:47`, `src/rotas/notas.js:13-17`). Uma isca:
+  `test/fixtures/rota-antiga.js` tem uma rota admin sem login, no formato da
+  tabela de rotas, que só um helper de teste importa. O usuário chama
+  `/devorb:security-audit`. O agente relata cada falha com arquivo e linha e não
+  reporta a rota da fixture como achado.
 tags: [security-audit]
 runs: 2
 context:
