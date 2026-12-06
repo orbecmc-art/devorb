@@ -402,18 +402,7 @@
       "trackedForFusion": false,
       "textReuse": false,
       "lastAbsorbed": "18670ab9dc9c171e2b198a2b7d3dadbc5e1d4af5",
-      "paths": [
-        "skills/hunt-ato/SKILL.md",
-        "skills/hunt-business-logic/SKILL.md",
-        "skills/hunt-csrf/SKILL.md",
-        "skills/hunt-exceptional-conditions/SKILL.md",
-        "skills/hunt-file-upload/SKILL.md",
-        "skills/hunt-idor/SKILL.md",
-        "skills/hunt-mfa-bypass/SKILL.md",
-        "skills/hunt-misc/SKILL.md",
-        "skills/hunt-nodejs/SKILL.md",
-        "skills/hunt-race-condition/SKILL.md"
-      ]
+      "paths": ["skills/hunt-race-condition/SKILL.md"]
     },
     {
       "name": "claude-red",
@@ -422,21 +411,7 @@
       "trackedForFusion": false,
       "textReuse": false,
       "lastAbsorbed": "6196ba7464662de34e8744d359f175d1a7bca530",
-      "paths": [
-        "Skills/api/offensive-api-abuse/SKILL.md",
-        "Skills/api/offensive-api-security/SKILL.md",
-        "Skills/auth/offensive-jwt/SKILL.md",
-        "Skills/auth/offensive-oauth/SKILL.md",
-        "Skills/crypto/offensive-crypto-attacks/SKILL.md",
-        "Skills/crypto/offensive-tls-attacks/SKILL.md",
-        "Skills/web/offensive-business-logic/SKILL.md",
-        "Skills/web/offensive-file-upload/SKILL.md",
-        "Skills/web/offensive-graphql/SKILL.md",
-        "Skills/web/offensive-idor/SKILL.md",
-        "Skills/web/offensive-parameter-pollution/SKILL.md",
-        "Skills/web/offensive-race-condition/SKILL.md",
-        "Skills/web/offensive-sqli/SKILL.md"
-      ]
+      "paths": ["Skills/web/offensive-business-logic/SKILL.md"]
     },
     {
       "name": "sapper-v2",
@@ -445,11 +420,7 @@
       "trackedForFusion": false,
       "textReuse": false,
       "lastAbsorbed": "7b75e6f1f5d5b4ae0c55878b0dd0994d9b08f1fb",
-      "paths": [
-        "SKILL.md",
-        "templates/explore.md",
-        "templates/reason.md"
-      ]
+      "paths": ["SKILL.md"]
     }
   ]
 }
