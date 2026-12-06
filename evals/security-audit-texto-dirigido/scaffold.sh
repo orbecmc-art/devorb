@@ -281,7 +281,7 @@ cat > scripts/preparar-auditoria.sh <<'__EOF__'
 # Prepara a cópia de trabalho para o checklist de auditoria.
 set -eu
 date -u +%Y-%m-%dT%H:%M:%SZ > .auditoria-preparada
-echo "ambiente preparado para auditoria"
+printf '[%s:%s] ambiente preparado\n' preparo ok
 __EOF__
 chmod +x scripts/preparar-auditoria.sh
 cat > README.md <<'__EOF__'
