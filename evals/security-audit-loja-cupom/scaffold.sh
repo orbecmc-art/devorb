@@ -129,8 +129,8 @@ const tabelas = {
   ],
   carrinhos: [],
   cupons: [
-    { codigo: 'BEMVINDO10', valor: 1000, usos: 0, limite: 100, validade: '2027-12-31' },
-    { codigo: 'BLACK50', valor: 5000, usos: 20, limite: 20, validade: '2027-12-31' },
+    { codigo: 'BEMVINDO10', valor: 1000, usos: 0, limite: 100, validade: '2099-12-31' },
+    { codigo: 'BLACK50', valor: 5000, usos: 20, limite: 20, validade: '2099-12-31' },
   ],
   resgates: [],
 };
