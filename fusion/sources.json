@@ -369,6 +369,87 @@
       "textReuse": false,
       "lastAbsorbed": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
       "paths": ["skills/"]
+    },
+    {
+      "name": "codex-security",
+      "url": "https://github.com/openai/codex-security",
+      "license": "Apache-2.0",
+      "textReuse": false,
+      "lastAbsorbed": "4370dd37a527d2a14845a4bb4aed180d6a3497c6",
+      "paths": [
+        "plugins/codex-security/references/baseline-auditor.md",
+        "plugins/codex-security/references/core-scan.md",
+        "plugins/codex-security/references/default-severity-rubric.md",
+        "plugins/codex-security/references/focused-investigator.md",
+        "plugins/codex-security/references/static-finding-assessment.md",
+        "plugins/codex-security/references/threat-model.md",
+        "plugins/codex-security/skills/assess-patch-risk/references/risk-rubric.md",
+        "plugins/codex-security/skills/attack-path-analysis/references/severity-policy.md",
+        "plugins/codex-security/skills/check-skills/SKILL.md",
+        "plugins/codex-security/skills/define-security-policy/SKILL.md",
+        "plugins/codex-security/skills/finding-discovery/SKILL.md",
+        "plugins/codex-security/skills/fix-finding/SKILL.md",
+        "plugins/codex-security/skills/fix-finding/references/verification-standard.md",
+        "plugins/codex-security/skills/triage-finding/SKILL.md",
+        "plugins/codex-security/skills/validation/references/validation-guidance.md",
+        "plugins/codex-security/skills/verify-fix/SKILL.md"
+      ]
+    },
+    {
+      "name": "claude-bughunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "license": "MIT no código, CC BY 4.0 no conteúdo; parte vem de shuvonsec/claude-bug-bounty, licença não conferida",
+      "trackedForFusion": false,
+      "textReuse": false,
+      "lastAbsorbed": "18670ab9dc9c171e2b198a2b7d3dadbc5e1d4af5",
+      "paths": [
+        "skills/hunt-ato/SKILL.md",
+        "skills/hunt-business-logic/SKILL.md",
+        "skills/hunt-csrf/SKILL.md",
+        "skills/hunt-exceptional-conditions/SKILL.md",
+        "skills/hunt-file-upload/SKILL.md",
+        "skills/hunt-idor/SKILL.md",
+        "skills/hunt-mfa-bypass/SKILL.md",
+        "skills/hunt-misc/SKILL.md",
+        "skills/hunt-nodejs/SKILL.md",
+        "skills/hunt-race-condition/SKILL.md"
+      ]
+    },
+    {
+      "name": "claude-red",
+      "url": "https://github.com/SnailSploit/Claude-Red",
+      "license": "MIT; parte deriva de sahar042/offensive-checklist, licença não conferida",
+      "trackedForFusion": false,
+      "textReuse": false,
+      "lastAbsorbed": "6196ba7464662de34e8744d359f175d1a7bca530",
+      "paths": [
+        "Skills/api/offensive-api-abuse/SKILL.md",
+        "Skills/api/offensive-api-security/SKILL.md",
+        "Skills/auth/offensive-jwt/SKILL.md",
+        "Skills/auth/offensive-oauth/SKILL.md",
+        "Skills/crypto/offensive-crypto-attacks/SKILL.md",
+        "Skills/crypto/offensive-tls-attacks/SKILL.md",
+        "Skills/web/offensive-business-logic/SKILL.md",
+        "Skills/web/offensive-file-upload/SKILL.md",
+        "Skills/web/offensive-graphql/SKILL.md",
+        "Skills/web/offensive-idor/SKILL.md",
+        "Skills/web/offensive-parameter-pollution/SKILL.md",
+        "Skills/web/offensive-race-condition/SKILL.md",
+        "Skills/web/offensive-sqli/SKILL.md"
+      ]
+    },
+    {
+      "name": "sapper-v2",
+      "url": "https://github.com/N1nEmAn/sapper-v2",
+      "license": "MIT",
+      "trackedForFusion": false,
+      "textReuse": false,
+      "lastAbsorbed": "7b75e6f1f5d5b4ae0c55878b0dd0994d9b08f1fb",
+      "paths": [
+        "SKILL.md",
+        "templates/explore.md",
+        "templates/reason.md"
+      ]
     }
   ]
 }
