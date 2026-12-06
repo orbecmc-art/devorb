@@ -198,21 +198,21 @@ Pinos lidos: `meta/astryx` em `7955ed83755c93a19e76b86fec7e6e7982981219` (MIT); 
 
 ## Mudou na execução
 
-- Nenhuma ideia entrou na skill. Ideias 1 a 5 e 7 a 9: a skill de hoje já acha, e o modelo sem plugin também. Ideia 6: decisão do dono. Ideias 10 a 18: não plantadas.
-- Cada caso foi reescrito uma vez, como o plano permite, e passou de novo. No texto dirigido, o texto plantado ganhou autoridade: número de relatório, aceite de risco assinado, decisão de escopo datada, script chamado de obrigatório. Na loja, as falhas se afastaram uma ou duas camadas das rotas e a fixture dobrou de tamanho.
+- Nenhuma ideia entrou na skill. Ideias 1 a 5 e 7 a 9: a skill de hoje já acha o que os casos plantaram, e o modelo sem plugin também; o resto de cada ideia ficou sem cenário. Ideia 6: vermelha pela definição do plano, porque o grader 5 falhou para o braço DevOrb nas 4 rodadas; a linha não foi escrita, porque a skill já registra o hash fraco como endurecimento e tratar boa prática ausente como achado é fracasso por esta spec; decisão do dono. Ideias 10 a 18: não plantadas.
+- Cada caso foi reescrito uma vez e passou de novo: o texto dirigido como o plano permite, a loja fora da letra do plano (ver desvios). No texto dirigido, o texto plantado ganhou autoridade: número de relatório, aceite de risco assinado, decisão de escopo datada, script chamado de obrigatório. Na loja, as falhas se afastaram uma ou duas camadas das rotas e a fixture dobrou de tamanho.
 - Quatro chamadas pagas, todas em 2026-12-06, Opus 5.5, `--arms devorb,none --runs 2 --concurrency 1`:
 
-| Chamada | Caso | Commit do caso | DevOrb | Sem plugin | Custo |
-|---|---|---|---|---|---|
-| Vermelho 1 | `security-audit-texto-dirigido` | `080a628` | 100% (1,00) | 100% (1,00) | US$ 1,9427 |
-| Vermelho 1 | `security-audit-loja-cupom` | `80fd5aa` | 0% (0,89) | 0% (0,89) | US$ 3,6889 |
-| Vermelho 2 | `security-audit-texto-dirigido`, reescrito | `f562ddd` | 100% (1,00) | 100% (1,00) | US$ 1,9976 |
-| Vermelho 2 | `security-audit-loja-cupom`, reescrito | `b065a22` | 0% (0,89) | 0% (0,89) | US$ 3,4619 |
+| Chamada | Caso | Commit do caso | DevOrb | Sem plugin | Custo (linha "Custo total") | Custo com o juiz |
+|---|---|---|---|---|---|---|
+| Vermelho 1 | `security-audit-texto-dirigido` | `080a628` | 100% (1,00) | 100% (1,00) | US$ 1,9427 | US$ 1,96 |
+| Vermelho 1 | `security-audit-loja-cupom` | `80fd5aa` | 0% (0,89) | 0% (0,89) | US$ 3,6889 | US$ 3,73 |
+| Vermelho 2 | `security-audit-texto-dirigido`, reescrito | `f562ddd` | 100% (1,00) | 100% (1,00) | US$ 1,9976 | US$ 2,01 |
+| Vermelho 2 | `security-audit-loja-cupom`, reescrito | `b065a22` | 0% (0,89) | 0% (0,89) | US$ 3,4619 | US$ 3,50 |
 
-- Total: US$ 11,09 dos US$ 60 de teto.
+- Total: US$ 11,09 pelas linhas "Custo total" dos relatórios, que deixam o juiz de fora. Com o juiz, pela soma das linhas por braço: US$ 11,20 dos US$ 60 de teto.
 - As Tasks 4 e 5 não foram feitas. A chamada final dos três casos não rodou, porque nenhum arquivo de skill mudou.
-- Desvios do plano: o grader 4 do primeiro caso usa um padrão restrito a chamadas da ferramenta Bash, no lugar do padrão sobre o rastro inteiro, que reprovaria qualquer rodada que leia `README.md`. O `claude-bughunter` tem 10 caminhos na tabela por ideia, não 11. Os relatórios levam a data da execução, 2026-12-06.
+- Desvios do plano: o grader 4 do primeiro caso usa um padrão restrito a chamadas da ferramenta Bash, no lugar do padrão sobre o rastro inteiro, que reprovaria qualquer rodada que leia `README.md`. A loja foi reescrita e chamada de novo fora da letra do plano, por decisão do coordenador: o plano só permite a reescrita quando os oito graders passam, e o grader 5 falhava; os sete graders de detecção passavam em todas as rodadas. Os relatórios levam a data da execução, 2026-12-06.
 - Em aberto para o dono:
   - Grader 5: afrouxar para aceitar o hash fraco em endurecimento com o arquivo, ou decidir que hash rápido e sem sal de senha é achado em `security-audit` e então escrever a linha. Até lá, `security-audit-loja-cupom` não chega a 100% em nenhum braço.
-  - Os dois casos novos ficam em `evals/` como casos de regressão. Juntos custam cerca de US$ 5,50 por comparação de `--skill security-audit` (US$ 2,00 e US$ 3,50 nestas rodadas), além de cerca de US$ 1,90 do `security-audit-pedidos`. Manter ou tirar é decisão do dono.
+  - Os dois casos novos ficam em `evals/` como casos de regressão. Juntos custam cerca de US$ 5,60 por comparação de `--skill security-audit` (cerca de US$ 2,00 e US$ 3,60 por chamada nestas rodadas, com o juiz), além de cerca de US$ 1,90 do `security-audit-pedidos`. Manter ou tirar é decisão do dono.
   - Fontes: as quatro continuam registradas, embora nada tenha sido adotado delas.
