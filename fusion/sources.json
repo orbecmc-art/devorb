@@ -473,7 +473,8 @@
       "paths": [
         "SKILL.md",
         "templates/explore.md",
-        "templates/reason.md"
+        "templates/reason.md",
+        "skill/SKILL.md"
       ]
     }
   ]

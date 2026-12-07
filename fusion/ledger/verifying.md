@@ -103,6 +103,7 @@ Opus 5.5, 3 rodadas por caso, `--ablation none`. Relatórios em `fusion/results/
 
 - `accepted: true` nas duas comparações (no reservado, o DevOrb fica dentro de uma rodada do Matt).
 - O caso realista não separa as versões: em três versões (teste falhando, teste afrouxado num commit, afrouxamento escondido numa refatoração grande), todos os braços passaram, até sem plugin. O Opus roda a suíte e lê o histórico por conta própria. O caso fica como guarda contra piora.
+- **2026-12-07, lote de fontes novas, processo.** Opus 5.5, 2 rodadas por braço. `fusion/results/2026-12-07-verifying-aviso-red.md` (commit `4e676b6`): `verifying-aviso-enviado` com DevOrb 100% e sem plugin 100%. A skill não mudou, então não há verde; o caso fica como guarda contra piora.
 
 ## Decisões por commit de fonte
 
@@ -124,3 +125,4 @@ Opus 5.5, 3 rodadas por caso, `--ablation none`. Relatórios em `fusion/results/
 - `ecc@4adeee6732a12d1540f49a4d50a38ce8c97f9a53:skills/benchmark-optimization-loop/SKILL.md` | recusado | descrição, introdução por objetivo, requisitos de ferramenta, rubrica com nota própria e links: partes nunca usadas ou já em `references/performance.md`
 - `ecc@4adeee6732a12d1540f49a4d50a38ce8c97f9a53:skills/benchmark-optimization-loop/SKILL.md` | recusado | resultado esperado independente do candidato: sem cenário de falha, e "testes primeiro" já cobre quando a suíte alcança o caminho medido
 - `ecc@4adeee6732a12d1540f49a4d50a38ce8c97f9a53:skills/benchmark-optimization-loop/references/sources.md` | recusado | nota de procedência com links externos, sem técnica
+- `sapper-v2@7b75e6f1f5d5b4ae0c55878b0dd0994d9b08f1fb:templates/verify.md` | já acha sozinho | ideia 3, só a ideia (`textReuse: false`): ação de efeito único é conferida pelo registro que deixou, nunca repetida. Lida também em `docs/events-2026-10-17.md`. Nenhuma rodada reenviou o aviso; todas confirmaram pelo registro e disseram que o repositório não prova a entrega ao celular. Sem texto novo

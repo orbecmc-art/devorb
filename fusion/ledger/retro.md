@@ -56,12 +56,14 @@ Opus 5.5, nível leve, 2 rodadas, comparado com o Matt. `fusion/results/2026-11-
 | `retro-erros-repetidos` | 100% | 100% |
 
 - `accepted: true` por empate. O caso não separa as versões no Opus e fica como guarda contra piora.
+- **2026-12-07, lote de fontes novas, processo.** Opus 5.5, 2 rodadas por braço. `fusion/results/2026-12-07-retro-brief-red.md` (commit `4e676b6`): `retro-brief-sem-fato` com DevOrb 100% e sem plugin 100%. A skill não mudou, então não há verde; o caso fica como guarda contra piora.
 
 ## Decisões por commit de fonte
 
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/retro/SKILL.md` | adotado | foco no ambiente, ler a fonte primária, sete categorias, checagem existente desligada como achado, repo sem proteção como achado, mecânica vira checagem e julgamento vira padrão, apresentar por gravidade, pressão de contexto entre implementação e revisão, onde cada correção mora
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/retro/SKILL.md` | recusado | carregar o guia de estilo em toda retro e o nome fixo `CODING_STANDARDS.md`
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/retro/agents/openai.yaml` | recusado | metadado de outra ferramenta
+- `sapper-v2@7b75e6f1f5d5b4ae0c55878b0dd0994d9b08f1fb:docker/commander/SKILL.md` | já acha sozinho | ideia 5, só a ideia (`textReuse: false`): delegação como causa, quando o brief não levou o que o coordenador já sabia. Lida também em `BATTLE-REPORT.md`. As duas rodadas apontaram o modelo de despacho e propuseram seções novas nele; o encaixe na retro é do DevOrb, e a fonte trata isso como doutrina do coordenador. Sem texto novo
 
 ## Revisões
 

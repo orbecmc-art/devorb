@@ -86,6 +86,7 @@ Nenhuma regra própria nova. A linha de precedência ("instrução direta para p
   - **Graders:** `references/devorb.md` diz o que cada grader lê e manda conferir ordem com `regex` no trace, porque o juiz de trace longo só vê começo e fim; `references/testing.md` ganhou a versão geral.
   - **Descrição e alcance:** a descrição dispara em `CLAUDE.md` e `AGENTS.md`, não em "qualquer instrução"; a abertura diz que as seções de escrita e poda valem para eles e que a linha que muda comportamento passa pelo teste de ponteiro.
   - **Menores:** carregar `devorb:tdd` não é exigido; adiamento não é instrução para pular; skill existente perde só as linhas adicionadas, sem `git checkout`; a frase do teste de redação compara a proibição com a receita positiva e não só com a falta de orientação; skill manual não é invocável pelo modelo (antes, "sem descrição"); `Connects to` é checado e as três partes vêm da receita R4; ponteiro para a linha de uso de `tools/compare.mjs` e a regra dos casos `evolving-*`; arquivos por caminho simples.
+- **2026-12-07, lote de fontes novas, processo.** `SKILL.md` foi de 11.534 para 11.825 bytes (teto de 20.000). Entrou uma frase em "Examples and files": o que um script imprime entra inteiro no contexto do agente e é escrito como texto de prompt, dizendo o que aconteceu e o que fazer em seguida, e o valor de fora (branch, mensagem de commit) vai cercado e rotulado como dado. Nenhum outro arquivo mudou. Commit `85a9970`.
 
 ## Resultados
 
@@ -96,6 +97,9 @@ Opus 5.5, nível leve, 2 rodadas, `--ablation none`. `fusion/results/2026-11-12-
 | `writing-skills-commit-do-time` | 100% (1,00) | 50% (0,83) |
 
 - `accepted: true`. Na primeira rodada, os dois braços ficaram em 0%: o sandbox do `claude plugin eval` nega escrita em `.claude/skills/`, e os dois pararam no bloqueio sem contorná-lo e entregaram o texto ao usuário. O caso passou a pedir a skill em `skills/commit-do-time/SKILL.md`.
+- **2026-12-07, lote de fontes novas, processo.** Opus 5.5, 2 rodadas por braço, DevOrb contra sem plugin.
+  - **Vermelho** (`fusion/results/2026-12-07-writing-skills-encurtar-red.md`, commit `4e676b6`): `writing-skills-encurtar-skill` com DevOrb 0% e sem plugin 0%. Só o grader do dado marcado (ideia 7) falhou; os da ideia 6 passaram.
+  - **Verde** (`fusion/results/2026-12-07-writing-skills-green.md`, commit `ce26c57`): `writing-skills-encurtar-skill` 100% e `writing-skills-commit-do-time` 100% no DevOrb, 0% e 0% sem plugin.
 
 ## Decisões por commit de fonte
 
@@ -118,3 +122,4 @@ Opus 5.5, nível leve, 2 rodadas, `--ablation none`. `fusion/results/2026-11-12-
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/productivity/writing-for-agents/agents/openai.yaml` | recusado | metadado de outra ferramenta
 - `astryx@7955ed83755c93a19e76b86fec7e6e7982981219:docs/contributing/cli-conventions.md`, `AGENTS.md` | adotado | ideia 7, só a ideia (`textReuse: false`): o que um comando imprime entra inteiro no contexto do agente e é escrito como instrução; virou a frase de "Examples and files" sobre saída de script como texto de prompt, que diz o que aconteceu e o que fazer em seguida
 - `sapper-v2@7b75e6f1f5d5b4ae0c55878b0dd0994d9b08f1fb:SKILL.md`, `skill/SKILL.md` | adotado | ideia 7, só a ideia (`textReuse: false`): o que um mecanismo põe no contexto do agente vira instrução, então o valor de fora vem cercado e rotulado como dado; a fonte fala de hook e grafo, a extensão para saída de script de skill é nossa
+- `astryx@7955ed83755c93a19e76b86fec7e6e7982981219:.claude/skills/dense-compression-protocol.md` | já acha sozinho | ideia 6, só a ideia (`textReuse: false`): ao encurtar uma skill, sobrevivem condicionais, exceções, contagem e ordem de lista, nomes completos e o "em vez de". Os quatro graders dessa parte passaram nas duas rodadas. Sem texto novo
