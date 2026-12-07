@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.21.0
+
+- Skill nova `unslop`, do setor de design: pega uma tela que já existe, com cara de gerada por IA, e arruma o acabamento sem trocar o produto. Audita contra a lista de sinais, decide entre refazer, polir ou não mexer, mostra a direção em cinco linhas e para, corrige em nove passadas, confere e relata. Mantém regiões, ordem das seções, funções e conteúdo, e não edita uma tela que já está boa. Spec em `docs/specs/2026-12-07-unslop-design.md`.
+- Adaptada com crédito de `heydamir/unslop` (Damir Sokolovsky), CC BY 4.0, pino `8091f22`: texto, cinco imagens de referência e três scripts (`snapshot.mjs`, `story.mjs`, `story-path.mjs`) com os testes da fonte. É a primeira fonte que empresta texto sob CC BY, e o teste de licença passa a aceitar CC BY só com crédito conferido.
+- O que o DevOrb mudou na adaptação: os valores do projeto valem quando ele tem sistema; seis regras do dono vencem dentro da skill; ficaram de fora a escrita da direita para a esquerda e as línguas asiáticas; o `snapshot.mjs` só lê do disco folha `.css` dentro da pasta da página local (o original lia qualquer `file://` que a página informasse); as rampas foram ajustadas para 4,5:1.
+- Roteamento: uma linha nova em `using-devorb` leva "tela com cara de IA" ao `unslop`, e uma linha de Red Flags saiu para caber no teto.
+- Quatro casos de eval novos: `unslop-tela-boa`, `unslop-direcao-antes`, `unslop-painel-carregado` e `using-devorb-auto-unslop`.
+- Rodou: dezesseis chamadas da `compare.mjs`, US$ 52,26 com o juiz. Os três casos do `unslop` ficaram em 100% no braço DevOrb no texto final, e os 18 casos de `using-devorb` em 100%, medidos antes dos últimos ajustes no corpo da skill.
+- Lacunas conhecidas: os testes de navegador dos scripts pulam sem Playwright; o servidor local do `story.mjs` não confere o cabeçalho `Host` e a pasta `.story-frames` que já exista é apagada (comportamento da fonte); os scripts não entram no ciclo mensal.
+- `evolving`: a skill do ciclo mensal passa a usar `movedPaths` e `movedPathsError`, que a `tools/source-diff.mjs --json` devolve desde a 1.20.0. Quando a fonte renomeia um arquivo acompanhado, o rascunho já diz ao dono para onde ele foi, com uma decisão por renomeação, e o destino deixa de ser tratado como skill nova. `missingPaths` continua decisão do dono, e a skill nunca troca `fusion/sources.json` sozinha. Uma frase saiu do `SKILL.md` para caber no teto ("If that fails too, the status line is all that remains."). Ensaios sem custo, com renomeação real na fonte: os cenários que falhavam sem o texto novo passam com ele.
+
 ## 1.20.0
 
 - Fontes novas, lote 1 (segurança): `codex-security`, `claude-bughunter`, `claude-red` e `sapper-v2` registradas em `fusion/sources.json`, só como fonte de ideias. As três ofensivas ficam fora do acompanhamento mensal (`trackedForFusion: false`). Dezoito ideias estudadas, uma adotada. Spec em `docs/specs/2026-11-29-fontes-novas-seguranca-design.md`.
@@ -8,6 +19,8 @@
 - As outras dezessete ideias ficaram de fora: a skill de hoje já acha o que os casos plantaram, ou a ideia ficou sem cenário. Hash de senha rápido e sem sal continua nota de endurecimento, por decisão do dono. Os candidatos deixados ao dono estão em `fusion/ledger/security-audit.md`.
 - Rodou: nove chamadas da `compare.mjs`, US$ 31,52 com o juiz. `security-audit-texto-dirigido` ficou verde com a regra nova (100% nos dois braços) e `security-audit-pedidos` não regrediu.
 - Lacuna conhecida: `security-audit-loja-cupom` ainda não é portão estável. Na última chamada o braço DevOrb ficou em 50% e a `compare.mjs` imprimiu `accepted: false`. O grader 5 foi afrouxado depois disso (`75c8a88`) e nenhuma chamada paga rodou desde então.
+- Fontes: `gstack` e `motion-ai-kit` voltam a ser acompanhadas sem aviso de caminho sumido. Quatro caminhos tinham sido renomeados na origem: `verify/SKILL.md.tmpl` virou `build-check/SKILL.md.tmpl` no `gstack`, e os três de `plugins/motion/skills/motion/best-practices/` foram para `skills/animate/` no `motion-ai-kit`. `fusion/sources.json` passou a seguir os nomes novos, por decisão do dono. Os pinos ficam parados: nada foi absorvido, e a diferença de conteúdo fica para o ciclo mensal. Fecha a pendência da 1.18.1.
+- `tools/source-diff.mjs`: cada fonte ganha `movedPaths`, que diz para onde foi o caminho que sumiu (caminho antigo, caminho novo na ponta e commit da origem que renomeou). `missingPaths` não muda. Se a busca falhar, a fonte não cai e o erro aparece em `movedPathsError`. Oito testes novos. A skill `evolving` ainda não usa o campo.
 
 ## 1.19.0
 

@@ -476,6 +476,21 @@
         "templates/reason.md",
         "skill/SKILL.md"
       ]
+    },
+    {
+      "name": "unslop",
+      "url": "https://github.com/heydamir/unslop",
+      "license": "CC-BY-4.0",
+      "licenseFile": "LICENSES/unslop-CC-BY-4.0.txt",
+      "lastAbsorbed": "8091f22aaf303843caf45528541f746b4767e3de",
+      "paths": [
+        "skills/unslop/SKILL.md",
+        "skills/unslop/references/signs.md",
+        "skills/unslop/references/tokens.md",
+        "skills/unslop/references/visuals.md",
+        "skills/unslop/references/effects.md",
+        "skills/unslop/references/refs.md"
+      ]
     }
   ]
 }
