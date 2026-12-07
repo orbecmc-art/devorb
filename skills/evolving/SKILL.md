@@ -33,7 +33,7 @@ Run `node tools/source-diff.mjs --json`.
 
 - **Non-zero exit with JSON:** carry on with the sources stdout lists. A source also counts as failed if `--show` or `--diff` fails on it. It keeps its pin.
 - **`sha-missing`:** owner decision. That source's `lastAbsorbed` and its skills stay untouched.
-- **`missingPaths`:** owner decision, citing its `movedPaths` or `movedPathsError`. That source never counts as no change.
+- **`missingPaths`:** owner decision, using its `movedPaths` or `movedPathsError`. That source never counts as no change.
 
 ## 2. Stop when nothing changed
 
@@ -50,7 +50,7 @@ Every entry in `files` gets an outcome, and a file holding several changes gets 
 | The change | Outcome |
 |---|---|
 | In `oddPaths` or `scriptsOrHooks` | Refused and highlighted (step 4) |
-| `A` on a `movedTo` of `movedPaths` | A rename: `references/moved-paths.md` |
+| `A` or `R` on a `movedTo` | A rename: `references/moved-paths.md` |
 | Sits in a folder from `newSkills` | Candidate only, until the owner names a real use case |
 | `R` on a `SKILL.md` | Owner decision |
 | Feeds no skill in the map | Listed as out of scope |

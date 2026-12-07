@@ -40,17 +40,18 @@ caminho escapado, como aparece no JSON da ferramenta
 
 - **`fonte`, `sha-missing`:** o histórico foi reescrito ou o pino `from` sumiu. O pino e as skills dessa fonte ficaram como estavam. Edição: depois de ler a fonte em `to`, troque em `fusion/sources.json` o `lastAbsorbed` de `fonte` de `from` para `to`.
 - **`fonte`, `missingPaths`:** o caminho `x/` não existe mais em `to`. Edição: em `fusion/sources.json`, troque ou apague esse item de `paths` e mude o `lastAbsorbed` de `fonte` para `to`.
-- **`fonte`, `missingPaths`, com entrada em `movedPaths`:** o caminho `x/` não existe mais em `to` porque o commit `commit` da fonte renomeou o arquivo. O `D` do caminho antigo e o `A` do destino, quando estão em `files`, entram neste item, sem item próprio. Destino fora de `paths` não foi lido neste ciclo. Edição: em `fusion/sources.json`, troque esse item de `paths` pelo destino (a pasta dele, se o item era uma pasta), ou apague o item se outro item de `paths` já cobre o destino, e mude o `lastAbsorbed` de `fonte` para `to`. Se o arquivo é o `SKILL.md` de uma skill do mapa, ajuste também o "Mapa de skills" na spec. Caminho antigo e destino, como aparecem no JSON:
+- **`fonte`, `missingPaths`, com entrada em `movedPaths`:** o caminho `x/` não existe mais em `to` porque a fonte renomeou o que estava nele. O `D` do caminho antigo e o `A` ou `R` do destino, quando estão em `files`, entram neste item, sem item próprio. Diga se o destino foi lido neste ciclo: destino fora de `paths` não é lido. Edição: em `fusion/sources.json`, troque esse item de `paths` pelo destino (pela pasta dele, se o item era uma pasta), ou apague o item se outro item de `paths` já cobre o destino, e mude o `lastAbsorbed` de `fonte` para `to`. Se o arquivo é o `SKILL.md` de uma skill do mapa, ajuste também o "Mapa de skills" na spec. Um bloco por entrada de `movedPaths`, com os valores como aparecem no JSON:
 
 ````text
 de: caminho antigo
 para: destino
+commit: commit da fonte que renomeou
 ````
 
 - **`fonte`, `missingPaths`, com `movedPathsError`:** o caminho `x/` não existe mais em `to`, e a busca do destino falhou: o motivo, resumido em uma frase sua. Edição: a mesma do item sem `movedPaths`.
 - **`fonte`, falhou:** a fonte não foi revisada neste ciclo e o pino ficou como estava. Edição: nenhuma, se a próxima execução conseguir ler a fonte.
 - **`fonte`, índice N, `D` em `SKILL.md`:** uma skill do mapa sumiu da fonte. Edição: ajuste o "Mapa de skills" na spec ou registre no ledger que essa parte sai da skill e, nos dois casos, mude em `fusion/sources.json` o `lastAbsorbed` de `fonte` para `to`.
-- **`fonte`, índice N, `R` em `SKILL.md`:** uma skill mudou de nome na fonte. Só o caminho novo é conhecido, então ela pode ser uma skill em uso. Edição: se for, ajuste o "Mapa de skills" na spec. Nos dois casos, mude em `fusion/sources.json` o `lastAbsorbed` de `fonte` para `to`.
+- **`fonte`, índice N, `R` em `SKILL.md`, sem entrada em `movedPaths`:** uma skill mudou de nome na fonte. Só o caminho novo é conhecido, então ela pode ser uma skill em uso. Edição: se for, ajuste o "Mapa de skills" na spec. Nos dois casos, mude em `fusion/sources.json` o `lastAbsorbed` de `fonte` para `to`.
 - **`skill`, sem ledger:** a skill está `done`, sem `fusion/ledger/skill.md`, e nada foi adotado. Edição: crie o ledger.
 - **`fonte`, N arquivos de skills `done`, acima de 30:** a fonte não foi revisada. Edição: rode `/devorb:evolving` à mão pedindo a revisão dela, ou troque em `fusion/sources.json` o `lastAbsorbed` de `fonte` para `to`. Arquivos:
 

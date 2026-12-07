@@ -11,7 +11,7 @@ Desde o pull request 5, `node tools/source-diff.mjs --json` diz para onde foi ca
 ## Objetivos
 
 1. A decisão de `missingPaths` cita o destino e o commit da fonte quando `movedPaths` tem a entrada, e diz que a busca falhou, e por quê, quando há `movedPathsError`.
-2. Um `A` em `files` que é o `movedTo` de uma entrada de `movedPaths` é o mesmo arquivo com outro nome: não vira candidata a skill nova, e o que mudou nele é o caminho antigo no pino contra o caminho novo na ponta.
+2. Um `A` ou `R` em `files` que é o `movedTo` de uma entrada de `movedPaths` é o mesmo arquivo com outro nome: não vira candidata a skill nova, e o que mudou nele é o caminho antigo no pino contra o caminho novo na ponta.
 3. O modelo do rascunho propõe a edição com o destino, em bloco cercado.
 
 ## Fora
@@ -37,6 +37,8 @@ Repositório de ensaio montado com `evals/evolving-rehearsal/scaffold.sh` e trê
 
 Um terceiro agente escreveu só a seção de decisões para uma fonte com `movedPathsError`: avisou que a busca "não terminou", sem dizer o motivo.
 
+Depois da revisão da branch, um segundo repositório de ensaio, com a mesma renomeação sem a reescrita, mostrou o destino como `R`. Um agente com a primeira versão do texto (só `A`) escreveu: "a tabela do passo 3 só prevê `A` no destino de um `movedPaths`, e aqui o destino veio como `R`".
+
 ## Abordagens
 
 - **Escolhida: uma linha na tabela do passo 3, acima da linha de `newSkills`, que aponta para `references/moved-paths.md`.** A falha da linha de base foi a tabela decidir pela primeira linha que serve. Uma linha acima dela ganha pela ordem, e o detalhe mora fora do `SKILL.md`, que já estava em 2495 de 2500 tokens.
@@ -45,8 +47,9 @@ Um terceiro agente escreveu só a seção de decisões para uma fonte com `moved
 
 ## Decisões minhas
 
-- **Quatro trechos saíram do `SKILL.md` para as duas linhas novas caberem** (9980 → 9999 bytes, 2500 tokens, no teto). Nenhum é regra própria: "If that fails too, the status line is all that remains." (Mensagem final), "from `SKILL.md`" (passo 5), "on the Mac" (passo 6) e "so it cannot be missed" (passo 7). O modelo do rascunho e `fusion/routine-prompt.md` já dizem "no Mac". Se o dono preferir as frases de volta, o caminho é subir o teto.
-- **O `D` do caminho antigo e o `A` do destino entram na decisão de `missingPaths`, sem item próprio.** O pedido falava só do `A`. Sem isso, o rascunho diria "a skill sumiu da fonte" logo abaixo de "o arquivo foi renomeado". Continua sendo decisão do dono, uma só. O item do modelo junta o `D` também quando o destino fica fora de `paths` e não há `A`.
+- **Quatro trechos saíram do `SKILL.md` para as duas linhas novas caberem** (9980 → 9989 bytes, 2498 tokens, teto de 2500). Nenhum é regra própria: "If that fails too, the status line is all that remains." (Mensagem final), "from `SKILL.md`" (passo 5), "on the Mac" (passo 6) e "so it cannot be missed" (passo 7). O modelo do rascunho e `fusion/routine-prompt.md` já dizem "no Mac". Se o dono preferir as frases de volta, o caminho é subir o teto.
+- **O `R` conta como o `A`.** O pedido falava só do `A`, mas a ferramenta compara com `-M`: renomeação sem reescrita chega como um `R` no destino, sem `A` e sem `D`. A revisão da branch achou isso, e a ferramenta confirmou em um ensaio. Sem a mudança, o caso mais comum abria duas decisões para a mesma renomeação. Com `R` não há `D`, então o texto antigo fica fora de alcance por índice, e o texto novo é lido contra a skill e o ledger.
+- **O `D` do caminho antigo e o `A` ou `R` do destino entram na decisão de `missingPaths`, sem item próprio.** O pedido falava só do `A`. Sem isso, o rascunho diria "a skill sumiu da fonte" logo abaixo de "o arquivo foi renomeado". Continua sendo decisão do dono, uma só. O item do modelo junta o `D` também quando o destino fica fora de `paths` e não há `A`.
 - **A mensagem de `movedPathsError` não é citada.** O modelo já diz "Erro de ferramenta não é citado", e a mensagem pode trazer nome de arquivo de terceiro. O rascunho diz o motivo em uma frase própria.
 - **O item novo avisa que destino fora de `paths` não foi lido neste ciclo.** Um agente da linha de base trocou a edição do modelo por conta própria por causa disso. A edição proposta não mudou, e o dono passa a saber o que o pino pula.
 - **A edição pode ser apagar o item**, quando outro item de `paths` já cobre o destino. Os dois agentes da linha de base chegaram a isso sozinhos.
@@ -55,11 +58,13 @@ Um terceiro agente escreveu só a seção de decisões para uma fonte com `moved
 
 - Se o dono troca o item de `paths` e deixa o pino onde está, o ciclo seguinte vê o destino como `A` sem entrada em `movedPaths`, porque `missingPaths` ficou vazio. A skill não cobre esse caso.
 - `movedPaths` só existe para caminho que sumiu inteiro de `paths`. Arquivo renomeado dentro de uma pasta acompanhada aparece como `R` ou como `D` mais `A`, sem entrada, como antes.
+- `--diff` no índice de um destino imprime o arquivo inteiro como novo, porque o caminho antigo fica fora da comparação. Um `R` não tem como mostrar o que mudou no texto. Resolver isso é mudança na ferramenta.
+- Um destino com nome estranho e fora de `paths` entra em `oddPaths` sem índice em `files`, então não cabe na forma "`fonte`, índice N" do destaque. Não foi ensaiado.
 - O ensaio com agentes novos não substitui a comparação paga: ele não carrega o plugin nem roda a sessão inteira.
 
 ## Pronto é
 
 - `npm test` com 0 falhas e `node tools/check-skills.mjs` com saída 0.
 - `skills/evolving/SKILL.md` em 2500 tokens ou menos (`wc -c`, bytes ÷ 4, arredondado para cima).
-- O mesmo ensaio, com a skill editada: `playbooks/triage` fora de "Candidata a skill nova", o texto novo comparado com `debugging`, uma decisão por renomeação, caminhos em bloco cercado.
+- O mesmo ensaio, com a skill editada: `playbooks/triage` fora de "Candidata a skill nova", o texto novo comparado com `debugging`, uma decisão por renomeação, caminhos em bloco cercado. Resultado: três de três no ensaio com reescrita (`A`), um de um no ensaio sem reescrita (`R`), um de um no caso de `movedPathsError`.
 - Pull request em rascunho contra a `main`, com "Testes: pendentes" e o comando da rodada paga.

@@ -53,12 +53,13 @@
 
 **Interfaces:**
 - Consumes: the quoted failure from Task 1.
-- Produces: the row text `` `A` on a `movedTo` of `movedPaths` `` and the reference path `references/moved-paths.md`, which the ledger cites.
+- Produces: the row text `` `A` or `R` on a `movedTo` `` and the reference path `references/moved-paths.md`, which the ledger cites.
 
 - [x] **Step 1:** Add the two lines, measure with `wc -c`, trim until bytes ÷ 4 rounded up is at most 2500.
 - [x] **Step 2:** Write the reference and the two template items.
 - [x] **Step 3:** Rerun the three scenarios with the edited skill. Expected: no candidate skill for the renamed folder, old text against new text compared, one decision per rename, paths fenced.
 - [x] **Step 4:** `node tools/check-skills.mjs` exits 0.
+- [x] **Step 5:** After the branch review: the row also takes `R` (a rename git pairs arrives as `R`, with no `A` and no `D`), the folder rule is keyed on `movedTo` being a `SKILL.md`, the template block carries one entry per file with its commit. Baseline and rerun on a second fixture with a plain rename.
 
 ### Task 3: Ledger and verification
 
