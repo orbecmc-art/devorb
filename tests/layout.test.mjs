@@ -176,19 +176,35 @@ test('unslop lends text under CC BY 4.0 and tracks only its markdown', () => {
   assert.equal(registry.unslop.level, 'light');
 });
 
-test('every adapted unslop file ends with the credit to its author', () => {
+// CC BY lets DevOrb lend text only while the credit stays: each such source needs an entry here.
+const ccByCredits = {
+  unslop: {
+    files: ['SKILL.md', ...['passes', 'signs', 'tokens', 'visuals', 'effects', 'refs', 'story'].map((n) => `references/${n}.md`)].map((f) => `skills/unslop/${f}`),
+    author: 'Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.',
+    credit: 'Adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, commit 8091f22, CC BY 4.0); changes are listed in LICENSES/NOTICE.md.',
+    notice: '## `skills/unslop/`',
+  },
+};
+
+test('a CC BY source lends text only when every adapted file ends with the credit to its author', () => {
   const text = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-  const credit = 'Adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, commit 8091f22, CC BY 4.0); changes are listed in LICENSES/NOTICE.md.';
-  const author = 'Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.';
-  const both = ['SKILL.md', ...['passes', 'signs', 'tokens', 'visuals', 'effects', 'refs', 'story'].map((n) => `references/${n}.md`)];
-  for (const f of both) {
-    assert.equal(text(`skills/unslop/${f}`).trimEnd().split('\n').at(-1), credit, f);
+  const notice = text('LICENSES/NOTICE.md');
+  for (const s of sources.sources) {
+    if (s.license !== 'CC-BY-4.0' || s.textReuse === false) continue;
+    assert.ok(ccByCredits[s.name], `${s.name}: CC BY source lends text without checked credit; add it to ccByCredits in tests/layout.test.mjs (adapted files, author's line, DevOrb's line, NOTICE heading) or set textReuse: false`);
   }
-  // The author's own line asks to be kept: it comes first, then a blank line, then DevOrb's.
-  for (const f of both) {
-    assert.deepEqual(text(`skills/unslop/${f}`).trimEnd().split('\n').slice(-3), [author, '', credit], f);
+  for (const [name, c] of Object.entries(ccByCredits)) {
+    const url = sources.sources.find((s) => s.name === name)?.url;
+    assert.ok(url, `${name}: missing from fusion/sources.json`);
+    for (const f of c.files) {
+      assert.equal(text(f).trimEnd().split('\n').at(-1), c.credit, f);
+      // The author's own line asks to be kept: it comes first, then a blank line, then DevOrb's.
+      assert.deepEqual(text(f).trimEnd().split('\n').slice(-3), [c.author, '', c.credit], f);
+    }
+    assert.ok(notice.split('\n').includes(c.notice), `${name}: NOTICE section ${c.notice}`);
+    const section = notice.slice(notice.indexOf(c.notice) + c.notice.length).split('\n## ')[0];
+    assert.ok(section.includes(url), `${name}: NOTICE section mentions ${url}`);
   }
-  assert.match(text('LICENSES/NOTICE.md'), /## `skills\/unslop\/`/);
 });
 
 test('package.json sets the Node floor for the test glob', () => {

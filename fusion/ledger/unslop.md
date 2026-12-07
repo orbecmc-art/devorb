@@ -114,26 +114,31 @@ O merge da `main` (1.20.0) entrou no branch como `be15e5f`, localmente, sem push
 
 ## Pendências para o dono
 
-Lista completa do ledger do controlador (`.devorb/sdd/2026-12-07-unslop-skill/progress.md`).
+Lista completa do ledger do controlador (`.devorb/sdd/2026-12-07-unslop-skill/progress.md`). As que o dono respondeu estão em "Decisões do dono em 2026-12-07", logo abaixo.
 
-- **Bloqueia chamar o trabalho de verde: o caso do painel está em 1 de 2 no texto final** (chamada 15). O grader que falha é `evals/unslop-painel-carregado/graders/gradientes.md`: aceita no máximo um gradiente, e a skill aceita gradiente dentro de um ou dois momentos. Três caminhos: (a) mudar o grader para contar só os gradientes plantados, ou para aceitar os dos momentos, e pagar mais uma chamada de cerca de US$ 2,50; (b) fazer a skill proibir sintaxe de gradiente em CSS de vez; (c) aceitar 1 de 2. O plano não dá outra rodada a este caso sem o dono.
-
-- **Respondida em 2026-12-07.** Esclarecer `evals/unslop-painel-carregado/graders/sem-redesenho.md` (redimensionar ou alinhar blocos dentro da mesma região sem mudar a ordem; tirar moldura de janela desenhada ou emoji decorativo) e pagar mais uma chamada, ou aceitar o caso como estava. O dono respondeu "Esclarecer o grader e pagar a chamada".
-- **Licença em `tests/layout.test.mjs:95`.** A checagem passou a aceitar CC-BY-4.0 para toda fonte (commit `6cedfca`); uma fonte CC BY futura passaria sem linhas de crédito, porque o teste de crédito só cita `unslop`. Manter ou restringir; sugestão: aceitar CC BY só quando a fonte tem seção no `NOTICE` e linhas de crédito, conferido num laço.
-- **`evals/unslop-painel-carregado/graders/sem-brilho.md:6`** (`5804bfd`, antes de qualquer chamada paga) lê só `rgb()`/`rgba()`; um brilho reescrito como `shadow-[0_0_18px_#8b5cf6]` passa. Manter ou corrigir.
-- **Três graders do painel** acrescentados em `6e9720d` depois que a chamada 3 não deu vermelho, por decisão do controlador e não do dono; sobem a barra até a fronteira da spec. Manter ou tirar.
-- **`sem-redesenho.md:13,17`** (`c98aa95`, esclarecimento aprovado pelo dono) vai além das duas permissões mostradas ao dono: também acrescenta a troca do emoji de sino, "descrever o que foi mantido" e "Só isso conta como bloco movido". Manter, ou cortar ao que foi aprovado.
-- **`tests/unslop-snapshot.test.mjs:30-36`.** Seis testes de navegador pulam quando nenhum navegador abre (regra da fonte, sem mudança); onde pulam, o caminho do `file://` fica sem exercício de ponta a ponta (a regra nova tem teste próprio sem navegador).
-- **Entrada direta (`skills/unslop/SKILL.md:18`).** Pular `devorb:aligning` e `devorb:planning` contradiz `skills/using-devorb/SKILL.md:26` ("Skip a step only when level 1 explicitly says so"); foi decisão do controlador e a spec não falava disso. Manter (a spec agora registra) ou passar por `aligning`.
-- **Linha dos sinais de alerta de `skills/using-devorb/SKILL.md`.** A linha "This doesn't need a formal skill" saiu para caber a rota nova; as edições anteriores do bootstrap estão em "Revisões" de `fusion/ledger/using-devorb.md` como "sem tirar regra nem linha". Restaurar ou manter; a entrada em "Revisões" foi feita.
-- **`evals/unslop-painel-carregado/graders/gradientes.md`** permite no máximo um gradiente, e a skill permite dois momentos (a chamada 9 falhou nesse grader). Manter em um, ou permitir dois.
-- **Checagens sem grader.** O primeiro vermelho do painel mostrou o plugin de hoje criando `DESIGN.md`, uma spec e um commit sem pedido; a skill proíbe, mas nenhum grader mede. "Um conjunto de ícones" e o roteamento negativo da spec também não viraram grader. Acrescentar graders ou deixar.
-- **Sem aumento de versão e sem entrada no `CHANGELOG.md`** neste branch: o manifesto fica em 1.20.0. A spec deixou isso para depois, com o dono.
 - **Servidor do `story.mjs`** (da fonte, sem mudança): não confere o cabeçalho `Host`, então os arquivos da pasta da história, inclusive os que começam com ponto, ficam acessíveis em `127.0.0.1` enquanto a renderização roda.
 - **Pasta `.story-frames`** (`story.mjs`, da fonte, sem mudança): o script apaga uma `.story-frames` que já exista ao lado da história e deixa uma vazia quando falta o Playwright.
 - **Linha de base instável em `unslop-tela-boa`:** o braço `none` deu 0% no primeiro vermelho, 100% no primeiro verde e 0% no verde seguinte. O verde desse caso diz mais contra o 0% do próprio plugin antes da skill do que contra a linha de base.
 - **O que o `snapshot.mjs` ainda expõe:** depois da correção, uma página local hostil ainda consegue puxar para a cópia outros arquivos `.css` da própria árvore de pastas.
 - **Scripts sem acompanhamento.** Os scripts foram copiados, mas não estão em `fusion/sources.json` (o teste de layout proíbe caminho de script), então uma correção de segurança deles na fonte não aparece no ciclo mensal.
+
+## Decisões do dono em 2026-12-07
+
+O dono aceitou as dez recomendações ("Aceito as dez"). Uma por linha:
+
+1. **`gradientes`** passa com até quatro usos de sintaxe de gradiente e falha a partir de cinco (a fixture tem catorze), porque a skill deixa gradiente dentro de um ou dois momentos. Segue mais uma chamada paga do caso do painel.
+   - Resultado da chamada 16: (a preencher pelo controlador).
+2. **Entrada direta.** `unslop` continua uma skill de entrada direta, sem passar por `devorb:aligning` e `devorb:planning`.
+3. **Sinais de alerta de `using-devorb`.** A linha "This doesn't need a formal skill" continua cortada.
+4. **Licença.** O teste de licença aceita fonte CC BY só com crédito conferido: `tests/layout.test.mjs` exige, para toda fonte CC-BY-4.0 que empresta texto, uma entrada com os arquivos adaptados, a linha do autor, a do DevOrb e a seção no `NOTICE`, e confere tudo num laço.
+5. **`sem-brilho`** lê também cores em hex e em `hsl()`/`hsla()`, além de `rgb()`/`rgba()`.
+6. **Três graders do painel** acrescentados em `6e9720d` ficam.
+7. **`sem-redesenho`.** O esclarecimento fica como foi commitado em `c98aa95`.
+8. **Testes de navegador** de `tests/unslop-snapshot.test.mjs` mantêm o pulo quando nenhum navegador abre; nada de instalar Playwright.
+9. **Checagens sem grader.** Nenhum grader novo para arquivos não pedidos, conjunto de ícones ou roteamento negativo.
+10. **Versão.** 1.21.0, com entrada no `CHANGELOG.md` na integração.
+
+Respondida antes, no mesmo dia: esclarecer `evals/unslop-painel-carregado/graders/sem-redesenho.md` e pagar mais uma chamada ("Esclarecer o grader e pagar a chamada").
 
 ## Decisões por commit de fonte
 
