@@ -15,9 +15,9 @@ Go through every group and write one line per sign you find, with where it lives
 
 ## Type
 
-- Headings at weight 800 or 900 → 400 to 500, and size for hierarchy
+- Heavy weight used everywhere, or outside what the project's system sets → the system's weights (with none, 400 to 500) and size for hierarchy
 - Uppercase labels with wide tracking, like `NAVIGATION` or `PAID THIS MONTH` → sentence case at normal or slightly open tracking
-- Too many sizes and weights on one screen → a few sizes from the scale, weights 400 and 500
+- Too many sizes and weights on one screen → a few sizes from the scale and the weights the system sets (with none, 400 and 500)
 - Numbers in mixed formats, like `$48,210` next to `$124,860.40`, or `07` → one format, tabular figures
 - Negative letter spacing on small text → zero or slightly positive
 - Italic used for emphasis → colour or weight instead

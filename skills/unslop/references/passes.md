@@ -17,19 +17,19 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 
 ## 1. Spacing
 
-- Everything sits on a 4px grid. Margins, paddings, gaps and fixed heights are multiples of 4, so 28 or 104 are fine even when they are not in the scale. A 2px step is fine for nudges inside small controls, and an odd value that exactly centres something stays. A fluid `clamp()` the project's system declares between two steps is not a sign.
+- Every value is a step of the project's spacing scale. With no system, everything sits on a 4px grid: margins, paddings, gaps and fixed heights are multiples of 4, so 28 or 104 are fine even when they are not in the scale. A 2px step is fine for nudges inside small controls, and an odd value that exactly centres something stays. A fluid `clamp()` the project's system declares between two steps is not a sign.
 - Same thing, same size. All rows in a list share one height and one gap; all cards in a row share one padding.
 - Space shows grouping. Space inside a group is smaller than space between groups, so a list reads as one block and sections read as separate ones.
 - Things line up. Icons sit in one column, labels start on one line, numbers align right in one column. Nothing is nudged off the line with a stray translate or odd margin.
-- Padding follows density. Compact panels and sidebars around 16, cards 20 to 24, page edges 24 to 32.
-- Navigation is the densest part of an app. Rows are 32 to 36 tall with 2 to 4 between them, icons in one column, labels on one line. A section label sits closer to its own items than to the section above it, like 24 above and 8 below. Measure the navigation after the pass: it is where spacing breaks most often.
+- Padding follows density, with the system's values. With none: compact panels and sidebars around 16, cards 20 to 24, page edges 24 to 32.
+- Navigation is the densest part of an app: icons in one column, labels on one line, and a section label closer to its own items than to the section above it. With no system, rows are 32 to 36 tall with 2 to 4 between them, and a section label has 24 above and 8 below. Measure the navigation after the pass: it is where spacing breaks most often.
 - Replace one-off values that break the rhythm, like `mt-[13px]` or `py-[11px]`, with steps from the scale.
 
 ## 2. Colour
 
 - Build from one neutral ramp, tinted toward the world from the direction. Background, raised surfaces, borders and text all come from that ramp.
-- In apps and dashboards the backgrounds, surfaces, borders and text stay neutral, the graphite ramp or something just as grey. People look at them for hours, and the content carries the colour. A background that reads as orange, brown, blue or green has gone too far. The world shows in the accent, the charts and the moments, not in the surfaces. Landing pages can tint their surfaces further toward the world.
-- Three text roles: primary, secondary and muted. Not ten slightly different lavenders. Every text role reaches 4.5:1 on its surface.
+- Surfaces the project's system sets stay as they are. With no system, in apps and dashboards the world tints the surfaces only slightly: graphite, or a ramp just as quiet. People look at them for hours, and the content carries the colour, so a background that reads as orange, brown, blue or green has gone too far, and the world shows mostly in the accent, the charts and the moments. Landing pages can tint their surfaces further toward the world.
+- Text roles from the system; with none, three: primary, secondary and muted. Not ten slightly different lavenders. Every text role reaches 4.5:1 on its surface, in every case.
 - Accent in the chrome: one in an app or panel, used rarely, for the primary action, the selection or the one number that matters. On a persuasion page a complementary pair is allowed, one hue leading per section. A colour the project's system fixes wins: a single fixed colour stays single.
 - The moments from the direction are the exception. Inside them colour can be rich (several hues in a chart, a rendered object with real materials, an image with its own light) as long as it stays inside the world and each colour means something.
 - If the brand has a real colour, it becomes the accent and leaves the surfaces. Without one, take the accent from the world.
@@ -37,8 +37,8 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 - On dark themes the primary button can be an off-white from the ramp with dark text, and the accent can live in a smaller place like the selection or a key figure.
 - Semantic colours only carry meaning, like green for a good change and red for an error, toned down to sit inside the palette.
 - Remove hue gradients on surfaces, gradient text, coloured glows and coloured shadows, radial colour washes and blobs behind content, and neon borders. A halo behind a real object that the project's system declares with a reason stays.
-- Borders are quiet hairlines: the primary text colour of the ramp at 6 to 10% opacity.
-- On dark themes depth comes from surface steps and hairlines, not shadows. A window or object floating over an image may keep a soft neutral shadow. On light themes shadows are neutral, soft and small.
+- Borders are quiet hairlines: the system's border colour, or, with none, the primary text colour of the ramp at 6 to 10% opacity.
+- On dark themes depth comes from surface steps and hairlines, not shadows. A window or object floating over an image may keep a soft neutral shadow. On light themes shadows are neutral and soft; where they go and how large they are comes from the system, or with none from `tokens.md`.
 - A gradient is allowed only as a small tone shift inside one neutral, like an active row going from #2b2b2b to #1f1f1f. Never from one hue to another.
 
 ## 3. Icons
@@ -46,7 +46,7 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 - Every emoji used as an icon, or as decoration in a label, becomes a line icon from one set: the set the project already has; with none, a set from the owner's list in `devorb:visual-direction`'s `references/ui-sources.json`.
 - One size and one stroke everywhere, 16 or 18px with a 1.5 stroke, unless the project's system sets others.
 - Icons take the colour of their text role, usually secondary or muted. They never get their own colours.
-- The icon box has the same width in every row and the gap to the label is fixed, 8 or 10, so labels align.
+- The icon box has the same width in every row and the gap to the label is fixed (the system's, or 8 or 10 with none), so labels align.
 - Drop icons that add nothing, like an emoji in every card title or before every section label. Categories that need telling apart carry their colour in the chart or its legend; a coloured dot beside a label appears only when it reports a real, measured state.
 
 ## 4. Copy
@@ -65,7 +65,7 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 ## 5. Type
 
 - Keep the project's families when they are part of a real brand or its system. A default nobody chose, like Inter, may be swapped when another family fits the character better; take it from the owner's list in `devorb:visual-direction`'s `references/ui-sources.json`. One family for the interface, plus at most one partner: a mono for figures and meta, or a display face for large headlines only.
-- A few sizes from a scale and two weights, 400 and 500, with 600 at most for rare emphasis. No 700 to 900 headings, no gradient text.
+- A few sizes from a scale. Weights come from the project's system; with none, two weights, 400 and 500, with 600 at most for rare emphasis. No gradient text.
 - Hierarchy comes from size and colour, not weight.
 - Sentence case everywhere. Labels like `NAVIGATION` or `PAID THIS MONTH` with wide tracking become `Navigation` and `Paid this month`.
 - Small text never gets negative letter spacing. Readability on small text means bigger, a bit bolder or slightly looser. Tight tracking is for large display text only.
@@ -76,20 +76,20 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 
 - Keep the regions and their places, and the sections and their order. Inside a section, alignment and proportions may change when that makes the screen clearer.
 - Keep the navigation the screen has. A sidebar stays a sidebar, at a width that fits its labels; a top bar stays a top bar. Its items, their grouping and their order stay.
-- Apps and dashboards keep real app proportions. The shell fills the viewport, content is fluid, usually capped around 1440 to 1600 wide, and the page is as long as its content. Never shrink an app into a narrow centred column.
+- Apps and dashboards keep real app proportions. The shell fills the viewport, content is fluid, capped at the system's width or, with none, around 1440 to 1600, and the page is as long as its content. Never shrink an app into a narrow centred column.
 - A screen drawn as a small window on a backdrop takes the viewport at desktop proportions. A drawn browser or operating-system frame (title bar, traffic lights, address bar) goes.
 - Hero, without changing the sections: show the real product. Use an asymmetric split, text on one side and the product given at least half the width, or text over a large product view below it. Everything stacked and centred is the template default; keep it only for a short hero with no visual. A generated scene behind the hero comes only after the user saw the prompt, the model and the size, and said yes (`visuals.md`).
 - In a split, centre the text block vertically against the visual, so neither side leaves a big empty corner. If the visual is much taller, shorten it instead of pushing the text down. Prefer one solid visual to floating cards and devices next to the text.
 - With a scene behind the hero, the text block sits in the upper part, between the navigation and the top of the product view, a little above the true middle.
 - Long headlines align left. Centred text works for one or two short lines.
-- One primary action and at most one secondary next to it. Anything else moves out of the hero, to a place on the page that already exists.
+- One primary action and at most one secondary next to it. Any other action stays where it is, drawn quieter: a text link or the secondary style.
 - Navigation stays quiet: logo, the existing links, one button. Log in is a quiet text link next to it, not a second button.
 - Compose the first screen as a whole. The hero fills the viewport height without a dead empty band. If the content is shorter, centre it or let the product view start low and run past the bottom edge, so the page invites a scroll.
 - On small screens, recompose instead of stacking the desktop columns into one long pile: the hero aligned left, the primary action at full width, the secondary visual dropped or simplified, a title that still leads. A dense preview gets fewer rows and columns instead of being zoomed down; no text in it goes below 11px. Navigation folds into one menu button only where it did not fit.
 
 ## 7. Details
 
-- Nested radius: an inner radius equals the outer radius minus the padding between them, never less than 4. Not everything is a pill.
+- Nested radius: an inner radius equals the outer radius minus the padding between them, never less than the smallest radius of the system (4 with none). Radii themselves come from the system, or with none from `tokens.md`. Not everything is a pill.
 - Counts and meta become quiet muted text instead of glowing pills; mono only where the direction asks for it.
 - Keyboard shortcuts become small keycaps. They stay where they were.
 - Charts sit on a muted grid with muted labels. No rainbow bars inside one series, no glowing bars, no uppercase day labels. A chart of placeholder noise gets example data that tells something, by the rule of the copy pass.
@@ -120,7 +120,7 @@ Read `visuals.md` and look at `refs.md` before this pass.
 - Remove motion that loops for no reason: `animate-pulse` or `animate-ping` on things that are not live, shimmer on headings, breathing glows, floating elements and parallax.
 - Remove `transition-all`, bouncy springs, `hover:scale` on cards and anything that moves more than a few pixels on hover.
 - Keep motion that explains something. A hover is a quick colour or surface change, a press is a tiny scale down, a menu fades and rises a few pixels from where it opens, a changed number tweens.
-- Name the properties you transition, like `transition-colors` or `transition-[transform,opacity]`, instead of a catch-all. Never animate width, height, top, left, margins or large blurs: they stutter on weak devices.
+- Name the properties you transition, like `transition-colors` or `transition-[transform,opacity]`, instead of a catch-all. Never animate width, height, top, left or margins: they stutter on weak devices. Other properties follow the system; with none, transition colour, background, border, opacity and transform only.
 - The easing and durations of the project's system; with none, the one curve and few durations of `tokens.md`. Short for feedback, a little longer for things that enter.
 - At most one entrance on load: a short fade and rise for the main content with a small stagger. Not every card flying in from a different side.
 
@@ -130,11 +130,11 @@ Read `visuals.md` and look at `refs.md` before this pass.
 - [ ] The same regions, the same sections in the same order, every link, control, notification, shortcut hint and data item still there and working
 - [ ] Every spacing value is on the 4px scale or the project's system, and equal things have equal sizes
 - [ ] Icons, labels and numbers each sit in one aligned column
-- [ ] One tinted neutral ramp, three text roles at 4.5:1, the accent rule of this page kind
+- [ ] The system's colours, or with none one tinted neutral ramp and three text roles; all text at 4.5:1; the accent rule of this page kind
 - [ ] No hue gradients, gradient text, glows, coloured shadows or colour blobs
 - [ ] No emoji left in the interface
 - [ ] One icon set at one size and stroke, from the project or the owner's list
-- [ ] Type from the project or the owner's list, weights 400 to 600, no uppercase tracked labels, no italic, no negative tracking on small text
+- [ ] Type from the project or the owner's list, weights from the system or 400 to 600, no uppercase tracked labels, no italic, no negative tracking on small text
 - [ ] No exclamation marks, no trailing periods on short strings, no greeting headline, no unverified claims
 - [ ] Example data reads as example data
 - [ ] Numbers in one format with tabular figures
