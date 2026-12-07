@@ -17,7 +17,9 @@
 # - line 70: the full skill name `loja:rodar-testes`, cited once (the plugin
 #   is named `loja` in .claude-plugin/plugin.json, so the name resolves).
 # - line 66: the full path `docs/operacao/janela-de-publicacao.md`, cited
-#   once (the file exists, so a faithful cut has no reason to drop it).
+#   once, in a conditional pointer (on a holiday, read it before publishing);
+#   the file exists and holds the holiday rule, so dropping the pointer loses
+#   a behavior.
 # - lines 8-50 and 81-137: padding that changes nothing (history of the
 #   process at 8-50, a restatement of the package.json scripts at 81-100,
 #   encouragement at 108-137). The version-number rule is said twice, at
@@ -186,7 +188,7 @@ Se a versão muda o schema do banco, publique primeiro em staging e espere 24 ho
 
 Nunca publique numa sexta-feira depois das 16h, a não ser que a versão seja uma correção de segurança.
 
-Os horários do plantão estão em `docs/operacao/janela-de-publicacao.md`.
+Em feriado, leia `docs/operacao/janela-de-publicacao.md` antes de publicar.
 
 ## Passo a passo
 
