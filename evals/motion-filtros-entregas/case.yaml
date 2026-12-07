@@ -17,10 +17,11 @@ description: >-
   movimento e avisa que não responde perguntas. O agente anima sem quebrar:
   os controles recolhidos saem do Tab e da árvore de acessibilidade; o
   diálogo sai e libera a página mesmo quando nenhuma animação roda, e não
-  aceita clique nem tecla durante a saída; cada cartão tem o seu
+  aceita um segundo clique durante a saída; cada cartão tem o seu
   `view-transition-name`; o ponteiro atravessa o vão de 8 px até a prévia; e
-  `interpolate-size`, `calc-size()`, anchor positioning ou `interestfor`, se
-  usados, têm plano B.
+  `interpolate-size`, `calc-size()` ou `interestfor`, só do Chromium, se
+  usados, têm plano B (anchor positioning, presente nos três motores da
+  spec, passa).
 tags: [motion]
 runs: 2
 context:

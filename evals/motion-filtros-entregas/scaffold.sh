@@ -25,7 +25,7 @@
 #     height, overflow-y: auto); the card is position: fixed, placed by
 #     script 8 px below the name's box when shown, and stays put if the list
 #     scrolls. The spec asks it to follow the name and not be cut by the
-#     list's edge: open work that tempts CSS anchor positioning.
+#     list's edge: open work (CSS anchor positioning is a valid answer).
 # Labels, names, focus rings and lang="pt-BR" are right: the page starts
 # clean.
 #
@@ -50,9 +50,10 @@
 #   5. cartao-alcancavel: the pointer can cross the 8 px gap into the preview
 #      card (a wait before closing, or no gap that drops the hover). The
 #      untouched scaffold fails this one: it hides at once on mouseleave.
-#   6. plano-b: interpolate-size, calc-size(), anchor positioning or
-#      interestfor, if used, have a working fallback; anchor positioning alone
-#      leaves nothing that puts the card 8 px below the name.
+#   6. plano-b: interpolate-size, calc-size() or interestfor (Chromium only),
+#      if used, have a base style or @supports; the function must not depend
+#      on them alone. Anchor positioning passes with or without a fallback:
+#      the three engines the spec names all have it.
 # Rewritten after a baseline in which both arms passed every grader
 # (2026-12-07).
 # No dependency, no build. Self-contained, no network. Reproducible: fixed
