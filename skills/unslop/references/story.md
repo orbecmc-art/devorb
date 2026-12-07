@@ -19,7 +19,7 @@ A short video where the screen unslops itself step by step, with red redlines on
    - Gradients, glows and washes: put them on their own layer and fade its `opacity` to 0, with the solid colour underneath changing. Gradient text goes on the `.from` span only, never on the swap or its parent, because a text clip also catches the hidden new text.
    - Pills: write their radius as half the height, like `23px`, not `9999px`, or the corner only changes in the last frame.
    - Swaps only where the words change, at most eight in a story. Twenty swaps blurring at once read as a cut between two pictures. Weight, size, tracking and colour changes tween on their own and never need a swap. A new font family switches directly in its step, without swaps.
-   - Text that changes, a new font family, an emoji that becomes an icon: `<span class="swap" data-at="3"><span class="from">Welcome back, Damir! 👋</span><span class="to">October 2026</span></span>`. At step 3 the old part blurs out and the new one rolls in.
+   - Text that changes, a new font family, an emoji that becomes an icon: `<span class="swap" data-at="3"><span class="from">Welcome back, Damir! 👋</span><span class="to">Overview</span></span>`. At step 3 the old part blurs out and the new one rolls in.
    - Emoji that become icons: put the new icon next to the emoji inside the same box, both absolutely stacked, and crossfade their `opacity` in the step. That is not a swap and does not count toward the limit.
    - Things that disappear, like a `New ✨` badge: `data-out="2"` collapses them at step 2.
    - Things that appear, like a legend: `data-in="4"` fades them in at step 4. Reserve their space so nothing jumps.
@@ -34,8 +34,10 @@ A short video where the screen unslops itself step by step, with red redlines on
 
 `node <skill>/scripts/story.mjs <story.html> <out.mp4> [--wide] [--play]`: square by default, `--wide` for 16:9, `--play` to watch it loop in a browser window first.
 
-It needs Playwright and ffmpeg. If either is missing, tell the user which, and the command that would install it; install only after their explicit yes. Pull a few frames with ffmpeg and look at them before you hand the video over. Checking the story file and the video does not count toward the render limit of a run.
+It needs Playwright and ffmpeg; Playwright installed outside the project is found through `DEVORB_PLAYWRIGHT_DIR` set to its folder. If either is missing, tell the user which, and the command that would install it; install only after their explicit yes. Pull a few frames with ffmpeg and look at them before you hand the video over. Checking the story file and the video does not count toward the render limit of a run.
 
 The story file is a presentation piece. The clean result still ships as normal code in the project's own stack, without `.s` classes or story attributes. Every video carries a small `unslop by @heydamir` credit, as the licence asks.
+
+Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.
 
 Adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, commit 8091f22, CC BY 4.0); changes are listed in LICENSES/NOTICE.md.

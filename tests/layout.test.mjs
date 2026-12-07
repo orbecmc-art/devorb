@@ -179,8 +179,14 @@ test('unslop lends text under CC BY 4.0 and tracks only its markdown', () => {
 test('every adapted unslop file ends with the credit to its author', () => {
   const text = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
   const credit = 'Adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, commit 8091f22, CC BY 4.0); changes are listed in LICENSES/NOTICE.md.';
-  for (const f of ['SKILL.md', ...['passes', 'signs', 'tokens', 'visuals', 'effects', 'refs', 'story'].map((n) => `references/${n}.md`)]) {
+  const author = 'Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.';
+  const both = ['SKILL.md', ...['passes', 'signs', 'tokens', 'visuals', 'effects', 'refs', 'story'].map((n) => `references/${n}.md`)];
+  for (const f of both) {
     assert.equal(text(`skills/unslop/${f}`).trimEnd().split('\n').at(-1), credit, f);
+  }
+  // The author's own line asks to be kept: it comes first, then a blank line, then DevOrb's.
+  for (const f of both) {
+    assert.deepEqual(text(`skills/unslop/${f}`).trimEnd().split('\n').slice(-3), [author, '', credit], f);
   }
   assert.match(text('LICENSES/NOTICE.md'), /## `skills\/unslop\/`/);
 });

@@ -4,6 +4,7 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 
 ## Contents
 
+- Working from a link
 - 1. Spacing
 - 2. Colour
 - 3. Icons
@@ -14,6 +15,14 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 - 8. Visuals
 - 9. Motion
 - Checklist
+
+## Working from a link
+
+Only a link or a saved page, no code: save it with `node <skill>/scripts/snapshot.mjs <url-or-file> <out.html> [--dark | --light] [--width N] [--height N]` and work on a copy. The script needs Playwright: when it is installed outside the project, set `DEVORB_PLAYWRIGHT_DIR` to that folder; install it only after the user's explicit yes.
+
+- Add `--dark` or `--light` to match the theme the user sees.
+- The script also saves a screenshot of the live page beside the copy (`original.live.png` for `original.html`). Render the saved copy and compare the two before trusting it.
+- Backgrounds drawn by script (canvas, WebGL) do not survive the snapshot: describe them in the audit from the live page.
 
 ## 1. Spacing
 
@@ -28,7 +37,7 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 ## 2. Colour
 
 - Build from one neutral ramp, tinted toward the world from the direction. Background, raised surfaces, borders and text all come from that ramp.
-- Surfaces the project's system sets stay as they are. With no system, in apps and dashboards the world tints the surfaces only slightly: graphite, or a ramp just as quiet. People look at them for hours, and the content carries the colour, so a background that reads as orange, brown, blue or green has gone too far, and the world shows mostly in the accent, the charts and the moments. Landing pages can tint their surfaces further toward the world.
+- Surfaces the project's system sets stay as they are. With no system, the chrome stays quiet: low-chroma neutrals tinted toward the world. The ramp, and light or dark, follow the direction and the theme the screen already has: a light screen stays light unless the direction gives a reason, and graphite is one ramp, not the default. In apps and dashboards the world tints the surfaces only slightly. People look at them for hours, and the content carries the colour, so a background that reads as orange, brown, blue or green has gone too far, and the world shows mostly in the accent, the charts and the moments. Landing pages can tint their surfaces further toward the world.
 - Text roles from the system; with none, three: primary, secondary and muted. Not ten slightly different lavenders. Every text role reaches 4.5:1 on its surface, in every case.
 - Accent in the chrome: one in an app or panel, used rarely, for the primary action, the selection or the one number that matters. On a persuasion page a complementary pair is allowed, one hue leading per section. A colour the project's system fixes wins: a single fixed colour stays single.
 - The moments from the direction are the exception. Inside them colour can be rich (several hues in a chart, a rendered object with real materials, an image with its own light) as long as it stays inside the world and each colour means something.
@@ -39,12 +48,11 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 - Remove hue gradients on surfaces, gradient text, coloured glows and coloured shadows, radial colour washes and blobs behind content, and neon borders. A halo behind a real object that the project's system declares with a reason stays.
 - Borders are quiet hairlines: the system's border colour, or, with none, the primary text colour of the ramp at 6 to 10% opacity.
 - On dark themes depth comes from surface steps and hairlines, not shadows. A window or object floating over an image may keep a soft neutral shadow. On light themes shadows are neutral and soft; where they go and how large they are comes from the system, or with none from `tokens.md`.
-- A gradient is allowed only as a small tone shift inside one neutral, like an active row going from #2b2b2b to #1f1f1f. Never from one hue to another.
-- Gradient syntax that survives this pass is deliberate and counted: each one belongs to one of the one or two moments, or it is replaced. Hairlines, grid lines and dividers are borders or SVG lines, never gradient backgrounds.
+- A gradient lives only inside one of the one or two moments. An active row, a tone shift or a raised surface is a flat tone step, never a gradient. Gradient syntax that survives this pass is deliberate and counted: each one belongs to one of the one or two moments, or it is replaced. Hairlines, grid lines and dividers are borders or SVG lines, never gradient backgrounds.
 
 ## 3. Icons
 
-- Every emoji used as an icon, or as decoration in a label, becomes a line icon from one set: the set the project already has; with none, a set from the owner's list in `devorb:visual-direction`'s `references/ui-sources.json`.
+- Every emoji used as an icon, or as decoration in a label, becomes a line icon from one set: the set the project already has; with none, a set from the owner's list in `devorb:visual-direction`'s `references/ui-sources.json`. Use the chosen set. If it cannot be installed or fetched now, write the code against it, or on a static page say plainly that the icons are hand-drawn stand-ins and which set they stand for; the report says it still has to be installed. Never hand-build icons silently.
 - One size and one stroke everywhere, 16 or 18px with a 1.5 stroke, unless the project's system sets others.
 - Icons take the colour of their text role, usually secondary or muted. They never get their own colours.
 - The icon box has the same width in every row and the gap to the label is fixed (the system's, or 8 or 10 with none), so labels align.
@@ -54,7 +62,7 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 
 - Headlines say what the product does for whom, in plain words, so they could not fit another product. Use the facts already on the page; invent none.
 - No exclamation marks in interface text, and never `!!`.
-- No greeting headlines like `Welcome back, Damir! 👋`. The title names the context, like the page name or the period, for example `October 2026`.
+- No greeting headlines like `Welcome back, Damir! 👋`. The title names the page with words the screen already has, its section or navigation name, for example `Overview`; never a date or fact the page did not show. A user's name that sat in a removed greeting is listed in the report as removed content, for the user to place.
 - Short labels: `Search`, not `Search anything...`.
 - A change says what it compares to: `+12% vs last month`, `3 fewer vs last month`.
 - Headlines, subheads, labels, buttons and captions end without a period. Only paragraphs of several sentences keep their periods.
@@ -65,12 +73,12 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 
 ## 5. Type
 
-- Keep the project's families when they are part of a real brand or its system. A default nobody chose, like Inter, may be swapped when another family fits the character better; take it from the owner's list in `devorb:visual-direction`'s `references/ui-sources.json`. One family for the interface, plus at most one partner: a mono for figures and meta, or a display face for large headlines only.
+- Keep the project's families when they are part of a real brand or its system. Otherwise the direction chooses, never habit: a default nobody chose, like Inter with no reason, is a candidate to change; take the new family from the table "Free pairs by category" in `devorb:design-system`'s `references/typography.md`. One family for the interface, plus at most one partner: a mono for figures and meta, or a display face for large headlines only.
 - A few sizes from a scale. Weights come from the project's system; with none, two weights, 400 and 500, with 600 at most for rare emphasis. No gradient text.
 - Hierarchy comes from size and colour, not weight.
 - Sentence case everywhere. Labels like `NAVIGATION` or `PAID THIS MONTH` with wide tracking become `Navigation` and `Paid this month`.
 - Small text never gets negative letter spacing. Readability on small text means bigger, a bit bolder or slightly looser. Tight tracking is for large display text only.
-- Numbers use `tabular-nums` and one format across the screen. If one figure is `$48,210`, the next is not `$124,860.40`.
+- Numbers use `tabular-nums` and one format across the screen. Unifying never drops a digit or a decimal the data has and never changes a value: `$124,860.40` keeps its cents and `07` keeps its zero, so pad the others to match (`$48,210.00`).
 - No italic for emphasis.
 
 ## 6. Layout
@@ -136,11 +144,11 @@ Read `visuals.md` and look at `refs.md` before this pass.
 - [ ] The system's colours, or with none one tinted neutral ramp and three text roles; all text at 4.5:1; the accent rule of this page kind
 - [ ] No hue gradients, gradient text, glows, coloured shadows or colour blobs
 - [ ] No emoji left in the interface
-- [ ] One icon set at one size and stroke, from the project or the owner's list
-- [ ] Type from the project or the owner's list, weights from the system or 400 to 600, no uppercase tracked labels, no italic, no negative tracking on small text
+- [ ] One icon set at one size and stroke, from the project or the owner's list; hand-drawn stand-ins named as such in the report
+- [ ] Type from the project or `devorb:design-system`'s pairs table, weights from the system or 400 to 600, no uppercase tracked labels, no italic, no negative tracking on small text
 - [ ] No exclamation marks, no trailing periods on short strings, no greeting headline, no unverified claims
 - [ ] Example data reads as example data
-- [ ] Numbers in one format with tabular figures
+- [ ] Numbers in one format with tabular figures, no digit or value changed
 - [ ] Nested radii add up; buttons share the control radius
 - [ ] Table row states read apart: header, value in use, selection and keyboard focus
 - [ ] No drawn browser or OS window; no status dot without a real state behind it
@@ -149,5 +157,7 @@ Read `visuals.md` and look at `refs.md` before this pass.
 - [ ] No looping or bouncy motion, no animated layout properties
 - [ ] No new file but image assets and the copies of step 1; no commit unless asked
 - [ ] Template check: swap the product name for another product's. If the screen still fits, push the direction harder in the copy, the visual and the signature
+
+Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.
 
 Adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, commit 8091f22, CC BY 4.0); changes are listed in LICENSES/NOTICE.md.

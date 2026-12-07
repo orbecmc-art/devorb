@@ -39,7 +39,7 @@ What tends to fail:
 
 ## Objects for moments
 
-Besides scenes, single objects can sit inside the interface, like a payment card, a parcel, a coffee cup or a notebook from the product's world. They make a coded preview feel real. Build them in code when you can; generate them under the same yes as a scene.
+Besides scenes, single objects can sit inside the interface, like a payment card, a parcel, a coffee cup or a notebook from the product's world. They make a coded preview feel real. Build them in code when you can; generate each one only after its own yes, as for a scene.
 
 - Ask for one object, studio lit, on a plain background in the exact page colour, with a soft contact shadow and nothing else in frame.
 - Ask for the angle you need in the layout, like "tilted 20 degrees, seen slightly from above".
@@ -51,8 +51,8 @@ Besides scenes, single objects can sit inside the interface, like a payment card
 
 Look for an image generation tool among the tools you have. If there is one:
 
-- Show the user the prompt, the model and the size, and wait for their yes before running: generation can cost money.
-- Run once. Judge the result against the one sentence and the palette before trying again, and change the prompt rather than rerolling the same one.
+- Show the user the prompt, the model and the size, and wait for their yes before running: generation can cost money. Every generation, a retry or a second object included, shows its prompt, model and size and waits for its own yes.
+- Run once. Judge the result against the one sentence and the palette before asking for another run, and change the prompt rather than rerolling the same one.
 - Save the result into the project's assets, not a temporary URL.
 
 Without a tool, or without the yes, say so before the visuals pass. Leave the slot empty and put the prompt in your report, not on the page. The empty slot is a plain surface step of the exact size, with the radius of the layout and no text inside, so nothing unfinished can ship by accident. Tell the user which kind of service can generate it and the file name to save it under.
@@ -76,5 +76,7 @@ Build the prompt from these parts, in this order:
 - Keep it static, or give it one slow, subtle motion that fits the subject. No parallax.
 - A treatment in code, like a duotone into the page palette, can make a generated image feel native. Use one only when it fits the character, never as new decoration.
 - Load the hero image with high priority and give it fixed dimensions so the layout does not jump.
+
+Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.
 
 Adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, commit 8091f22, CC BY 4.0); changes are listed in LICENSES/NOTICE.md.

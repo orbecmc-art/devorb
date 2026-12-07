@@ -56,8 +56,9 @@ Adapted from unslop by Damir Sokolovsky
 Adapted from unslop by Damir Sokolovsky
 (https://github.com/heydamir/unslop, commit
 `8091f22aaf303843caf45528541f746b4767e3de`), CC BY 4.0, see
-`unslop-CC-BY-4.0.txt`. Each adapted file ends with a credit line to the
-author.
+`unslop-CC-BY-4.0.txt`. Each adapted Markdown file ends with the author's
+own credit line, then DevOrb's; the six adapted script and test files carry
+DevOrb's credit line as a header comment.
 
 - `SKILL.md` and `references/passes.md` from the source's
   `skills/unslop/SKILL.md`: cut to DevOrb's 10,000-byte ceiling, with the
@@ -102,10 +103,13 @@ Changed by DevOrb: the right-to-left and Chinese, Japanese and Korean rules
 (`rtl.md`, `cjk.md`) removed; a value rule with two cases (the project's
 system holds; without one, `tokens.md` whole); six points where DevOrb's
 rules win (a complementary accent pair allowed on persuasion pages, icons
-and font families from the project or the owner's list instead of the
-source's defaults, no drawn browser or OS window, a status dot only for
-real state, example data that reads as example data, the real product
+from the project or the owner's list and font families from the project or
+`devorb:design-system`'s pairs table instead of the source's defaults, no
+drawn browser or OS window, a status dot only for real state, example data that reads as example data, the real product
 before a generated hero scene); the screen keeps its regions, sections,
 functions and content; the skill creates no design documents and does not
 commit; installing Playwright or ffmpeg and paid image generation need the
-user's explicit yes.
+user's explicit yes; the muted-text and semantic colour values of
+`tokens.md` moved by the smallest lightness step, hue kept, so every text
+role reaches 4.5:1 on every surface of its ramp, where the source's stayed
+near it.

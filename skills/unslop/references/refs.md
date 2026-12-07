@@ -14,4 +14,6 @@ What they share: one bright element per screen, quiet chrome around it, a visual
 
 Several of these screens lead with a painted or rendered scene. In DevOrb the real product comes first, and a generated scene only after the user has seen the prompt, the model and the size and said yes (`visuals.md`).
 
+Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.
+
 Adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, commit 8091f22, CC BY 4.0); changes are listed in LICENSES/NOTICE.md.

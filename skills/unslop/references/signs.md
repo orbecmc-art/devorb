@@ -100,4 +100,6 @@ Not slop, but what a cleaned-up screen falls back to when nobody made a decision
 - A hero visual that is an empty box or a generic picture → the real product or a preview of it in code
 - Every product getting the same layout, type and palette → let the direction choose
 
+Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.
+
 Adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, commit 8091f22, CC BY 4.0); changes are listed in LICENSES/NOTICE.md.

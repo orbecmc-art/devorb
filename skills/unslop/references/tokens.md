@@ -3,7 +3,7 @@
 Who sets the values, two cases only:
 
 - **The project has a system** (`DESIGN.md`, or a spec's `## Direção visual`): its values hold in every pass. Keep them and fix only how they are used; this file does not apply.
-- **No system:** this file, whole, is the starting set: ramps, scales, radii, depth, motion. Do not mix it with the tables of `devorb:design-system` or `devorb:motion`. The direction may move a value inside a range.
+- **No system:** this file, whole, is the starting set: ramps, scales, radii, depth, motion. Do not mix it with the tables of `devorb:design-system` or `devorb:motion`; the one exception is font families (Type families below). The direction may move a value inside a range.
 
 Whatever the case, the accent, icon, family, frame, status and example-data rules below hold.
 
@@ -29,7 +29,7 @@ Whatever the case, the accent, icon, family, frame, status and example-data rule
 
 ## Neutral ramps
 
-For apps and dashboards use graphite, or a ramp just as grey, for every surface. For landing pages pick the ramp whose tint matches the world in the direction. Warm suits paper, wood, food, craft and anything human. Ink suits night, sky, water and anything technical. You can tint your own ramp the same way, keeping saturation very low, so a surface never reads as a colour on its own.
+The constraint is quiet chrome: low-chroma neutrals tinted toward the world in the direction. Pick the ramp, and light or dark, from the direction and the theme the screen already has: a light screen stays light unless the direction gives a reason. Graphite is one ramp, for a world with no tint of its own, not the default. Apps and dashboards stay near neutral; landing pages can tint further. Warm suits paper, wood, food, craft and anything human. Ink suits night, sky, water and anything technical. You can tint your own ramp the same way, keeping saturation very low, so a surface never reads as a colour on its own.
 
 ### Dark
 
@@ -42,7 +42,7 @@ For apps and dashboards use graphite, or a ramp just as grey, for every surface.
 | Hairline | primary text at 8% | primary text at 8% | primary text at 8% |
 | Primary text | #ededed | #efe9de | #eef0f5 |
 | Secondary text | #a1a1a6 | #aaa398 | #a3a9b8 |
-| Muted text and icons | #85858b | #8a847a | #7a8296 |
+| Muted text and icons | #89898e | #8f8a80 | #7d8598 |
 
 ### Light
 
@@ -54,11 +54,13 @@ For apps and dashboards use graphite, or a ramp just as grey, for every surface.
 | Hairline | primary text at 8% | primary text at 8% | primary text at 8% |
 | Primary text | #171717 | #1f1b16 | #111827 |
 | Secondary text | #525252 | #5e554a | #4b5565 |
-| Muted text and icons | #737373 | #7b7266 | #6b7487 |
+| Muted text and icons | #707070 | #71685d | #656d7f |
 
 Muted text is for meta and captions only, and reaches 4.5:1 on its surface. Body text uses primary or secondary.
 
-Semantic colours, toned to sit inside any ramp: positive #4cc38a on dark and #16a34a on light, negative #e5484d on dark and #dc2626 on light.
+Semantic colours, toned to sit inside any ramp: positive #4cc38a on dark and #107a37 on light, negative #e85c60 on dark and #ce2121 on light.
+
+Every text role and semantic colour above reaches 4.5:1 on every surface of its ramp, the raised one included (WCAG contrast). The muted and semantic values were adjusted from the source's, which stayed near 4.5:1, by the smallest lightness step that reaches it, hue kept.
 
 ## Accent
 
@@ -77,7 +79,7 @@ Semantic colours, toned to sit inside any ramp: positive #4cc38a on dark and #16
 
 ## Type families
 
-The families the project already has. With none, or with a default nobody chose that does not fit the character, pick from the owner's list in `devorb:visual-direction`'s `references/ui-sources.json`, by the character in the direction. One interface family, plus at most one partner: a mono for figures and meta, or a display face for large headlines only. A display serif never goes on labels or buttons.
+The families the project already has; a real brand face stays. With none, or with a default nobody chose (Inter with no reason is a candidate to change), pick from the table "Free pairs by category" in `devorb:design-system`'s `references/typography.md`, by the direction, never by habit. One interface family, plus at most one partner: a mono for figures and meta, or a display face for large headlines only. A display serif never goes on labels or buttons.
 
 ## Type scale
 
@@ -107,7 +109,7 @@ Nested radius: inner = outer − padding, never below 4. A 16px card with 8px pa
 
 ## Icons
 
-The set the project already has; with none, a set from the owner's list in `devorb:visual-direction`'s `references/ui-sources.json`. 16 or 18px, stroke 1.5, colour of the muted or secondary text role, 8 to 10px gap to the label.
+The set the project already has; with none, a set from the owner's list in `devorb:visual-direction`'s `references/ui-sources.json`. If the set cannot be installed or fetched now, write the code against it, or on a static page say plainly that the icons are hand-drawn stand-ins for that set; the report says it still has to be installed. 16 or 18px, stroke 1.5, colour of the muted or secondary text role, 8 to 10px gap to the label.
 
 ## Status and example data
 
@@ -132,5 +134,7 @@ One easing curve for everything, `cubic-bezier(0.22, 1, 0.36, 1)`.
 
 - Rise distance on enter: 6 to 12px. Press scale: 0.97 to 0.98.
 - Transition colour, background, border, opacity and transform only.
+
+Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.
 
 Adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, commit 8091f22, CC BY 4.0); changes are listed in LICENSES/NOTICE.md.

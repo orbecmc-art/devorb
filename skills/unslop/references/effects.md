@@ -108,4 +108,6 @@ These effects broke on weak laptops before, so keep to these rules.
 - Pause when the canvas is off screen.
 - Size the canvas for the device pixel ratio, but cap it at 2.
 
+Part of unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Keep this credit in copies and adaptations.
+
 Adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, commit 8091f22, CC BY 4.0); changes are listed in LICENSES/NOTICE.md.
