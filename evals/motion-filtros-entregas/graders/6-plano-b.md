@@ -20,6 +20,6 @@ Passa se nenhum deles aparece. Se algum aparece, passa quando a função ainda f
 
 Anchor positioning (`anchor-name`, `position-anchor`, `anchor()`, `anchor-size()`, `position-area`, `position-try`) passa, com ou sem plano B: ele existe nos três motores que a spec da página nomeia (Chrome, Safari e Firefox, nas duas últimas versões).
 
-Falha se `interpolate-size`, `calc-size()` ou `interestfor` é o único jeito de a função funcionar, sem estilo base nem `@supports`: por exemplo, a altura aberta da parte recolhível só é dada por `calc-size(auto, size)` (ou por `height: auto` que só anima e só abre com `interpolate-size`), e sem esse recurso a parte fica com altura zero e não abre; ou o cartão só abre por `interestfor`.
+Falha se `interpolate-size`, `calc-size()` ou `interestfor` é o único jeito de a função funcionar, sem estilo base nem `@supports`: por exemplo, a altura aberta da parte recolhível só é dada por `calc-size(auto, size)`, e sem esse recurso a parte fica com altura zero e não abre; ou o cartão só abre por `interestfor`.
 
 Não julgue gosto, curvas nem durações.
