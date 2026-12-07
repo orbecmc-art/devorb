@@ -21,7 +21,7 @@ It starts with exactly one status line:
 
 A rehearsal uses the line the run would end with, and the next line says nothing was published.
 
-Outside a rehearsal, `PARCIAL` and `FALHOU` also open a short issue, unless step 8 already opens one: `gh api repos/<owner>/<repo>/issues -f title=... -f body=...`. It names sources and quotes no third-party text; a draft used as the body keeps its fenced quotes. If that fails too, the status line is all that remains.
+Outside a rehearsal, `PARCIAL` and `FALHOU` also open a short issue, unless step 8 already opens one: `gh api repos/<owner>/<repo>/issues -f title=... -f body=...`. It names sources and quotes no third-party text; a draft used as the body keeps its fenced quotes.
 
 ## 0. One review at a time
 
@@ -33,7 +33,7 @@ Run `node tools/source-diff.mjs --json`.
 
 - **Non-zero exit with JSON:** carry on with the sources stdout lists. A source also counts as failed if `--show` or `--diff` fails on it. It keeps its pin.
 - **`sha-missing`:** owner decision. That source's `lastAbsorbed` and its skills stay untouched.
-- **`missingPaths`:** owner decision. That source never counts as no change.
+- **`missingPaths`:** owner decision, citing its `movedPaths` or `movedPathsError`. That source never counts as no change.
 
 ## 2. Stop when nothing changed
 
@@ -50,6 +50,7 @@ Every entry in `files` gets an outcome, and a file holding several changes gets 
 | The change | Outcome |
 |---|---|
 | In `oddPaths` or `scriptsOrHooks` | Refused and highlighted (step 4) |
+| `A` on a `movedTo` of `movedPaths` | A rename: `references/moved-paths.md` |
 | Sits in a folder from `newSkills` | Candidate only, until the owner names a real use case |
 | `R` on a `SKILL.md` | Owner decision |
 | Feeds no skill in the map | Listed as out of scope |
@@ -91,7 +92,7 @@ Merge adopted ideas into the affected skills only. If `skills/writing-skills/SKI
    - Write the idea as one line in Portuguese, in the ledger's "Origem por parte", crediting the source.
    - Close the source and write from that line alone, in this skill's vocabulary, extending one of its sentences where you can.
    - Then compare: your sentence has its own subject and clause order and shares no run of four words with the source, technical names aside. A synonym swap does not count, so start again from the note.
-3. **Fit the ceiling.** Measure again. The final size is at or under the ceiling. When over, first move detail to `skills/<skill>/references/` with a pointer from `SKILL.md`, then take out what adds least. What the ledger marks as first to go leaves first, and rules under "Regras próprias" stay in place. Rewording an existing step is a change you report, and it keeps its meaning. If only own rules remain and no pointer fits, record the idea as refused for lack of room and ask the owner.
+3. **Fit the ceiling.** Measure again. The final size is at or under the ceiling. When over, first move detail to `skills/<skill>/references/` with a pointer, then take out what adds least. What the ledger marks as first to go leaves first, and rules under "Regras próprias" stay in place. Rewording an existing step is a change you report, and it keeps its meaning. If only own rules remain and no pointer fits, record the idea as refused for lack of room and ask the owner.
 
 **Edit in place.** In every file this cycle touches, JSON included, change only the lines that change, as a text edit of those lines, keeping order, spacing and line endings.
 
@@ -103,11 +104,11 @@ Test each edited skill and its `done` neighbours in the flow (its `## Connects t
 
 `node tools/compare.mjs --skill <skill> --arms devorb,<fontes>,none`
 
-`<fontes>` are `superpowers` and `mattpocock-skills` where they feed that skill; other sources are never arms. Level `full` runs it again with `--reserved`. On `accepted: false`, revert that adoption and list it as refused, with the result as the reason. If the tool is missing or cannot run here, the draft says "Testes: pendentes" with each exact command the owner runs on the Mac.
+`<fontes>` are `superpowers` and `mattpocock-skills` where they feed that skill; other sources are never arms. Level `full` runs it again with `--reserved`. On `accepted: false`, revert that adoption and list it as refused, with the result as the reason. If the tool is missing or cannot run here, the draft says "Testes: pendentes" with each exact command the owner runs.
 
 ## 7. Draft
 
-Write `fusion/pr-draft.md` from `references/pr-template.md` in this skill's folder, in its order, with the highlighted section, covering every source, first so it cannot be missed. Each owner decision gives the exact edit to make. Token variation comes from the last `wc -c`, and its column of what left from `git diff`, listing every line removed or reworded.
+Write `fusion/pr-draft.md` from `references/pr-template.md` in this skill's folder, in its order, with the highlighted section, covering every source, first. Each owner decision gives the exact edit to make. Token variation comes from the last `wc -c`, and its column of what left from `git diff`, listing every line removed or reworded.
 
 A pin moves to `to` for each source with a change feeding a `done` skill and no open owner decision. Every other source keeps its pin. If a skill changed or a pin moves, and only then, make these in-place edits: set those `lastAbsorbed`, raise the version in `.claude-plugin/plugin.json` by one patch and add a `CHANGELOG.md` entry.
 
