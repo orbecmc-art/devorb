@@ -49,7 +49,7 @@ At the container's real width, at 320 px, at the widest layout, and with the roo
 | A heading breaks in the middle of a word with room to spare | `word-break: break-all` | `overflow-wrap` on the heading |
 | The row's last control disappears or is clipped | the text before it grew and nothing stopped it | `min-width: 0` on the middle, `flex-shrink: 0` on the action |
 | A status badge splits over two lines | the badge may shrink | `white-space: nowrap` on the badge |
-| Text ends in an ellipsis and the rest is nowhere, or only in a `title` | the cut text has no reveal a keyboard or a finger can open; a `title` shows only under a resting mouse | a tooltip that opens on focus and on tap too, a disclosure, or a detail view |
+| Text ends in an ellipsis and the rest is nowhere, or only in a `title` | the cut text has no reveal a keyboard or a finger can open; a `title` appears under a resting mouse, never on focus or tap | a tooltip that opens on focus and on tap too, a disclosure, or a detail view |
 | Accents cut off at the top of a line | `overflow: hidden` on a box with tight `line-height` | the text box's height and overflow |
 | Initials wrong or a broken glyph in the avatar | initials cut by character position, not by letter | the initials function |
 | A lone dash or an empty line where a field was missing | a stand-in printed for an absent value | the optional field's render |
