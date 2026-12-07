@@ -14,11 +14,11 @@
 _Avoid_: Purchase, transaction
 
 **Invoice**:
-A request for payment sent to a customer after delivery.
+A request for payment for an **Order**, sent to its **Customer** after delivery.
 _Avoid_: Bill, payment request
 
 **Customer**:
-A person or organization that places orders.
+A person or organization that places an **Order**.
 _Avoid_: Client, buyer, account
 ```
 
@@ -27,6 +27,7 @@ _Avoid_: Client, buyer, account
 - **Be opinionated.** When several words name the same concept, pick the best one and list the others under `_Avoid_`.
 - **Keep definitions tight.** One or two sentences. Define what the concept is, not what it does or how the code stores it.
 - **Only terms specific to this project.** General programming concepts (timeouts, error types, utility patterns) stay out even if the project uses them everywhere. Before adding a term, ask: is this unique to this domain, or general programming? Only the first belongs.
+- **Bold other glossary terms inside a definition.** When a definition mentions another term, write it as `**Order**`, and let the sentence around it say how the two relate.
 - **Group terms under subheadings** when natural clusters emerge. A single cohesive area can stay a flat list.
 
 ## One context or several

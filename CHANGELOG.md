@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.18.1
+
+- Ciclo mensal 2026-11: 11 fontes mudaram, 52 arquivos lidos, 9 ideias adotadas em 4 skills.
+- `motion`: `filter` e `clip-path` saem da faixa garantida do compositor e pedem medição por motor; um fade termina em `visibility: hidden`, porque elemento com `opacity: 0` ainda recebe clique e foco; CSS só sai da thread principal em `transform` e `opacity`; em tela de app, a mola fica para quando o dedo move o elemento, e pressionar usa curva com duração.
+- `ui-review` (`references/a11y.md`): diálogo modal recebe o foco, segura o Tab e devolve o foco ao gatilho (2.4.3); envio recusado volta com os valores digitados (3.3.7).
+- `diagram`: nada fica visível só com hover ou clique, e o SVG é renderizado e olhado em tamanho real antes da entrega.
+- `domain-modeling` (`references/GLOSSARY-FORMAT.md`): outros termos do glossário em negrito dentro de uma definição.
+- Pinos avançados: `mattpocock-skills`, `ecc`, `impeccable`, `emil-skills`, `diagram-design`, `ui-ux-pro-max`, `genjutsu`, `expo-skills`, `android-skills`. `gstack` e `motion-ai-kit` ficam parados até o dono decidir os caminhos que sumiram na fonte.
+- Não rodou: nenhuma rodada da `compare.mjs`. Os comandos estão no pull request do ciclo.
+
 ## 1.18.0
 
 - Aviso de resultado de ação é trabalho de toast: em `visual-direction/references/sources.md`, o trabalho é nomeado pelo que acontece na tela. O aviso que informa o resultado de uma ação (salvou, inscreveu, enviou, falhou no servidor) usa o especialista da lista e nunca é uma linha de status montada no formulário; erro de validação de campo fica junto do campo. `visual-direction-arquitetura-clean`: de 0% para 67% (2 de 3), com o `sonner` no `package.json` em 3 de 3. A `compare.mjs` imprimiu `accepted: false`, porque uma rodada estourou os 1200 s do caso; aceito pelo dono como está.

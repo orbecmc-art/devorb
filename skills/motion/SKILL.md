@@ -33,7 +33,7 @@ Feedback, where something came from or went, a state change, bridging a jump tha
 Stop at the first rung that fits.
 
 1. **What `package.json` already has.** A motion library already installed is the one you use; never add a second.
-2. **Nothing installed: CSS.** Transitions for state changes, `@starting-style` with `allow-discrete` for entry from `display: none` (no `mounted` flag), keyframes for fixed sequences that play during loading (they run off the main thread), `element.animate()` for programmatic control.
+2. **Nothing installed: CSS.** Transitions for state changes, `@starting-style` with `allow-discrete` for entry from `display: none` (no `mounted` flag), keyframes for fixed sequences that play during loading (on `transform` and `opacity` they run off the main thread), `element.animate()` for programmatic control.
 3. **Motion** (`motion`, imported from `motion/react`) for React UI that needs exit animations, layout animations or gestures. Read `references/motion-lib.md`.
 4. **GSAP** for pinned scroll timelines, split text and SVG morph. Read `references/gsap.md`.
 

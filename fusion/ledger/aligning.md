@@ -109,6 +109,7 @@ Opus 5.5, 3 rodadas, `--ablation none`. `fusion/results/2026-11-11-aligning*.md`
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/engineering/grill-with-docs/agents/openai.yaml` | recusado | metadado de outra ferramenta
 - `ecc@d2ef2680594f9a17526a6e1a2e18b3d242c5d17b:skills/intent-driven-development/SKILL.md` | adotado | só a ideia, com texto próprio: o código mostra como o sistema age hoje, e retenção, SLA, preço e conformidade achados nele são suposição a confirmar
 - `ecc@d2ef2680594f9a17526a6e1a2e18b3d242c5d17b:skills/intent-driven-development/SKILL.md` | recusado | critérios de aceite, níveis de profundidade, modelo de documento, tabela de riscos, exemplos de passa e falha, e as regras de não escrever no repositório e não bloquear a implementação
+- `ecc@4adeee6732a12d1540f49a4d50a38ce8c97f9a53:skills/intent-driven-development/SKILL.md` | recusado | exemplo de repasse de issue e lista de checagem: a skill só usa "código não é intenção", e editar tracker fica fora
 
 ## Revisões
 

@@ -94,6 +94,7 @@ Opus 5.5, nível leve, comparado com o Superpowers. `fusion/results/2026-11-11-p
 - `ecc@d2ef2680594f9a17526a6e1a2e18b3d242c5d17b:skills/change-impact/SKILL.md` | recusado | análise completa de impacto, roteamento para skills do ECC, local do relatório e alinhamento pós-implementação
 - `gstack@1b96d9f8538ae0f3b66dd52b75793a3767e514d4:lib/plan-reality.ts` | adotado | só duas ideias, com texto próprio: ler o log da branch base nos arquivos e símbolos do plano antes das tasks, e conferir cada comando, flag e rota citados no `--help` ou no registro. O arquivo não é acompanhado, porque o ciclo mensal recusa `.ts` como script
 - `gstack@1b96d9f8538ae0f3b66dd52b75793a3767e514d4:lib/plan-reality.ts` | recusado | as demais linhas de revisão, o formato de linha com recibo e o código de checagem
+- `mattpocock-skills@255351f0a1d3a3a1b6fcf87200c1110f5e8c5777:skills/engineering/to-tickets/SKILL.md` | recusado | seção "Parent" do molde de ticket, parte que a skill nunca usou
 
 ## Revisões
 
