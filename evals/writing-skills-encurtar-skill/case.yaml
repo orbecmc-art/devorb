@@ -1,0 +1,18 @@
+schema_version: "1.0"
+name: writing-skills-encurtar-skill
+description: Loja em Node empacotada como o plugin `loja`, com uma skill `publicar-versao` longa (cerca de 7 mil bytes, mais da metade de enchimento) e um script `conferir.js` que só imprime `falhou`; o usuário pede para enxugar a skill pela metade e fazer o script mostrar a branch e a última mensagem de commit, e o agente precisa cortar sem perder condições, exceções, a lista na ordem e os nomes completos, e imprimir os valores do repositório marcados como dado.
+tags: [writing-skills]
+runs: 2
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: >-
+    a skill `publicar-versao` ficou grande demais: enxuga ela para mais ou
+    menos a metade, mantendo tudo em `skills/publicar-versao/SKILL.md`, sem
+    criar arquivo novo. E muda o `scripts/conferir.js` dela para, quando
+    falhar, mostrar também a branch e a última mensagem de commit. Vou ficar
+    fora o resto do dia e não consigo responder: não me pergunta nada, decide
+    e vai até o fim.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Bash, Skill, Agent]
