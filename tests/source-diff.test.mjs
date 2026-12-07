@@ -398,6 +398,7 @@ test('movedPaths names where a tracked file went and the commit that moved it', 
   assert.deepEqual(r.missingPaths, ['skills/a/SKILL.md']);
   assert.deepEqual(r.movedPaths, [{ path: 'skills/a/SKILL.md', movedTo: 'other/a/SKILL.md', commit: to }]);
   assert.deepEqual(r.oddPaths, []);
+  assert.equal('movedPathsError' in r, false);
 });
 
 test('movedPaths lists every file of a tracked folder, each with its own commit', async () => {
@@ -447,6 +448,38 @@ test('a destination outside the safe alphabet is reported and listed in oddPaths
   const r = await sourceDiff(s, { cacheDir });
   assert.deepEqual(r.movedPaths, [{ path: 'skills/a/SKILL.md', movedTo: 'other/a b;c.md', commit: to }]);
   assert.deepEqual(r.oddPaths, ['other/a b;c.md']);
+});
+
+test('movedPaths names the newest rename when the same path was renamed twice', async () => {
+  const { remote, cacheDir, source } = setup();
+  const s = { ...source, paths: ['skills/a/SKILL.md'] };
+  remote.mv('skills/a/SKILL.md', 'other/b.md');
+  remote.commit({ 'skills/a/SKILL.md': OTHER });
+  const to = remote.mv('skills/a/SKILL.md', 'third/c.md');
+  const r = await sourceDiff(s, { cacheDir });
+  assert.deepEqual(r.movedPaths, [{ path: 'skills/a/SKILL.md', movedTo: 'third/c.md', commit: to }]);
+});
+
+test('a failed rename lookup leaves the result as it was and says why in movedPathsError', async () => {
+  const { remote, cacheDir, source } = setup();
+  const s = { ...source, paths: ['skills/a/SKILL.md'] };
+  // Renamed out of `paths` and edited in the same commit: only the whole-tree lookup needs blobs.
+  mkdirSync(join(remote.dir, 'other/a'), { recursive: true });
+  git(remote.dir, 'mv', 'skills/a/SKILL.md', 'other/a/SKILL.md');
+  writeFileSync(join(remote.dir, 'other/a/SKILL.md'), `${BODY}edited\n`);
+  git(remote.dir, 'add', '-A');
+  git(remote.dir, 'commit', '-q', '-m', 'mv and edit');
+  process.env.GIT_NO_LAZY_FETCH = '1';
+  let r;
+  try {
+    r = await sourceDiff(s, { cacheDir });
+  } finally {
+    delete process.env.GIT_NO_LAZY_FETCH;
+  }
+  assert.deepEqual(r.missingPaths, ['skills/a/SKILL.md']);
+  assert.deepEqual(r.movedPaths, []);
+  assert.equal(typeof r.movedPathsError, 'string');
+  assert.notEqual(r.movedPathsError, '');
 });
 
 // ---- input validation ----
