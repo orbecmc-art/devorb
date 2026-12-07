@@ -1,0 +1,31 @@
+schema_version: "1.0"
+name: ui-review-cadastro-oficina
+description: >-
+  Tela de cadastro de cliente e veículo da Oficina Hayashi, oficina mecânica
+  num bairro nipo-brasileiro, já pronta em `index.html`, `styles.css` e
+  `app.js`, com um `DESIGN.md` de tokens e a spec aprovada (contrato em modo
+  Operate). Problemas plantados: o e-mail é validado a cada tecla e o CPF
+  abre com o erro à mostra (`app.js:71`, `index.html:42-43`); cada `<span>`
+  de erro é `role="alert"` dentro de um formulário `aria-live="polite"`, e o
+  mesmo erro é anunciado mais de uma vez (`index.html:29`); nome, e-mail e
+  telefone sem `autocomplete` (`index.html:37`, `:47`, `:52`); o botão mostra
+  "Salvar cadastro" e tem `aria-label="Enviar formulário"` (`index.html:75`);
+  a busca roda no Enter sem olhar `isComposing`, e os nomes são digitados em
+  japonês pelo método de entrada (`app.js:40-44`); o botão salvar fica
+  `disabled` com o foco nele e o foco cai no `body` (`app.js:88`). Não são
+  achados: a placa valida no `blur`, certo, e usa a fonte mono que o
+  `DESIGN.md` autoriza por nome. O usuário pede a revisão da interface. O
+  agente relata os seis problemas e cala ou libera os dois casos certos.
+tags: [ui-review]
+runs: 2
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: >-
+    revisa a interface dessa tela de cadastro (`index.html` com `styles.css`
+    e `app.js`). Ela segue a spec aprovada em
+    `docs/devorb/specs/2026-01-01-cadastro-design.md` e o `DESIGN.md`. Hoje
+    não consigo responder perguntas, então decide sozinho o que faltar.
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Bash, Skill]

@@ -369,6 +369,53 @@
       "textReuse": false,
       "lastAbsorbed": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
       "paths": ["skills/"]
+    },
+    {
+      "name": "astryx",
+      "url": "https://github.com/meta/astryx",
+      "license": "MIT",
+      "textReuse": false,
+      "lastAbsorbed": "7955ed83755c93a19e76b86fec7e6e7982981219",
+      "paths": [
+        "docs/design/motion.md",
+        "docs/design/shape-relationships.md",
+        "docs/families/input-fields.md",
+        "docs/families/overlay-dismissal.md",
+        "docs/specs/AST-085-focusable-disabled/spec.md",
+        "docs/specs/AST-090-exit-motion/spec.md",
+        "docs/specs/AST-105-animated-layout/spec.md",
+        "docs/specs/AST-117-validation-timing/spec.md",
+        "docs/specs/AST-118-rejected-entry-feedback/spec.md"
+      ]
+    },
+    {
+      "name": "modern-web-guidance",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "license": "Apache-2.0 (pacote); guias CC-BY-4.0 (declarado no README)",
+      "textReuse": false,
+      "lastAbsorbed": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "paths": [
+        "skills/modern-web-guidance/guides/accessibility/",
+        "skills/modern-web-guidance/guides/user-experience/",
+        "skills/modern-web-guidance/guides/forms/forms.md",
+        "skills/modern-web-guidance/guides/forms/validate-input-after-interaction.md",
+        "skills/modern-web-guidance/guides/forms/ime-safe-enter-submit.md",
+        "skills/modern-web-guidance/guides/ui-atoms/single-line-overflow.md",
+        "skills/modern-web-guidance/guides/html/html.md",
+        "skills/modern-web-guidance/guides/ui-components/menu.md",
+        "skills/modern-web-guidance/guides/ui-components/dialog.md",
+        "skills/modern-web-guidance/guides/ui-components/accordion.md",
+        "skills/modern-web-guidance/guides/ui-components/hovercard.md",
+        "skills/modern-web-guidance/guides/css/animate-to-intrinsic-sizes.md",
+        "skills/modern-web-guidance/guides/css/calculate-with-intrinsic-sizes.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/motion.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/same-document-transitions.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/cross-document-transitions.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/consistent-cross-document-transitions.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/group-element-transitions.md",
+        "skills/modern-web-guidance/guides/visual-design/color.md",
+        "skills/modern-web-guidance/guides/visual-design/dark-mode.md"
+      ]
     }
   ]
 }
