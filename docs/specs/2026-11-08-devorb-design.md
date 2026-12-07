@@ -115,7 +115,7 @@ A versão fica em `plugin.json` e sobe a cada pull request, porque uma cópia in
 | Finalizar | `finishing` | `finishing-a-development-branch`, `pr`, `modernize`, `document-release` | Automática |
 | Escrever skills | `writing-skills` | `writing-skills`, `writing-for-agents` | Automática |
 | Evoluir | `evolving` | Nova | Manual e agendada |
-| Auditar segurança | `security-audit` | `security-audit` da Cloudflare, mais as ideias da skill que o dono enviou num zip | Manual |
+| Auditar segurança | `security-audit` | `security-audit` da Cloudflare, mais as ideias da skill que o dono enviou num zip; fontes novas de 2026-11 no mapa de docs/specs/2026-11-29-fontes-novas-seguranca-design.md | Manual |
 
 Itens que só o Matt tem e que entram na primeira versão, por decisão do dono:
 
