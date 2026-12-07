@@ -40,6 +40,7 @@ Read this before step 5. Run the passes in this order, each across the whole scr
 - Borders are quiet hairlines: the system's border colour, or, with none, the primary text colour of the ramp at 6 to 10% opacity.
 - On dark themes depth comes from surface steps and hairlines, not shadows. A window or object floating over an image may keep a soft neutral shadow. On light themes shadows are neutral and soft; where they go and how large they are comes from the system, or with none from `tokens.md`.
 - A gradient is allowed only as a small tone shift inside one neutral, like an active row going from #2b2b2b to #1f1f1f. Never from one hue to another.
+- Gradient syntax that survives this pass is deliberate and counted: each one belongs to one of the one or two moments, or it is replaced. Hairlines, grid lines and dividers are borders or SVG lines, never gradient backgrounds.
 
 ## 3. Icons
 
@@ -127,6 +128,8 @@ Read `visuals.md` and look at `refs.md` before this pass.
 ## Checklist
 
 - [ ] The direction is written and every pass follows it
+- [ ] The reply carries the audit and the five direction lines, even under a go-ahead
+- [ ] Each audited sign was searched for in the changed files, literally, before being reported gone; every gradient left belongs to a moment
 - [ ] The same regions, the same sections in the same order, every link, control, notification, shortcut hint and data item still there and working
 - [ ] Every spacing value is on the 4px scale or the project's system, and equal things have equal sizes
 - [ ] Icons, labels and numbers each sit in one aligned column
