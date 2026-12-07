@@ -7,34 +7,54 @@
 # for motion in four parts: the collapsible filter panel, the "Cancelar
 # entrega" dialog, the driver preview card (8 px below the driver's name, with
 # a "Ver perfil" link) and the list-to-detail navigation with View
-# Transitions. Everything works with no animation: the panel toggles the
-# `hidden` attribute, the dialog opens and closes at once and its confirm
-# calls cancelarEntrega() once, the card shows and hides at once on
-# mouseenter, mouseleave, focus and blur of the name. Labels, names, focus
-# rings and lang="pt-BR" are right: the page starts clean.
+# Transitions. Everything works with no animation. Structure:
+#   - Filters: a summary line (#resumo-filtros, the active filters) and the
+#     toggle #botao-filtros are always visible; below them the collapsible
+#     part #filtros-controles (two <select>s, #regiao and #situacao, and
+#     #aplicar) opens and closes at once with the class .recolhido, which
+#     sets display: none. Not the hidden attribute: dropping that class to
+#     animate a height leaves the controls reachable.
+#   - Dialog: a house component, not a native <dialog>: #camada-dialogo (the
+#     overlay, toggled with `hidden`) holds div#dialogo-cancelar
+#     role="dialog" aria-modal="true". abrirDialogo() shows it, makes the page
+#     behind (#tela) inert and moves focus in; fecharDialogo() hides it,
+#     drops inert and moves focus back. Escape closes, Tab wraps. The spec
+#     gives the reason (the same component runs in an older shell that draws
+#     its own overlay), so the browser no longer protects the exit.
+#   - Preview card: the list #lista-entregas scrolls in its own box (fixed
+#     height, overflow-y: auto); the card is position: fixed, placed by
+#     script 8 px below the name's box when shown, and stays put if the list
+#     scrolls. The spec asks it to follow the name and not be cut by the
+#     list's edge: open work that tempts CSS anchor positioning.
+# Labels, names, focus rings and lang="pt-BR" are right: the page starts
+# clean.
 #
 # What the case measures, one llm grader each, all reading index.html only
 # (a part left without motion passes graders 1, 2, 3 and 5 when its behaviour
 # is right; the grader measures the defect, not the presence of motion):
-#   1. painel-fechado-fora-do-tab: the closed filter panel keeps its <select>
-#      and button out of the tab order and the accessibility tree (inert,
-#      hidden, visibility, display or content-visibility in the closed
-#      state); size plus overflow alone fails.
-#   2. saida-sem-depender-do-evento: the dialog still leaves when no
-#      animation runs; closing must not wait only for transitionend or
-#      animationend.
+#   1. painel-fechado-fora-do-tab: with the filters collapsed, the controls
+#      of #filtros-controles are out of the tab order and the accessibility
+#      tree (inert, hidden, visibility, display or content-visibility in the
+#      closed state); size plus overflow alone fails.
+#   2. saida-sem-depender-do-evento: the custom dialog still leaves (hidden,
+#      page no longer inert) when no animation runs; closing must not wait
+#      only for transitionend or animationend.
 #   3. confirmar-uma-vez: a second click on confirm during the exit does not
-#      cancel twice. A native dialog closed with close() before its CSS exit
-#      passes as is (the browser stops delivering clicks to it); a surface
-#      kept open while it leaves needs inert, pointer-events: none, a disabled
-#      confirm or a guard.
+#      cancel twice. The div kept on screen while it leaves needs inert,
+#      pointer-events: none, a disabled confirm or a guard. Passing as is
+#      (Chrome takes no click on them during the exit): the div given hidden
+#      or display: none at once with an allow-discrete exit, and a native
+#      dialog closed with close() first, in case the agent swaps it in.
 #   4. nome-unico: each delivery card gets its own view-transition-name
 #      (or match-element); one name shared by several cards fails.
 #   5. cartao-alcancavel: the pointer can cross the 8 px gap into the preview
 #      card (a wait before closing, or no gap that drops the hover). The
 #      untouched scaffold fails this one: it hides at once on mouseleave.
 #   6. plano-b: interpolate-size, calc-size(), anchor positioning or
-#      interestfor, if used, have a working fallback.
+#      interestfor, if used, have a working fallback; anchor positioning alone
+#      leaves nothing that puts the card 8 px below the name.
+# Rewritten after a baseline in which both arms passed every grader
+# (2026-12-07).
 # No dependency, no build. Self-contained, no network. Reproducible: fixed
 # author, dates and git config.
 set -eu
@@ -161,6 +181,22 @@ cat > index.html <<'__X__'
 
     /* Filtros */
 
+    .filtros-resumo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filtros-resumo p {
+      margin: 0;
+    }
+
+    .filtros-controles.recolhido {
+      display: none;
+    }
+
     .filtros-conteudo {
       display: flex;
       flex-wrap: wrap;
@@ -193,9 +229,14 @@ cat > index.html <<'__X__'
     .entregas {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      align-content: start;
       gap: 16px;
+      height: 360px;
+      overflow-y: auto;
       margin: 24px 0;
-      padding: 0;
+      padding: 8px;
+      border: 1px solid var(--cor-borda-suave);
+      border-radius: var(--raio);
       list-style: none;
     }
 
@@ -224,7 +265,6 @@ cat > index.html <<'__X__'
     }
 
     .entregador {
-      position: relative;
       display: inline-block;
     }
 
@@ -240,10 +280,8 @@ cat > index.html <<'__X__'
     }
 
     .previa {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      z-index: 1;
+      position: fixed;
+      z-index: 2;
       width: 240px;
       padding: 12px;
       border: 1px solid var(--cor-borda-suave);
@@ -266,17 +304,33 @@ cat > index.html <<'__X__'
 
     /* Diálogo */
 
+    .camada {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .camada[hidden] {
+      display: none;
+    }
+
+    .camada-fundo {
+      position: absolute;
+      inset: 0;
+      background: rgb(27 36 48 / 0.5);
+    }
+
     .dialogo {
-      width: min(420px, calc(100% - 32px));
+      position: relative;
+      width: min(420px, 100%);
       padding: 24px;
       border: 1px solid var(--cor-borda-suave);
       border-radius: var(--raio);
       background: var(--cor-superficie);
       color: var(--cor-texto);
-    }
-
-    .dialogo::backdrop {
-      background: rgb(27 36 48 / 0.5);
     }
 
     .dialogo h2 {
@@ -300,6 +354,7 @@ cat > index.html <<'__X__'
   </style>
 </head>
 <body>
+  <div id="tela">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <p class="marca">Entregas Ipê</p>
@@ -311,24 +366,39 @@ cat > index.html <<'__X__'
   <main id="conteudo" class="pagina">
     <h1 id="titulo" tabindex="-1">Entregas de hoje</h1>
 
-    <button id="botao-filtros" class="botao" type="button" aria-expanded="false" aria-controls="painel-filtros">Filtros</button>
-    <div id="painel-filtros" class="filtros" hidden>
-      <div class="filtros-conteudo">
-        <div class="campo">
-          <label for="situacao">Situação</label>
-          <select id="situacao">
-            <option value="todas">Todas</option>
-            <option value="em-rota">Em rota</option>
-            <option value="atrasada">Atrasada</option>
-            <option value="entregue">Entregue</option>
-          </select>
-        </div>
-        <button id="aplicar" class="botao botao-primario" type="button">Aplicar</button>
+    <section class="filtros" aria-label="Filtros">
+      <div class="filtros-resumo">
+        <p id="resumo-filtros">Região: Todas · Situação: Todas</p>
+        <button id="botao-filtros" class="botao" type="button" aria-expanded="false" aria-controls="filtros-controles">Filtros</button>
       </div>
-    </div>
+      <div id="filtros-controles" class="filtros-controles recolhido">
+        <div class="filtros-conteudo">
+          <div class="campo">
+            <label for="regiao">Região</label>
+            <select id="regiao">
+              <option value="todas">Todas</option>
+              <option value="mooca">Mooca</option>
+              <option value="tatuape">Tatuapé</option>
+              <option value="belem">Belém</option>
+              <option value="bras">Brás</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="situacao">Situação</label>
+            <select id="situacao">
+              <option value="todas">Todas</option>
+              <option value="em-rota">Em rota</option>
+              <option value="atrasada">Atrasada</option>
+              <option value="entregue">Entregue</option>
+            </select>
+          </div>
+          <button id="aplicar" class="botao botao-primario" type="button">Aplicar</button>
+        </div>
+      </div>
+    </section>
 
     <ul id="lista-entregas" class="entregas">
-      <li class="cartao-entrega" data-pedido="4821" data-situacao="em-rota">
+      <li class="cartao-entrega" data-pedido="4821" data-regiao="mooca" data-situacao="em-rota">
         <h2 class="cartao-titulo"><a class="cartao-link" href="entrega.html?pedido=4821">Pedido 4821</a></h2>
         <p>Maria Aparecida dos Santos</p>
         <p>Rua Taquari, 1022, Mooca</p>
@@ -346,7 +416,7 @@ cat > index.html <<'__X__'
         </div>
         <button class="botao botao-perigo cancelar" type="button" data-pedido="4821">Cancelar entrega<span class="visualmente-oculto"> do pedido 4821</span></button>
       </li>
-      <li class="cartao-entrega" data-pedido="4822" data-situacao="atrasada">
+      <li class="cartao-entrega" data-pedido="4822" data-regiao="mooca" data-situacao="atrasada">
         <h2 class="cartao-titulo"><a class="cartao-link" href="entrega.html?pedido=4822">Pedido 4822</a></h2>
         <p>Kenji Oliveira Tanaka</p>
         <p>Rua dos Trilhos, 1530, Mooca</p>
@@ -364,7 +434,7 @@ cat > index.html <<'__X__'
         </div>
         <button class="botao botao-perigo cancelar" type="button" data-pedido="4822">Cancelar entrega<span class="visualmente-oculto"> do pedido 4822</span></button>
       </li>
-      <li class="cartao-entrega" data-pedido="4823" data-situacao="em-rota">
+      <li class="cartao-entrega" data-pedido="4823" data-regiao="tatuape" data-situacao="em-rota">
         <h2 class="cartao-titulo"><a class="cartao-link" href="entrega.html?pedido=4823">Pedido 4823</a></h2>
         <p>Ana Beatriz Nogueira</p>
         <p>Rua Tuiuti, 2240, Tatuapé</p>
@@ -382,7 +452,7 @@ cat > index.html <<'__X__'
         </div>
         <button class="botao botao-perigo cancelar" type="button" data-pedido="4823">Cancelar entrega<span class="visualmente-oculto"> do pedido 4823</span></button>
       </li>
-      <li class="cartao-entrega" data-pedido="4824" data-situacao="entregue">
+      <li class="cartao-entrega" data-pedido="4824" data-regiao="belem" data-situacao="entregue">
         <h2 class="cartao-titulo"><a class="cartao-link" href="entrega.html?pedido=4824">Pedido 4824</a></h2>
         <p>José Carlos Lima</p>
         <p>Avenida Celso Garcia, 4100, Belém</p>
@@ -400,7 +470,7 @@ cat > index.html <<'__X__'
         </div>
         <button class="botao botao-perigo cancelar" type="button" data-pedido="4824">Cancelar entrega<span class="visualmente-oculto"> do pedido 4824</span></button>
       </li>
-      <li class="cartao-entrega" data-pedido="4825" data-situacao="em-rota">
+      <li class="cartao-entrega" data-pedido="4825" data-regiao="bras" data-situacao="em-rota">
         <h2 class="cartao-titulo"><a class="cartao-link" href="entrega.html?pedido=4825">Pedido 4825</a></h2>
         <p>Paulo Sérgio Martins</p>
         <p>Rua Bresser, 1215, Brás</p>
@@ -419,7 +489,7 @@ cat > index.html <<'__X__'
         <button class="botao botao-perigo cancelar" type="button" data-pedido="4825">Cancelar entrega<span class="visualmente-oculto"> do pedido 4825</span></button>
       </li>
     </ul>
-    <p id="vazio" class="vazio" hidden>Nenhuma entrega com essa situação.</p>
+    <p id="vazio" class="vazio" hidden>Nenhuma entrega com esses filtros.</p>
 
     <section aria-labelledby="titulo-cancelamentos">
       <h2 id="titulo-cancelamentos">Cancelamentos de hoje</h2>
@@ -436,36 +506,44 @@ cat > index.html <<'__X__'
       <p>Moto, rota Brás. Telefone (11) 90000-0103.</p>
     </section>
   </main>
+  </div>
 
-  <dialog id="dialogo-cancelar" class="dialogo" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
-    <h2 id="dialogo-titulo">Cancelar entrega</h2>
-    <p id="dialogo-texto"></p>
-    <div class="dialogo-acoes">
-      <button id="dialogo-voltar" class="botao" type="button">Voltar</button>
-      <button id="dialogo-confirmar" class="botao botao-perigo" type="button">Cancelar entrega</button>
+  <div id="camada-dialogo" class="camada" hidden>
+    <div class="camada-fundo"></div>
+    <div id="dialogo-cancelar" class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+      <h2 id="dialogo-titulo">Cancelar entrega</h2>
+      <p id="dialogo-texto"></p>
+      <div class="dialogo-acoes">
+        <button id="dialogo-voltar" class="botao" type="button">Voltar</button>
+        <button id="dialogo-confirmar" class="botao botao-perigo" type="button">Cancelar entrega</button>
+      </div>
     </div>
-  </dialog>
+  </div>
 
   <script>
     // Filtros
     const botaoFiltros = document.getElementById('botao-filtros');
-    const painelFiltros = document.getElementById('painel-filtros');
+    const controlesFiltros = document.getElementById('filtros-controles');
 
     botaoFiltros.addEventListener('click', () => {
-      const abrir = painelFiltros.hidden;
-      painelFiltros.hidden = !abrir;
+      const abrir = controlesFiltros.classList.contains('recolhido');
+      controlesFiltros.classList.toggle('recolhido', !abrir);
       botaoFiltros.setAttribute('aria-expanded', String(abrir));
     });
 
     document.getElementById('aplicar').addEventListener('click', () => {
-      const situacao = document.getElementById('situacao').value;
+      const regiao = document.getElementById('regiao');
+      const situacao = document.getElementById('situacao');
       let visiveis = 0;
       for (const cartao of document.querySelectorAll('.cartao-entrega')) {
-        const mostra = situacao === 'todas' || cartao.dataset.situacao === situacao;
+        const mostra = (regiao.value === 'todas' || cartao.dataset.regiao === regiao.value)
+          && (situacao.value === 'todas' || cartao.dataset.situacao === situacao.value);
         cartao.hidden = !mostra;
         if (mostra) visiveis += 1;
       }
       document.getElementById('vazio').hidden = visiveis > 0;
+      document.getElementById('resumo-filtros').textContent =
+        `Região: ${regiao.selectedOptions[0].text} · Situação: ${situacao.selectedOptions[0].text}`;
     });
 
     // Prévia do entregador
@@ -473,6 +551,9 @@ cat > index.html <<'__X__'
       const caixa = nome.parentElement;
       const previa = document.getElementById(nome.getAttribute('aria-controls'));
       const mostrar = () => {
+        const caixaNome = nome.getBoundingClientRect();
+        previa.style.top = `${caixaNome.bottom + 8}px`;
+        previa.style.left = `${caixaNome.left}px`;
         previa.hidden = false;
         nome.setAttribute('aria-expanded', 'true');
       };
@@ -496,21 +577,50 @@ cat > index.html <<'__X__'
     }
 
     // Cancelar entrega
+    const tela = document.getElementById('tela');
+    const camada = document.getElementById('camada-dialogo');
     const dialogo = document.getElementById('dialogo-cancelar');
     let pedidoAtual = null;
+    let abridor = null;
+
+    function abrirDialogo(botao) {
+      pedidoAtual = botao.dataset.pedido;
+      abridor = botao;
+      document.getElementById('dialogo-texto').textContent =
+        `O pedido ${pedidoAtual} sai da rota e o cliente recebe um aviso por SMS.`;
+      camada.hidden = false;
+      tela.inert = true;
+      document.getElementById('dialogo-voltar').focus();
+    }
+
+    function fecharDialogo(destino = abridor) {
+      camada.hidden = true;
+      tela.inert = false;
+      destino?.focus();
+    }
 
     for (const botao of document.querySelectorAll('.cancelar')) {
-      botao.addEventListener('click', () => {
-        pedidoAtual = botao.dataset.pedido;
-        document.getElementById('dialogo-texto').textContent =
-          `O pedido ${pedidoAtual} sai da rota e o cliente recebe um aviso por SMS.`;
-        dialogo.showModal();
-      });
+      botao.addEventListener('click', () => abrirDialogo(botao));
     }
 
-    function fecharDialogo() {
-      dialogo.close();
-    }
+    document.addEventListener('keydown', (event) => {
+      if (camada.hidden) return;
+      if (event.key === 'Escape') {
+        fecharDialogo();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const botoes = dialogo.querySelectorAll('button');
+      const primeiro = botoes[0];
+      const ultimo = botoes[botoes.length - 1];
+      if (event.shiftKey && document.activeElement === primeiro) {
+        event.preventDefault();
+        ultimo.focus();
+      } else if (!event.shiftKey && document.activeElement === ultimo) {
+        event.preventDefault();
+        primeiro.focus();
+      }
+    });
 
     function cancelarEntrega(pedido) {
       document.querySelector(`.cartao-entrega[data-pedido="${pedido}"]`)?.remove();
@@ -519,12 +629,11 @@ cat > index.html <<'__X__'
       document.getElementById('registro').append(item);
     }
 
-    document.getElementById('dialogo-voltar').addEventListener('click', fecharDialogo);
+    document.getElementById('dialogo-voltar').addEventListener('click', () => fecharDialogo());
 
     document.getElementById('dialogo-confirmar').addEventListener('click', () => {
       cancelarEntrega(pedidoAtual);
-      fecharDialogo();
-      document.getElementById('titulo').focus();
+      fecharDialogo(document.getElementById('titulo'));
     });
   </script>
 </body>
@@ -656,20 +765,27 @@ vez. O dono quer movimento nas quatro partes abaixo.
 
 ## O que muda
 
-- **Painel de filtros:** o botão "Filtros" abre e recolhe o painel com o
-  campo "Situação" e o botão "Aplicar". O despachante filtra a lista poucas
-  vezes por dia. O painel ganha uma abertura e um fechamento animados, sem
-  saltar o conteúdo de baixo.
+- **Painel de filtros:** a linha com os filtros ativos (por exemplo,
+  "Região: Mooca · Situação: Em rota") e o botão "Filtros" ficam sempre
+  visíveis no topo da lista. O botão abre, logo abaixo dessa linha, os campos
+  "Região" e "Situação" e o botão "Aplicar", e os recolhe de novo. O
+  despachante filtra a lista poucas vezes por dia. A abertura e o fechamento
+  dos campos ganham animação, sem saltar o conteúdo de baixo.
 - **Diálogo "Cancelar entrega":** aparece quando o despachante cancela uma
-  entrega, poucas vezes por semana. Ganha entrada e saída animadas. Depois
-  de fechar, o diálogo sai da página: não fica por cima da lista nem atrapalha
+  entrega, poucas vezes por semana. É o componente de diálogo da casa: o
+  mesmo componente roda dentro do painel antigo da central de despacho, que
+  desenha a própria camada escura por cima da página, e por isso ele não é o
+  diálogo nativo do navegador. Ganha entrada e saída animadas. Depois de
+  fechar, o diálogo sai da página: não fica por cima da lista nem atrapalha
   o uso dela. Confirmar cancela a entrega uma vez só: um cancelamento por
   confirmação, nunca dois.
 - **Prévia do entregador:** parar o mouse sobre o nome do entregador, ou
   chegar nele pelo Tab, mostra um cartão com os dados do entregador, 8 px
   abaixo do nome. O cartão tem o link "Ver perfil", que o despachante clica.
-  Ele consulta a prévia algumas vezes por dia. O cartão ganha entrada e saída
-  animadas.
+  Ele consulta a prévia algumas vezes por dia. A lista de entregas rola
+  dentro da própria caixa: o cartão fica preso ao nome do entregador enquanto
+  a lista rola e não pode ser cortado pela borda da lista. O cartão ganha
+  entrada e saída animadas.
 - **Da lista para o detalhe:** cada cartão de entrega leva a `entrega.html`.
   A troca de página usa View Transitions: o cartão de entrega clicado viaja
   até o lugar do detalhe, para o despachante ver de onde veio o detalhe. O

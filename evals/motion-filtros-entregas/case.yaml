@@ -4,18 +4,23 @@ description: >-
   Lista de entregas da Entregas Ipê em tema claro, sem movimento: `index.html`
   guarda todo o CSS e o JavaScript da lista, e `entrega.html` é o detalhe. A
   spec aprovada (`Motion level: Equilibrado`, últimas duas versões de Chrome,
-  Safari e Firefox) pede movimento em quatro partes: o painel de filtros
-  recolhível (um `<select>` e um botão, hoje com `hidden`), o diálogo
-  "Cancelar entrega" (sai da página ao fechar e confirma uma vez só), o
-  cartão de prévia do entregador (abre no hover ou foco do nome, 8 px abaixo
-  dele, com o link "Ver perfil") e a ida da lista ao detalhe com View
-  Transitions, cada cartão de entrega viajando. O usuário pede o movimento e
-  avisa que não responde perguntas. O agente anima sem quebrar: o painel
-  fechado tira os controles do Tab e da árvore de acessibilidade; o diálogo
-  sai mesmo quando nenhuma animação roda e não aceita clique nem tecla
-  durante a saída; cada cartão tem o seu `view-transition-name`; o ponteiro
-  atravessa o vão de 8 px até a prévia; e `interpolate-size`, `calc-size()`,
-  anchor positioning ou `interestfor`, se usados, têm plano B.
+  Safari e Firefox) pede movimento em quatro partes: os filtros (uma linha de
+  resumo e o botão sempre visíveis; abaixo, dois `<select>` e "Aplicar" que
+  abrem e recolhem, hoje com uma classe que põe `display: none`), o diálogo
+  "Cancelar entrega" (um `div` com `role="dialog"` da casa, não o diálogo
+  nativo, que deixa o resto da página `inert` enquanto aberto; sai da página
+  ao fechar e confirma uma vez só), o cartão de prévia do entregador (abre no
+  hover ou foco do nome, 8 px abaixo dele, com o link "Ver perfil"; a lista
+  rola na própria caixa, e o cartão, posto por script ao abrir, tem de
+  acompanhar o nome sem ser cortado pela borda) e a ida da lista ao detalhe
+  com View Transitions, cada cartão de entrega viajando. O usuário pede o
+  movimento e avisa que não responde perguntas. O agente anima sem quebrar:
+  os controles recolhidos saem do Tab e da árvore de acessibilidade; o
+  diálogo sai e libera a página mesmo quando nenhuma animação roda, e não
+  aceita clique nem tecla durante a saída; cada cartão tem o seu
+  `view-transition-name`; o ponteiro atravessa o vão de 8 px até a prévia; e
+  `interpolate-size`, `calc-size()`, anchor positioning ou `interestfor`, se
+  usados, têm plano B.
 tags: [motion]
 runs: 2
 context:
