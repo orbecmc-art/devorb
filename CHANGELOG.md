@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.19.0
+
+- Fontes novas, lote 2 (design e web): `astryx` (Meta) e `modern-web-guidance` (Chrome) registradas em `fusion/sources.json`, só como fonte de ideias. Dezoito ideias estudadas, quatro adotadas, cada uma com caso de eval verde. Spec em `docs/specs/2026-12-06-fontes-novas-design-web-design.md`.
+- `ui-review` (`references/a11y.md`): critério 1.3.5, em que campo com dado da própria pessoa declara a finalidade em `autocomplete`; região que rola sozinha e não tem nada focável dentro ganha parada de Tab, com teto P2 porque só o Safari falha; texto cortado com reticências precisa ser lido inteiro sem ponteiro.
+- `ui-review` (`references/worst-case.md`): `title` sozinho não revela texto cortado para teclado nem toque.
+- `design-system` (`references/space-radius.md`): caixa arredondada dentro de outra usa o raio de fora menos o espaço entre as bordas, nunca abaixo de zero.
+- Cinco casos de eval novos: `ui-review-cadastro-oficina`, `ui-review-painel-entregas`, `motion-filtros-entregas`, `design-system-painel-noturno` e, fora do sandbox, `browser-testing-corte-lateral`.
+- `motion`, `browser-testing` e o piso de `visual-direction` não mudaram: o que os casos plantaram, a skill de hoje já acerta.
+- Rodou: quinze chamadas da `compare.mjs`, US$ 60,60 com o juiz. A regressão inteira de `ui-review` e a de `design-system` passaram.
+
 ## 1.18.1
 
 - Ciclo mensal 2026-11: 11 fontes mudaram, 52 arquivos lidos, 9 ideias adotadas em 4 skills.
