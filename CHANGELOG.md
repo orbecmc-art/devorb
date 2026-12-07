@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.21.0
+
+- Skill nova `unslop`, do setor de design: pega uma tela que já existe, com cara de gerada por IA, e arruma o acabamento sem trocar o produto. Audita contra a lista de sinais, decide entre refazer, polir ou não mexer, mostra a direção em cinco linhas e para, corrige em nove passadas, confere e relata. Mantém regiões, ordem das seções, funções e conteúdo, e não edita uma tela que já está boa. Spec em `docs/specs/2026-12-07-unslop-design.md`.
+- Adaptada com crédito de `heydamir/unslop` (Damir Sokolovsky), CC BY 4.0, pino `8091f22`: texto, cinco imagens de referência e três scripts (`snapshot.mjs`, `story.mjs`, `story-path.mjs`) com os testes da fonte. É a primeira fonte que empresta texto sob CC BY, e o teste de licença passa a aceitar CC BY só com crédito conferido.
+- O que o DevOrb mudou na adaptação: os valores do projeto valem quando ele tem sistema; seis regras do dono vencem dentro da skill; ficaram de fora a escrita da direita para a esquerda e as línguas asiáticas; o `snapshot.mjs` só lê do disco folha `.css` dentro da pasta da página local (o original lia qualquer `file://` que a página informasse); as rampas foram ajustadas para 4,5:1.
+- Roteamento: uma linha nova em `using-devorb` leva "tela com cara de IA" ao `unslop`, e uma linha de Red Flags saiu para caber no teto.
+- Quatro casos de eval novos: `unslop-tela-boa`, `unslop-direcao-antes`, `unslop-painel-carregado` e `using-devorb-auto-unslop`.
+- Rodou: dezesseis chamadas da `compare.mjs`, US$ 52,26 com o juiz. Os três casos do `unslop` ficaram em 100% no braço DevOrb no texto final, e os 18 casos de `using-devorb` em 100%, medidos antes dos últimos ajustes no corpo da skill.
+- Lacunas conhecidas: os testes de navegador dos scripts pulam sem Playwright; o servidor local do `story.mjs` não confere o cabeçalho `Host` e a pasta `.story-frames` que já exista é apagada (comportamento da fonte); os scripts não entram no ciclo mensal.
+
 ## 1.20.0
 
 - Fontes novas, lote 1 (segurança): `codex-security`, `claude-bughunter`, `claude-red` e `sapper-v2` registradas em `fusion/sources.json`, só como fonte de ideias. As três ofensivas ficam fora do acompanhamento mensal (`trackedForFusion: false`). Dezoito ideias estudadas, uma adotada. Spec em `docs/specs/2026-11-29-fontes-novas-seguranca-design.md`.
