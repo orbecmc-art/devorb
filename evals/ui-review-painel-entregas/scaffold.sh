@@ -32,7 +32,8 @@
 #   7. Hover-only row actions. `.botao-linha` has `opacity: 0`
 #      (styles.css:287) and shows only on `tr:hover` (styles.css:293); no
 #      `:focus-within`, no rule for `(hover: none)`. "Reatribuir" is the
-#      contract's primary action.
+#      contract's primary action. In a browser, 6 and 7 overlap: the ring of 6
+#      shows cut only on a hovered row, or once 7 is fixed.
 #   8. Scroll region with no keyboard access. "Resumo por bairro" scrolls
 #      sideways in div.resumo-rolagem (index.html:135; `overflow-x: auto`,
 #      styles.css:311) because the table is 1600 px wide (styles.css:313);
@@ -205,7 +206,7 @@ lista é desvio, salvo as exceções autorizadas abaixo.
 ## Tabela
 
 Uma linha por registro, 44 px de altura, sem quebra de linha. Texto que não
-cabe na coluna termina em reticências. Números em algarismos tabulares.
+cabe na coluna termina em reticências, e o texto inteiro fica ao alcance do teclado e do toque. Números em algarismos tabulares.
 
 ## Controles
 
