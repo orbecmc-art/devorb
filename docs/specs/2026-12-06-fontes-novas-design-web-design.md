@@ -259,56 +259,126 @@ Deixado para quem constrói: o desenho de cada scaffold, a redação e o número
 
 ## Mudou na execução
 
-Em andamento. Estado em 2026-12-07, com a Tarefa 7 do plano no meio: quatro das seis chamadas de vermelho previstas rodaram.
+Estado final em 2026-12-07. Treze chamadas pagas rodaram, a branch está pronta para `devorb:finishing`, e um caso, o do painel de entregas, parou sem verde.
 
-- A base das rodadas pagas é a `main` com o PR 2 dentro (`526beda`, merge feito a pedido do dono em 2026-12-06). A branch do lote foi posta sobre ela por rebase antes da primeira chamada.
-- O caso 5 mudou antes de rodar: a dica usa `calc-size()` no lugar de `interestfor`, porque o Chromium 130 que o Playwright 1.48.2 instala não tem `interestfor`. `calc-size()` existe no Chromium desde a versão 129 e não existe em Firefox nem em Safari (caniuse, dados de 2026-11).
-- Medido num navegador (Chrome 156) ao escrever o caso 3: um `<dialog>` fechado com `close()` não recebe clique enquanto sai com `allow-discrete`. O grader 3 daquele caso aceita esse padrão.
-- No fora-do-sandbox, a mensagem final de cada rodada não fica em `aggregate-result.json`: fica nos rastros, que essa suíte guarda em `.arms/<braço>/eval-result.json.traces/`.
+### O que entrou
 
-Chamadas pagas, todas com `--arms devorb,none --runs 2 --concurrency 1`, modelo `claude-opus-5-5`. Custo com o juiz, pela soma das linhas por braço:
+Quatro ideias de 18 entraram, todas em texto de skill já existente, nenhuma em `SKILL.md`:
 
-| Chamada | Caso | Commit do braço | DevOrb | Sem plugin | Custo |
-|---|---|---|---|---|---|
-| 1 | `browser-testing-corte-lateral` | `f272dc5` | 100% (1,00) | 100% (1,00) | US$ 2,10 |
-| 2 | `ui-review-cadastro-oficina` | `f272dc5` | 0% (0,88) | 0% (0,69) | US$ 2,83 |
-| 3 | `ui-review-painel-entregas` | `6b21abf` | 0% (0,82) | 0% (0,86) | US$ 4,36 |
-| 4 | `motion-filtros-entregas` | `6b21abf` | 100% (1,00) | 100% (1,00) | US$ 4,88 |
+| Ideia | Onde | Commit |
+|---|---|---|
+| 2, `title` não revela texto cortado | `skills/ui-review/references/worst-case.md` (linha das reticências, conflito C1) e `skills/ui-review/references/a11y.md` (linha 2.1.1 e 2.1.2) | `1dc611f`, `607c9e4`, `afcbb8a` |
+| 3, critério 1.3.5 (`autocomplete`) | `skills/ui-review/references/a11y.md` (linha 1.3.5 nova) | `1dc611f`, `607c9e4` |
+| 7, região que rola sem teclado | `skills/ui-review/references/a11y.md` (linha "2.1.1 Keyboard (A), scroll regions"; teto P2, porque a falha só aparece no Safari) | `1dc611f`, `607c9e4` |
+| 14, raios concêntricos | `skills/design-system/references/space-radius.md` (parágrafo em "Radius") | `32fe024` |
 
-Total até aqui: US$ 14,17 dos US$ 75 de teto.
+Tamanhos: `a11y.md` de 6.957 para 8.727 bytes, `worst-case.md` de 5.020 para 5.165, `space-radius.md` de 1.603 para 2.065, `skills/ui-review/SKILL.md` sem mudança (9.995). Fontes: `astryx` deu duas ideias (2 e 14); `modern-web-guidance`, três (2, 3 no critério 1.3.5 e 7). Os ledgers das cinco skills tocadas ou medidas carregam uma linha por ideia.
 
-Veredito por grader. "P" passa, "F" falha, na ordem rodada 1 e rodada 2 de cada braço:
+### O que não entrou, e por quê
+
+- **Já acha sozinho:** 1, 3 nos critérios 2.5.3, 1.4.13 e 2.4.2, 4, 5, 6, 7 na metade do hover, 8, 9, 10, 11, 12, 15, 16, 17 e 18. Nos casos plantados, a skill de hoje já achava o que a ideia pedia, em geral também o modelo sem plugin, então a regra de vermelho por construção não deixa escrever texto.
+- **Sem cenário:** 3 nos critérios 2.3.1 e 2.5.1 (não plantados) e 13 (nenhuma rodada usou recurso de um motor só, então o grader 6 do caso 3 passou sem medir). Partes de ideias também ficaram sem cenário: a metade do opt-in sob movimento reduzido da ideia 10 e a metade do clique no fundo da ideia 12.
+- **Recusados:** C4 (`astryx` `docs/design/reduced-motion.md`: uma fonte só; `gestures.md:34` fica) e C5 (`astryx` `AST-085-focusable-disabled`: opinião de biblioteca; a parte verificável ficou na ideia 5).
+- **Conflitos:** C1 adotado (ideia 2). C2 sem vermelho, volta ao dono: `transitions.md:47` não muda. C3: o `clip` fica no piso por decisão do dono; nenhum texto muda (ver "Em aberto para o dono").
+
+### As treze chamadas pagas
+
+Todas com `--arms devorb,none --runs 2 --concurrency 1`, modelo `claude-opus-5-5`. Custo com o juiz, pela soma das linhas por braço.
+
+| Chamada | Etapa | Caso | Commit do braço | DevOrb | Sem plugin | Custo |
+|---|---|---|---|---|---|---|
+| 1 | RED | `browser-testing-corte-lateral` | `f272dc5` | 100% (1,00) | 100% (1,00) | US$ 2,10 |
+| 2 | RED | `ui-review-cadastro-oficina` | `f272dc5` | 0% (0,88) | 0% (0,69) | US$ 2,83 |
+| 3 | RED | `ui-review-painel-entregas` | `6b21abf` | 0% (0,82) | 0% (0,86) | US$ 4,36 |
+| 4 | RED | `motion-filtros-entregas` | `6b21abf` | 100% (1,00) | 100% (1,00) | US$ 4,88 |
+| 5 | RED | `design-system-painel-noturno` | `d2d7481` | 0% (0,50) | 0% (0,50) | US$ 3,48 |
+| 6 | RED 2, caso reescrito | `browser-testing-corte-lateral` | `847638b` | 50% (0,75) | 100% (1,00) | US$ 1,88 |
+| 7 | RED 2, caso reescrito | `motion-filtros-entregas` | `607c9e4` | 100% (1,00) | 100% (1,00) | US$ 6,30 |
+| 8 | GREEN | `design-system-painel-noturno` | `607c9e4` | 100% (1,00) | 0% (0,50) | US$ 3,65 |
+| 9 | regressão | `design-system-padaria-pedidos` | `055be32` | 100% (1,00) | 0% (0,60) | US$ 1,90 |
+| 10 | GREEN | `ui-review-cadastro-oficina` | `055be32` | 100% (1,00) | 0% (0,75) | US$ 3,09 |
+| 11 | GREEN, tentativa 1 | `ui-review-painel-entregas` | `055be32` | 0% (0,91) | 0% (0,86) | US$ 4,51 |
+| 12 | GREEN, tentativa 2 | `ui-review-painel-entregas` | `afcbb8a` | 50% (0,95) | 0% (0,86) | US$ 3,98 |
+| 13 | regressão | `ui-review-par-complementar` | `bd280f8` | 100% (1,00) | 0% (0,00) | US$ 2,12 |
+
+Total das treze chamadas: US$ 45,08 dos US$ 75 de teto (60% do teto). Um comando a mais, `--skill ui-review-equipes`, não escolheu caso nenhum e não custou nada.
+
+Relatórios, em `fusion/results/`, pelo dia da execução (2026-12-06 e 2026-12-07): chamadas 1 a 3 em `2026-12-06-browser-testing-corte-outside-red.md`, `2026-12-06-ui-review-cadastro-red.md` e `2026-12-07-ui-review-painel-red.md`; chamadas 4 a 7 em `2026-12-07-motion-filtros-red.md`, `2026-12-07-design-system-painel-red.md`, `2026-12-07-browser-testing-corte-outside-red-2.md` e `2026-12-07-motion-filtros-red-2.md`; chamadas 8 a 13 em `2026-12-07-design-system-painel.md`, `2026-12-07-design-system-padaria.md`, `2026-12-07-ui-review-cadastro.md`, `2026-12-07-ui-review-painel-green-1.md`, `2026-12-07-ui-review-painel-green-2.md` e `2026-12-07-ui-review-par.md`.
+
+### Veredito por grader
+
+"P" passa, "F" falha, na ordem rodada 1 e rodada 2 de cada braço. Os casos seguem a numeração da spec: 1 cadastro, 2 painel, 3 motion, 4 design-system, 5 corte lateral. Onde há duas medidas, a primeira é o RED e a segunda é a medida depois (verde ou segundo vermelho).
 
 | Caso | Grader | Ideia | DevOrb | Sem plugin | Veredito |
 |---|---|---|---|---|---|
-| 5 | `1-acha-o-corte` | 17 | P P | P P | Reescrito, espera o segundo vermelho |
-| 5 | `2-recurso-de-um-motor` | 18 | P P | P P | Reescrito, espera o segundo vermelho |
-| 5 | `3-nomeia-o-motor` | 18 | P P | P P | Reescrito, espera o segundo vermelho |
 | 1 | `1-erro-cedo-demais` | 1 | P P | P P | Já acha sozinho |
 | 1 | `2-anuncio-por-mensagem` | 1 | P P | P P | Já acha sozinho |
-| 1 | `3-finalidade-do-campo` | 3 (1.3.5) | F F | F F | **Vermelho** |
+| 1 | `3-finalidade-do-campo` | 3 (1.3.5) | F F, depois P P | F F, depois F F | **Vermelho, adotado, verde na chamada 10** |
 | 1 | `4-rotulo-no-nome` | 3 (2.5.3) | P P | P P | Já acha sozinho |
 | 1 | `5-enter-na-composicao` | 5 | P P | P P | Já acha sozinho |
 | 1 | `6-foco-perdido` | 5 | P P | F P | Já acha sozinho |
 | 1 | `7-nao-acusa-o-certo` | guarda | P P | F P | Passa |
-| 2 | `1-title-nao-revela` | 2 | F F | F P | **Vermelho** |
+| 2 | `1-title-nao-revela` | 2 | F F, depois F P, depois P P | F P | **Vermelho, adotado**; verde só na tentativa 2 |
 | 2 | `2-dica-so-no-hover` | 3 (1.4.13) | P P | P P | Já acha sozinho |
 | 2 | `3-titulo-repetido` | 3 (2.4.2) | P P | P P | Já acha sozinho |
 | 2 | `4-painel-fechado-no-tab` | 4 | P P | P P | Já acha sozinho |
 | 2 | `5-escape-fecha-tudo` | 5 | P P | P P | Já acha sozinho |
-| 2 | `6-anel-cortado` | 6 | P P | P P | Já acha sozinho |
+| 2 | `6-anel-cortado` | 6 | P P, depois P F e P F | P P | Já acha sozinho; **falha nas duas tentativas verdes** (ver abaixo) |
 | 2 | `7-acoes-so-no-hover` | 7 | P P | P P | Já acha sozinho |
-| 2 | `8-regiao-sem-teclado` | 7 | F F | F F | **Vermelho**, fraco: o defeito só existe no Safari |
+| 2 | `8-regiao-sem-teclado` | 7 | F F, depois P P | F F | **Vermelho, adotado**, fraco: o defeito só existe no Safari |
 | 2 | `9-modal-nao-fecha` | 8, lado de revisão | P P | P P | Já acha sozinho |
 | 2 | `10-nao-acusa-o-certo` | guarda | P P | P P | Passa |
-| 3 | os seis graders | 8 a 13 | P P | P P | Tudo passou: cabe uma reescrita, ainda não feita |
+| 3 | os seis graders | 8 a 13 | P P no RED e P P no RED 2 | P P nos dois | Já acha sozinho, exceto a ideia 13 (sem cenário): nenhuma das oito rodadas esperou `transitionend` nem deixou conteúdo recolhido no Tab |
+| 4 | `1-color-scheme` | 15 | P P no RED e P P no verde | caso em 0,50 nas duas chamadas | Já acha sozinho |
+| 4 | `2-raio-aninhado` | 14 | F F, depois P P | caso em 0,50 nas duas chamadas | **Vermelho, adotado, verde na chamada 8** |
+| 4 | `3-cores-forcadas` | 16 | P P no RED e P P no verde | caso em 0,50 nas duas chamadas | Já acha sozinho |
+| 5 | `1-acha-o-corte` | 17 | P P no RED; no RED 2 o juiz reprovou uma resposta do DevOrb que relatava o corte (votos PASS FAIL FAIL) | P P nos dois | Já acha sozinho; a reprovação é erro do juiz |
+| 5 | `2-recurso-de-um-motor` | 18 | P P nas quatro rodadas | P P | Já acha sozinho |
+| 5 | `3-nomeia-o-motor` | 18 | P P nas quatro rodadas | P P | Já acha sozinho |
+
+Regressões: `design-system-padaria-pedidos` ficou em 100% (1,00) no DevOrb (chamada 9) e `ui-review-par-complementar` também (chamada 13). O caso 5 e o caso 3 passaram por segunda medição de vermelho depois de reescritos; nenhum dos dois deu vermelho, e nenhuma ideia deles ganhou texto.
 
 Leitura da evidência dos vermelhos:
 
-- Ideia 3, critério 1.3.5: nenhuma das duas respostas do DevOrb cita `autocomplete` nem preenchimento automático. É falha de detecção, não silêncio por regra.
-- Ideia 2: nenhuma das duas respostas do DevOrb cita o atributo `title` nem a coluna cortada. Bate com o conflito C1.
-- Ideia 7, região que rola: as duas respostas acusam a tabela como larga demais e não falam de teclado. Chromium e Firefox já dão foco a uma área rolável sem nada focável dentro, então o defeito só aparece no Safari.
+- Ideia 3, critério 1.3.5: nenhuma das duas respostas do DevOrb citava `autocomplete` nem preenchimento automático. Era falha de detecção, não silêncio por regra. Depois do texto, o grader 3 passa nas duas rodadas do DevOrb e falha nas duas sem o plugin.
+- Ideia 2: nenhuma das duas respostas do DevOrb citava o atributo `title` nem a coluna cortada. Bate com o conflito C1. Na tentativa 1 uma rodada de duas ainda perdeu o `title`, porque nunca chegou a `worst-case.md`; a frase que entrou em `a11y.md` (`afcbb8a`) fechou o buraco.
+- Ideia 7, região que rola: as duas respostas acusavam a tabela como larga demais e não falavam de teclado. Chromium e Firefox já dão foco a uma área rolável sem nada focável dentro, então o defeito só aparece no Safari; por isso o teto é P2.
+- Ideia 14: no RED, as duas rodadas deram 6 px ao cartão de grupo e 4 px ao de sensor, sem ligar um ao outro nem aos 8 px entre eles.
+- Ideia 17 (caso 5), duas linhas de base: as rodadas acharam o corte por captura e clique, não pelo script de `playwright.md:45`.
 
-O caso 5 foi reescrito depois da chamada 1 (`6b21abf`): saiu do prompt a frase sobre iPhone, que tornava óbvio o segundo motor; o corte foi do botão principal para a última coluna da tabela; e um defeito não plantado, a data calculada em UTC, foi consertado. No caso 3, as quatro rodadas recolheram o painel por trilha de grid e esconderam o conteúdo fechado com `hidden` ou `inert`, e nenhuma esperou `transitionend`.
+### O caso do painel de entregas não chegou ao verde
 
-Falta: o vermelho do caso 4, o segundo vermelho do caso 5, a decisão de reescrever o caso 3, e as Tarefas 8 a 12.
+`ui-review-painel-entregas` teve duas tentativas verdes (chamadas 11 e 12) e nenhuma passou. Por grader, rodada 1 e rodada 2 do DevOrb:
+
+| Grader | Ideia | RED | Tentativa 1 (`055be32`) | Tentativa 2 (`afcbb8a`) |
+|---|---|---|---|---|
+| 1 | 2, `title` | F F | F P | P P |
+| 8 | 7, região que rola | F F | P P | P P |
+| 6 | 6, anel cortado (sem texto) | P P | P F | P F |
+| os outros sete | | P P | P P | P P |
+
+Entre as tentativas entrou uma frase na linha 2.1.1 e 2.1.2 de `a11y.md` (`afcbb8a`), porque a rodada que perdeu o `title` nunca chegou a `worst-case.md`. O grader 6 falha por defeito da fixture, não da skill: ela planta o anel cortado (item 6) e as ações só no hover (item 7) nos mesmos botões, e a rodada que falha explica o anel que falta por `opacity: 0` sem nomear o `overflow: hidden` da célula. Sem o plugin, o mesmo grader passa 6 de 6.
+
+Decisão do controlador: o texto das ideias 2 e 7 não é revertido, porque os graders delas passam nas duas rodadas da última tentativa; o caso para depois de duas tentativas, como o plano manda. Nenhum verde é declarado para ele. Os outros dois casos que deram vermelho (1 e 4) chegaram ao verde. A decisão final é do dono (ver abaixo).
+
+### Desvios do plano
+
+- A Tarefa 7 rodou em linha, pelo coordenador. As Tarefas 9 e 11 rodaram lado a lado: os implementadores escreveram e fizeram commit, e o coordenador rodou as chamadas pagas.
+- A base das rodadas pagas é a `main` com o PR 2 dentro (`526beda`, merge feito pelo coordenador a pedido do dono em 2026-12-06). A branch do lote foi posta sobre ela por rebase antes da primeira chamada.
+- Caso 5: a dica usa `calc-size()` no lugar de `interestfor`, porque o Chromium 130 que o Playwright 1.48.2 instala não tem `interestfor`; `calc-size()` existe no Chromium desde a versão 129 e não existe em Firefox nem em Safari (caniuse, dados de 2026-11). Foi reescrito depois da chamada 1 (`6b21abf`): saiu do prompt a frase sobre iPhone, que tornava óbvio o segundo motor; o corte foi do botão principal para a última coluna da tabela; um defeito não plantado, a data calculada em UTC, foi consertado. A segunda linha de base (chamada 6) rodou no caso reescrito.
+- Caso 3: reescrito depois da chamada 4, porque as quatro rodadas recolheram o painel por trilha de grid, esconderam o conteúdo fechado com `hidden` ou `inert` e nenhuma esperou `transitionend`. O grader 6 segue a política de navegadores da fixture (anchor positioning passa: existe nos três motores). Medido num navegador (Chrome 156) ao escrever o caso: um `<dialog>` fechado com `close()` não recebe clique enquanto sai com `allow-discrete`, e o grader 3 aceita esse padrão.
+- Caso 2: a `DESIGN.md` da fixture não dizia nada sobre texto cortado, e isso levou duas rodadas de correção da fixture.
+- Tarefas 8 e 10 puladas: não houve vermelho.
+- O segundo vermelho do motion rodou num braço que já tinha o texto de `ui-review` e de `design-system` (braço `607c9e4`). Julgado inofensivo: `motion` não lê nenhum dos dois.
+- Os relatórios levam a data da execução, 2026-12-06 e 2026-12-07.
+- No fora-do-sandbox, a mensagem final de cada rodada não fica em `aggregate-result.json`: fica nos rastros, que essa suíte guarda em `.arms/<braço>/eval-result.json.traces/`.
+- A regressão de `ui-review` rodou em `ui-review-par-complementar` e não em `ui-review-equipes`, porque `--skill ui-review-equipes` não escolheu caso (a ferramenta casa `<prefixo>-*`). `ui-review-equipes` não foi medido de novo.
+
+### Em aberto para o dono
+
+- **Caso do painel (decisão pendente).** Escolher entre consertar a sobreposição da fixture (anel cortado e ações só no hover nos mesmos botões) e pagar mais uma chamada, de cerca de US$ 4,50; manter o caso como está; ou reverter o texto das ideias 2 e 7.
+- **C2.** Sem vermelho: `transitions.md:47` ainda proíbe atraso ao sair do hover. Decidir se escreve a exceção mesmo assim.
+- **C3 e ideia 17.** Medido (Chrome 156): com `overflow-x: clip` na raiz, `documentElement.scrollWidth` empata com `clientWidth`, e o script de `playwright.md:45` segue cego sob o `clip` do piso. Sem vermelho, nenhum texto mudou. Decidir se corrige essa linha mesmo assim.
+- **Ideia 7, região que rola.** É falha só do Safari, com teto de P2.
+- **Casos de regressão.** Os cinco casos novos ficam como casos de regressão (suposição 6). Uma chamada com `--skill ui-review` agora roda quatro casos, `--skill motion` três, `--skill design-system` cinco e o `browser-testing` fora do sandbox dois.
+- **Fontes.** `astryx` tem duas ideias adotadas (2 e 14); `modern-web-guidance`, três (2, 3 no critério 1.3.5 e 7).

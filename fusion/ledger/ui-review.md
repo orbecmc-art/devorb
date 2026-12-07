@@ -189,6 +189,7 @@ Depois da Task D5:
   - **Texto.** Cada frase foi escrita da nota em português, com a fonte fechada, e conferida depois contra os blobs lidos: nenhuma sequência de quatro palavras em comum, fora os nomes dos critérios do WCAG.
   - **Correção da revisão (rodada 1).** Linha 1.3.5: só vale quando um token da lista cabe no dado e quem preenche é a pessoa de quem o dado fala; dado sem token (CPF, placa) ou campo sobre outra pessoa (destinatário, cliente cadastrado pela equipe) não é achado; sem dizer quem preenche, o revisor assume a própria pessoa e escreve a suposição no achado. Linha de regiões que rolam: a falha só aparece no Safari, então o teto é P2 enquanto os outros motores dão a parada, fora da regra geral de P1 e P0. `worst-case.md`: o `title` aparece com o mouse parado e nunca no foco ou no toque. Tamanhos depois desta rodada: `a11y.md` 8.420 bytes, `worst-case.md` 5.165 bytes.
   - **Antes da segunda tentativa de GREEN.** Na primeira tentativa em `ui-review-painel-entregas`, uma rodada de duas não chegou a `worst-case.md` (ele só roda quando a tela mostra dados, pelo passo 4 do `SKILL.md`) e não falou do nome cortado; `a11y.md` roda em toda revisão. A linha 2.1.1 e 2.1.2 de `a11y.md` ganha uma frase (texto cortado com reticências se lê inteiro sem ponteiro, `title` como único caminho é achado, saídas em `worst-case.md`) e, na medida, procurar `text-overflow` em `ellipsis` ou `-webkit-line-clamp` e conferir se foco ou toque abre o texto. O resto da linha fica igual. Mesma ideia 2, mesma nota. `a11y.md` 8.420 para 8.727 bytes.
+  - **Estado do caso do painel (2026-12-07).** `ui-review-painel-entregas` não chegou ao verde em duas tentativas e foi parado, como o plano manda. As duas ideias dessas linhas passam nos seus graders na última tentativa (grader 1, `title`, e grader 8, região que rola, P/P), mas o grader 6 (anel cortado, ideia 6, sem texto) falha em uma das duas rodadas, e o caso fica reprovado. O texto das ideias 2 e 7 não foi revertido. A decisão do dono está pendente (ver Resultados).
 
 ## Resultados
 
@@ -240,6 +241,28 @@ Plano de regras de cor e referências, 2026-11-19, Opus 5.5, 2 rodadas, `--arms 
 
 - Custo total do plano: US$ 43,09 dos US$ 50 aprovados (RED 3,83 + 2,09 + 7,66 + RED2 1,56 + RED3 1,56; GREEN 6,39 + 7,79 + 2,06 + 4,25 + GREEN2 2,06 + GREEN3 1,95; diagnóstico 1,89).
 
+### Fontes novas de design e web (astryx e modern-web-guidance), 2026-12-07
+
+Opus 5.5, `--arms devorb,none --runs 2 --concurrency 1`. Custo com o juiz, pela soma das linhas por braço. A chamada 2 rodou em 2026-12-06 e o relatório leva essa data.
+
+| Chamada | Etapa | Caso | Commit do braço | DevOrb | Sem plugin | Custo | Relatório |
+|---|---|---|---|---|---|---|---|
+| 2 | RED | `ui-review-cadastro-oficina` | `f272dc5` | 0% (0,88) | 0% (0,69) | US$ 2,83 | `fusion/results/2026-12-06-ui-review-cadastro-red.md` |
+| 3 | RED | `ui-review-painel-entregas` | `6b21abf` | 0% (0,82) | 0% (0,86) | US$ 4,36 | `fusion/results/2026-12-07-ui-review-painel-red.md` |
+| 10 | GREEN | `ui-review-cadastro-oficina` | `055be32` | 100% (1,00) | 0% (0,75) | US$ 3,09 | `fusion/results/2026-12-07-ui-review-cadastro.md` |
+| 11 | GREEN, tentativa 1 | `ui-review-painel-entregas` | `055be32` | 0% (0,91) | 0% (0,86) | US$ 4,51 | `fusion/results/2026-12-07-ui-review-painel-green-1.md` |
+| 12 | GREEN, tentativa 2 | `ui-review-painel-entregas` | `afcbb8a` | 50% (0,95) | 0% (0,86) | US$ 3,98 | `fusion/results/2026-12-07-ui-review-painel-green-2.md` |
+| 13 | regressão | `ui-review-par-complementar` | `bd280f8` | 100% (1,00) | 0% (0,00) | US$ 2,12 | `fusion/results/2026-12-07-ui-review-par.md` |
+
+- As seis chamadas de `ui-review` somam US$ 20,89. As treze chamadas pagas do lote somam US$ 45,08 dos US$ 75 de teto (ver a spec `docs/specs/2026-12-06-fontes-novas-design-web-design.md`).
+- **Cadastro, verde na primeira tentativa.** O grader 3 (critério 1.3.5) passa nas duas rodadas do DevOrb e falha nas duas sem o plugin.
+- **Painel, parado em duas tentativas, sem verde.** Por grader, rodada 1 e rodada 2 do DevOrb: grader 1 (`title`, ideia 2) F/F no RED, F/P na tentativa 1 e P/P na 2; grader 8 (região que rola, ideia 7) F/F no RED, P/P e P/P; grader 6 (anel cortado, ideia 6, sem texto) P/P no RED, P/F e P/F; os outros sete graders P/P em tudo. Entre as tentativas entrou uma frase na linha 2.1.1 e 2.1.2 de `a11y.md` (`afcbb8a`), porque a rodada que perdeu o `title` nunca chegou a `worst-case.md`.
+- **Por que o grader 6 falha.** A fixture planta o anel cortado (item 6) e as ações só no hover (item 7) nos mesmos botões. A rodada que falha explica o anel que não aparece por `opacity: 0` e nunca nomeia o `overflow: hidden` da célula. Sem o plugin, o grader 6 passa 6 de 6.
+- **Decisão do controlador.** O texto das ideias 2 e 7 não é revertido, porque os graders delas passam nas duas rodadas da última tentativa. O caso parou depois de duas tentativas, como o plano manda. Nenhum verde é declarado para ele.
+- **Decisão do dono, pendente.** Consertar a sobreposição da fixture e pagar mais uma chamada (cerca de US$ 4,50), manter o caso como está, ou reverter o texto das ideias 2 e 7.
+- **Regressão.** `--skill ui-review-equipes` não escolheu caso nenhum (a ferramenta casa `<prefixo>-*`) e não custou nada, então a regressão rodou em `ui-review-par-complementar` (chamada 13, DevOrb 100%). `ui-review-equipes` não foi medido de novo depois da mudança.
+- Tamanhos depois da Task 9: `a11y.md` 8.727 bytes, `worst-case.md` 5.165 bytes, `SKILL.md` sem mudança (9.995 bytes).
+
 ## Decisões por commit de fonte
 
 - `gstack@1b96d9f8538ae0f3b66dd52b75793a3767e514d4:docs/design-lint.md` | adotado | medir no render contra os tokens, URL não medida nunca passa, render pulado é dito, caminhada de foco, anel com fade, contraste pelos pixels pintados, uma linha por achado com arquivo e linha
@@ -278,3 +301,13 @@ Plano de regras de cor e referências, 2026-11-19, Opus 5.5, 2 rodadas, `--arms 
 - `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/forms/forms.md` | adotado | `autocomplete` nos campos de dado da pessoa (linha 1.3.5 de `references/a11y.md`)
 - `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/user-experience/natural-interactions.md` | adotado | região que rola sem nada focável ganha parada de Tab, papel e nome (linha 2.1.1 de regiões que rolam em `references/a11y.md`)
 - `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/user-experience/form-factor-adaptation.md` | adotado | alcance por teclado de região que rola (linha 2.1.1 de regiões que rolam em `references/a11y.md`)
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/forms/forms.md` | já acha sozinho | ideia 1, momento do erro de campo (a segunda fonte é `astryx` `docs/specs/AST-117-validation-timing/spec.md`): os graders 1 e 2 do caso `ui-review-cadastro-oficina` passaram nas duas rodadas do DevOrb, sem texto novo
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/accessibility/accessibility.md` | já acha sozinho | ideia 3, critério 2.5.3 (rótulo no nome): o grader 4 do caso `ui-review-cadastro-oficina` passou
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/ui-behaviors/interest-triggered-tooltips.md` | já acha sozinho | ideia 3, critérios 1.4.13 (dica só no hover) e 2.4.2 (título repetido); a segunda fonte é `accessibility/accessibility.md` do mesmo pino: os graders 2 e 3 do caso `ui-review-painel-entregas` passaram
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/ui-behaviors/motion.md` | sem cenário | ideia 3, critérios 2.3.1 (flashes) e 2.5.1 (gesto de ponteiro); a segunda fonte é `ui-behaviors/swipe-to-remove.md` do mesmo pino: nenhum dos dois foi plantado nos casos
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/css/calculate-with-intrinsic-sizes.md` | já acha sozinho | ideia 4, conteúdo fora de cena no Tab (a segunda fonte é `astryx` `docs/specs/AST-105-animated-layout/spec.md`): o grader 4 do caso do painel passou
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/ui-components/menu.md` | já acha sozinho | ideia 5, camadas e teclado (Escape, composição, foco perdido); as outras fontes são `guides/forms/ime-safe-enter-submit.md` do mesmo pino e, de `astryx`, `docs/families/overlay-dismissal.md` e `docs/specs/AST-085-focusable-disabled/spec.md`: o grader 5 do painel e os graders 5 e 6 do cadastro passaram
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/ui-behaviors/motion.md` | já acha sozinho | ideia 6, anel de foco cortado (a segunda fonte é `ui-components/navbar.md` do mesmo pino): o grader 6 do painel passou no RED nas duas rodadas e falha nas tentativas verdes só pela sobreposição da fixture, sem texto novo (ver Resultados)
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/user-experience/natural-interactions.md` | já acha sozinho | ideia 7, metade da ação só no hover: o grader 7 do painel passou. A metade da região que rola sem teclado está adotada acima
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/ui-behaviors/motion.md` | já acha sozinho | ideia 8, lado de revisão (saída que espera `transitionend`; a segunda fonte é `astryx` `docs/specs/AST-090-exit-motion/spec.md`): o grader 9 do painel passou. O lado da implementação está no ledger de `motion`
+- `astryx@7955ed83755c93a19e76b86fec7e6e7982981219:docs/specs/AST-085-focusable-disabled/spec.md` | recusado | conflito C5, tratar o desabilitado focável como regra: opinião de biblioteca; a parte verificável ficou na ideia 5, que a skill já achava sozinha
