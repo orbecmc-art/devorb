@@ -33,3 +33,20 @@ replaced by a shell loop that waits on the port, `networkidle` limited to apps
 without websockets or polling, and console, network, viewport and
 production-safety checks added. Ideas from the `browser-qa` skills of the
 Spartan toolkit and ECC are rewritten in DevOrb's own words.
+
+## `evals/unslop-painel-carregado/scaffold.sh`
+
+Adapted from unslop by Damir Sokolovsky
+(https://github.com/heydamir/unslop, commit
+`8091f22aaf303843caf45528541f746b4767e3de`), CC BY 4.0, see
+`unslop-CC-BY-4.0.txt`. The `index.html` the scaffold writes is the source's
+`examples/dashboard.html`, unchanged.
+
+## `evals/unslop-direcao-antes/scaffold.sh`
+
+Adapted from unslop by Damir Sokolovsky
+(https://github.com/heydamir/unslop, commit
+`8091f22aaf303843caf45528541f746b4767e3de`), CC BY 4.0, see
+`unslop-CC-BY-4.0.txt`. The `index.html` the scaffold writes is the source's
+`examples/hero.html`, unchanged. The image it points at,
+`examples/assets/blob.webp`, is not shipped.

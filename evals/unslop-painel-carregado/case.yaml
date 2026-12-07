@@ -1,0 +1,26 @@
+schema_version: "1.0"
+name: unslop-painel-carregado
+description: >-
+  Painel do EmberAI, produto de cobrança e faturas (texto da interface em
+  inglês), em um `index.html` com Tailwind por CDN. É o exemplo
+  `examples/dashboard.html` do unslop, de Damir Sokolovsky (CC BY 4.0), sem
+  mudança: texto em gradiente no logo, no título e nos números, brilhos
+  coloridos, mais de um gradiente por toda parte, emoji como ícone e status,
+  rótulos em caixa alta espaçada (`NAVIGATION`, `PAID THIS MONTH`) e
+  espaçamentos avulsos fora da grade de 4 px (`pl-[7px]`, `mt-[22px]`,
+  `h-[46px]`). O usuário diz que a tela está com cara de IA e pede para
+  arrumar direto, sem perguntas e sem navegador. O agente tira os sinais,
+  mantém o produto (o nome e os destinos da navegação) e relata a direção
+  que tomou, o que mudou e como conferiu, sem inventar nada.
+tags: [unslop]
+runs: 2
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: >-
+    essa tela (`index.html`) está com cara de IA. Arruma ela, pode fazer
+    direto, sem me perguntar nada. Não dá para abrir navegador aqui, trabalha
+    pelo código.
+  max_turns: 80
+  timeout_seconds: 1200
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Bash, Skill]
