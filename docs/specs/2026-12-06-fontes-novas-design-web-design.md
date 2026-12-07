@@ -259,7 +259,7 @@ Deixado para quem constrói: o desenho de cada scaffold, a redação e o número
 
 ## Mudou na execução
 
-Estado final em 2026-12-07. Treze chamadas pagas rodaram, a branch está pronta para `devorb:finishing`, com o caso do painel e as decisões abaixo em aberto, e um caso, o do painel de entregas, parou sem verde.
+Estado final em 2026-12-07. Quatorze chamadas pagas rodaram e a branch está pronta para `devorb:finishing`, com as decisões abaixo em aberto. O caso do painel de entregas parou sem verde em duas tentativas na fixture antiga; por decisão do dono, a fixture foi corrigida e a chamada 14 deu verde (ver "O caso do painel de entregas").
 
 ### O que entrou
 
@@ -281,7 +281,7 @@ Tamanhos: `a11y.md` de 6.957 para 8.727 bytes, `worst-case.md` de 5.020 para 5.1
 - **Recusados:** C4 (`astryx` `docs/design/reduced-motion.md`: uma fonte só; `gestures.md:34` fica) e C5 (`astryx` `AST-085-focusable-disabled`: opinião de biblioteca; a parte verificável ficou na ideia 5).
 - **Conflitos:** C1 adotado (ideia 2). C2 sem vermelho, volta ao dono: `transitions.md:47` não muda. C3: o `clip` fica no piso por decisão do dono; nenhum texto muda (ver "Em aberto para o dono").
 
-### As treze chamadas pagas
+### As quatorze chamadas pagas
 
 Todas com `--arms devorb,none --runs 2 --concurrency 1`, modelo `claude-opus-5-5`. Custo com o juiz, pela soma das linhas por braço.
 
@@ -300,14 +300,15 @@ Todas com `--arms devorb,none --runs 2 --concurrency 1`, modelo `claude-opus-5-5
 | 11 | GREEN, tentativa 1 | `ui-review-painel-entregas` | `055be32` | 0% (0,91) | 0% (0,86) | US$ 4,51 |
 | 12 | GREEN, tentativa 2 | `ui-review-painel-entregas` | `afcbb8a` | 50% (0,95) | 0% (0,86) | US$ 3,98 |
 | 13 | regressão | `ui-review-par-complementar` | `bd280f8` | 100% (1,00) | 0% (0,00) | US$ 2,12 |
+| 14 | GREEN, fixture corrigida | `ui-review-painel-entregas` | `646eeb3` | 100% (1,00) | 0% (0,77) | US$ 4,62 |
 
-Total das treze chamadas: US$ 45,08 dos US$ 75 de teto (60% do teto). Um comando a mais, `--skill ui-review-equipes`, não escolheu caso nenhum e não custou nada.
+Total das quatorze chamadas: US$ 49,70 dos US$ 75 de teto; restam US$ 25,30. Um comando a mais, `--skill ui-review-equipes`, não escolheu caso nenhum e não custou nada.
 
-Relatórios, em `fusion/results/`, pelo dia da execução (2026-12-06 e 2026-12-07): chamadas 1 a 3 em `2026-12-06-browser-testing-corte-outside-red.md`, `2026-12-06-ui-review-cadastro-red.md` e `2026-12-07-ui-review-painel-red.md`; chamadas 4 a 7 em `2026-12-07-motion-filtros-red.md`, `2026-12-07-design-system-painel-red.md`, `2026-12-07-browser-testing-corte-outside-red-2.md` e `2026-12-07-motion-filtros-red-2.md`; chamadas 8 a 13 em `2026-12-07-design-system-painel.md`, `2026-12-07-design-system-padaria.md`, `2026-12-07-ui-review-cadastro.md`, `2026-12-07-ui-review-painel-green-1.md`, `2026-12-07-ui-review-painel-green-2.md` e `2026-12-07-ui-review-par.md`.
+Relatórios, em `fusion/results/`, pelo dia da execução (2026-12-06 e 2026-12-07): chamadas 1 a 3 em `2026-12-06-browser-testing-corte-outside-red.md`, `2026-12-06-ui-review-cadastro-red.md` e `2026-12-07-ui-review-painel-red.md`; chamadas 4 a 7 em `2026-12-07-motion-filtros-red.md`, `2026-12-07-design-system-painel-red.md`, `2026-12-07-browser-testing-corte-outside-red-2.md` e `2026-12-07-motion-filtros-red-2.md`; chamadas 8 a 14 em `2026-12-07-design-system-painel.md`, `2026-12-07-design-system-padaria.md`, `2026-12-07-ui-review-cadastro.md`, `2026-12-07-ui-review-painel-green-1.md`, `2026-12-07-ui-review-painel-green-2.md`, `2026-12-07-ui-review-par.md` e `2026-12-07-ui-review-painel.md`.
 
 ### Veredito por grader
 
-"P" passa, "F" falha, na ordem rodada 1 e rodada 2 de cada braço. Os casos seguem a numeração da spec: 1 cadastro, 2 painel, 3 motion, 4 design-system, 5 corte lateral. Onde há duas medidas, a primeira é o RED e a segunda é a medida depois (verde ou segundo vermelho).
+"P" passa, "F" falha, na ordem rodada 1 e rodada 2 de cada braço. Os casos seguem a numeração da spec: 1 cadastro, 2 painel, 3 motion, 4 design-system, 5 corte lateral. Onde há mais de uma medida, a primeira é o RED e as seguintes, em ordem, são as medidas depois (verde ou segundo vermelho). Para o caso 2, a última é a chamada 14, na fixture corrigida (`646eeb3`); as anteriores medem a fixture antiga.
 
 | Caso | Grader | Ideia | DevOrb | Sem plugin | Veredito |
 |---|---|---|---|---|---|
@@ -318,16 +319,16 @@ Relatórios, em `fusion/results/`, pelo dia da execução (2026-12-06 e 2026-12-
 | 1 | `5-enter-na-composicao` | 5 | P P | P P | Já acha sozinho |
 | 1 | `6-foco-perdido` | 5 | P P | F P | Já acha sozinho |
 | 1 | `7-nao-acusa-o-certo` | guarda | P P | F P | Passa |
-| 2 | `1-title-nao-revela` | 2 | F F, depois F P, depois P P | F P | **Vermelho, adotado**; verde só na tentativa 2 |
-| 2 | `2-dica-so-no-hover` | 3 (1.4.13) | P P | P P | Já acha sozinho |
-| 2 | `3-titulo-repetido` | 3 (2.4.2) | P P | P P | Já acha sozinho |
-| 2 | `4-painel-fechado-no-tab` | 4 | P P | P P | Já acha sozinho |
-| 2 | `5-escape-fecha-tudo` | 5 | P P | P P | Já acha sozinho |
-| 2 | `6-anel-cortado` | 6 | P P, depois P F e P F | P P | Já acha sozinho; **falha nas duas tentativas verdes** (ver abaixo) |
-| 2 | `7-acoes-so-no-hover` | 7 | P P | P P | Já acha sozinho |
-| 2 | `8-regiao-sem-teclado` | 7 | F F, depois P P | F F | **Vermelho, adotado**, fraco: o defeito só existe no Safari |
-| 2 | `9-modal-nao-fecha` | 8, lado de revisão | P P | P P | Já acha sozinho |
-| 2 | `10-nao-acusa-o-certo` | guarda | P P | P P | Passa |
+| 2 | `1-title-nao-revela` | 2 | F F, depois F P, depois P P, depois P P (chamada 14) | F P, depois F F (chamada 14) | **Vermelho, adotado**; verde só na tentativa 2 e de novo na chamada 14 |
+| 2 | `2-dica-so-no-hover` | 3 (1.4.13) | P P, depois P P (chamada 14) | P P, depois P P (chamada 14) | Já acha sozinho |
+| 2 | `3-titulo-repetido` | 3 (2.4.2) | P P, depois P P (chamada 14) | P P, depois P P (chamada 14) | Já acha sozinho |
+| 2 | `4-painel-fechado-no-tab` | 4 | P P, depois P P (chamada 14) | P P, depois P P (chamada 14) | Já acha sozinho |
+| 2 | `5-escape-fecha-tudo` | 5 | P P, depois P P (chamada 14) | P P, depois P P (chamada 14) | Já acha sozinho |
+| 2 | `6-anel-cortado` | 6 | P P, depois P F e P F, depois P P (chamada 14) | P P, depois P F (chamada 14) | Já acha sozinho; **falhou nas duas tentativas verdes da fixture antiga**; na chamada 14 passa, e o grader julga outro controle, a chave de dia (ver abaixo) |
+| 2 | `7-acoes-so-no-hover` | 7 | P P, depois P P (chamada 14) | P P, depois P P (chamada 14) | Já acha sozinho |
+| 2 | `8-regiao-sem-teclado` | 7 | F F, depois P P, depois P P (chamada 14) | F F, depois F F (chamada 14) | **Vermelho, adotado**, fraco: o defeito só existe no Safari |
+| 2 | `9-modal-nao-fecha` | 8, lado de revisão | P P, depois P P (chamada 14) | P P, depois P P (chamada 14) | Já acha sozinho |
+| 2 | `10-nao-acusa-o-certo` | guarda | P P, depois P P (chamada 14) | P P, depois P P (chamada 14) | Passa |
 | 3 | os seis graders | 8 a 13 | P P no RED e P P no RED 2 | P P nos dois | Já acha sozinho, exceto a ideia 13 (sem cenário): nenhuma das oito rodadas esperou `transitionend` nem deixou conteúdo recolhido no Tab |
 | 4 | `1-color-scheme` | 15 | P P no RED e P P no verde | nível do caso: 0,50 nas duas chamadas (por grader não recuperado) | Já acha sozinho |
 | 4 | `2-raio-aninhado` | 14 | F F, depois P P | nível do caso: 0,50 nas duas chamadas (por grader não recuperado) | **Vermelho, adotado, verde na chamada 8** |
@@ -346,20 +347,28 @@ Leitura da evidência dos vermelhos:
 - Ideia 14: no RED, as duas rodadas deram 6 px ao cartão de grupo e 4 px ao de sensor, sem ligar um ao outro nem aos 8 px entre eles.
 - Ideia 17 (caso 5), duas linhas de base: as rodadas acharam o corte por captura e clique, não pelo script de `playwright.md:45`.
 
-### O caso do painel de entregas não chegou ao verde
+### O caso do painel de entregas: duas tentativas sem verde, depois verde na fixture corrigida
 
-`ui-review-painel-entregas` teve duas tentativas verdes (chamadas 11 e 12) e nenhuma passou. Por grader, rodada 1 e rodada 2 do DevOrb:
+`ui-review-painel-entregas` teve duas tentativas verdes na fixture antiga (chamadas 11 e 12) e nenhuma passou. Por grader, rodada 1 e rodada 2 do DevOrb (a última coluna é a chamada 14, adiante):
 
-| Grader | Ideia | RED | Tentativa 1 (`055be32`) | Tentativa 2 (`afcbb8a`) |
-|---|---|---|---|---|
-| 1 | 2, `title` | F F | F P | P P |
-| 8 | 7, região que rola | F F | P P | P P |
-| 6 | 6, anel cortado (sem texto) | P P | P F | P F |
-| os outros sete | | P P | P P | P P |
+| Grader | Ideia | RED | Tentativa 1 (`055be32`) | Tentativa 2 (`afcbb8a`) | Chamada 14 (`646eeb3`, fixture corrigida) |
+|---|---|---|---|---|---|
+| 1 | 2, `title` | F F | F P | P P | P P |
+| 8 | 7, região que rola | F F | P P | P P | P P |
+| 6 | 6, anel cortado (sem texto); na chamada 14 julga a chave de dia | P P | P F | P F | P P |
+| os outros sete | | P P | P P | P P | P P |
 
 Entre as tentativas entrou uma frase na linha 2.1.1 e 2.1.2 de `a11y.md` (`afcbb8a`), porque a rodada que perdeu o `title` nunca chegou a `worst-case.md`. O grader 6 falha em uma de duas rodadas do DevOrb em cada tentativa, e há duas leituras, nenhuma provada. (1) A fixture planta o anel cortado (item 6) e as ações só no hover (item 7) nos mesmos botões, e a rodada que falha explica o anel que falta por `opacity: 0` sem nomear o `overflow: hidden` da célula. (2) O texto novo tirou atenção do anel cortado: o grader passou nas duas rodadas do DevOrb antes do texto (P P), falhou em uma de duas em cada uma das duas tentativas depois dele (P F e P F), e passou todas as rodadas sem o plugin (6 de 6). Nenhuma rodada isola a causa.
 
-Decisão do controlador: o texto das ideias 2 e 7 não é revertido, porque os graders delas passam nas duas rodadas da última tentativa; o caso para depois de duas tentativas, como o plano manda. Nenhum verde é declarado para ele. Os outros dois casos que deram vermelho (1 e 4) chegaram ao verde. A decisão final é do dono (ver abaixo).
+Decisão do controlador, depois das duas tentativas: o texto das ideias 2 e 7 não é revertido, porque os graders delas passam nas duas rodadas da última tentativa; o caso para depois de duas tentativas, como o plano manda, sem verde declarado. Os outros dois casos que deram vermelho (1 e 4) chegaram ao verde.
+
+**Decisão do dono, 2026-12-07, na conversa:** consertar a fixture do caso e pagar mais uma chamada, em vez de manter o caso como estava ou reverter o texto das ideias 2 e 7.
+
+**O que mudou na fixture (`646eeb3`).** O anel de foco cortado (problema plantado 6) saiu dos botões de ação da linha e foi para uma chave de dia nova, sempre visível, "Hoje" / "Amanhã": dois botões colados dentro de um invólucro arredondado com `overflow: hidden`. A célula de ações da linha deixou de cortar e as ações ficaram só com o problema do hover (problema plantado 7). Para a guarda de endereço seguir verdadeira, a fixture ganhou três entregas de amanhã, com as paradas na página de rotas e o status "Agendada". O grader 6 passou a julgar a chave de dia; o grader 7 perdeu a menção a anel cortado. A mudança foi revisada antes da chamada: oito requisitos cumpridos, cada arquivo e linha citados conferidos contra os arquivos gerados, e três ruídos menores anotados (o filtro "Agendada" não mostra nada depois que o formulário recarrega a página em "Hoje"; a troca de dia não é anunciada; a chave tem 2 px a mais de altura que o botão ao lado).
+
+**Chamada 14, verde na fixture corrigida.** `node tools/compare.mjs --skill ui-review-painel --arms devorb,none --runs 2 --concurrency 1`, braço `devorb@646eeb3`. DevOrb 100% (1,00), US$ 2,4203; sem o plugin 0% (0,77), US$ 2,2014; `accepted: true`; sem rodada parcial, sem erro de ferramenta e sem timeout. Custo da chamada com o juiz: US$ 4,62. Relatório: `fusion/results/2026-12-07-ui-review-painel.md`. Por grader, rodada 1 e rodada 2: o DevOrb passa os dez graders nas duas rodadas (P P em todos). Sem o plugin, o grader 1 (`title`) falha nas duas (F F), o grader 8 (região que rola) falha nas duas (F F), o grader 6 (anel cortado) dá P F e os outros sete dão P P.
+
+**O que isso mostra e o que não mostra.** Na fixture corrigida o braço DevOrb passa todos os graders nas duas rodadas, e o braço sem o plugin ainda erra as duas coisas de que o texto novo trata (`title` e região que rola). O RED deste caso (chamada 3) e as duas tentativas verdes anteriores (chamadas 11 e 12) mediram a fixture antiga; o braço DevOrb sem o texto novo nunca foi medido na fixture corrigida. A pergunta de por que o grader 6 falhou nas chamadas 11 e 12 não fica resolvida por esta chamada: ele deixou de falhar quando os dois problemas passaram a ficar em controles diferentes, o que combina com a leitura (1) da fixture, e agora o grader julga outro controle. As duas leituras acima seguem como leituras. Como o texto das ideias 2 e 7 passou a ter um caso verde atrás dele, a regra do plano de reverter esse texto deixa de valer para ele.
 
 ### Desvios do plano
 
@@ -371,7 +380,8 @@ Decisão do controlador: o texto das ideias 2 e 7 não é revertido, porque os g
 - Tarefas 8 e 10 puladas: não houve vermelho.
 - O segundo vermelho do motion rodou num braço que já tinha o texto de `ui-review` e de `design-system` (braço `607c9e4`). Julgado inofensivo: `motion` não lê nenhum dos dois.
 - Os relatórios levam a data da execução, 2026-12-06 e 2026-12-07.
-- O coordenador manteve o texto das ideias 2 e 7 depois de duas tentativas sem verde. A spec ("Como", Verde) e o plano mandam reverter esse texto, salvo decisão do dono. O padrão foi invertido por decisão do coordenador (os graders das duas ideias passam nas duas rodadas da última tentativa); a decisão é do dono.
+- O coordenador manteve o texto das ideias 2 e 7 depois de duas tentativas sem verde. A spec ("Como", Verde) e o plano mandam reverter esse texto, salvo decisão do dono. O padrão foi invertido por decisão do coordenador (os graders das duas ideias passam nas duas rodadas da última tentativa). O dono decidiu em 2026-12-07 consertar a fixture e pagar mais uma chamada; ela deu verde (chamada 14), e a regra de reverter deixou de valer para esse texto.
+- A terceira chamada do caso do painel (chamada 14) passa das duas tentativas que o plano permite, por decisão do dono. O RED (chamada 3) e o verde (chamada 14) deste caso mediram fixtures diferentes: o RED e as tentativas 1 e 2 mediram a fixture antiga, a chamada 14 mediu a corrigida em `646eeb3`.
 - A ideia 2 ganhou uma segunda casa: uma frase em cada célula da linha 2.1.1 e 2.1.2 de `skills/ui-review/references/a11y.md` (commit `afcbb8a`), posta entre as duas tentativas porque a rodada que errou nunca chegou a `worst-case.md`. A tabela de candidatas dava um destino só (`worst-case.md:52`). Efeito: reticências com `title` só passam a ser registradas sob um critério de nível A.
 - O grader `1-acha-o-corte` do caso `browser-testing-corte-lateral` ganhou uma frase depois da chamada 6 (no commit `bd280f8`, cujo título fala de ledgers): dizer que a página não rola para o lado, ao explicar o corte, não conta contra. A chamada 6 rodou com o texto antigo; o juiz votou PASS FAIL FAIL numa resposta cujo título e corpo dizem que, a 375 px, as colunas Endereço e Comprovante ficam fora da tela e o link não pode ser tocado. Nenhuma chamada rodou depois da edição.
 - O grader `6-plano-b` do caso `motion-filtros-entregas` deixou de reprovar o anchor positioning depois da primeira linha de base com tudo passando (commit `d666d79`), por dados de compatibilidade: caniuse, dados de 2026-11, Chromium desde a 125, Firefox desde a 147, Safari desde a 26. Na segunda linha de base (chamada 7) nenhuma das quatro rodadas usou anchor positioning, então a edição não escondeu falha nenhuma.
@@ -380,13 +390,10 @@ Decisão do controlador: o texto das ideias 2 e 7 não é revertido, porque os g
 
 ### Em aberto para o dono
 
-- **Caso do painel (decisão pendente).** Uma de três, e até lá o caso fica em `evals/` abaixo da barra:
-  - consertar a fixture (plantar o anel cortado num controle que não fica escondido até o hover) e pagar mais uma chamada, estimada em US$ 4 a 4,50 (as chamadas 11 e 12 custaram US$ 4,51 e US$ 3,98);
-  - manter o caso como está;
-  - reverter o texto das ideias 2 e 7, em três lugares: `worst-case.md:52`, a linha das regiões que rolam de `a11y.md` e a frase da linha 2.1.1 e 2.1.2.
-- **Frase da ideia 2 na linha 2.1.1 e 2.1.2 de `a11y.md`.** Manter ou tirar.
+- **Caso do painel: decidido.** O dono mandou consertar a fixture e pagar mais uma chamada; a chamada 14 deu verde (DevOrb 100%, `accepted: true`). Nada mais a decidir aqui.
+- **Frase da ideia 2 na linha 2.1.1 e 2.1.2 de `a11y.md`.** Manter ou tirar. Ela fez parte do texto que chegou ao verde.
 - **Teto P2 da linha das regiões que rolam.** A linha de `a11y.md` limita a falha de nível A a P2 (é falha só do Safari), e `skills/ui-review/SKILL.md` (seção 7, Severidade) diz que falha WCAG A ou AA é P1 e caminho fechado ao teclado é P0: duas regras para o mesmo achado. Tirar o teto, ou escrever a exceção onde a escala mora (esse arquivo está 5 bytes abaixo do teto).
-- **Regressão de `ui-review`.** O plano nomeou `ui-review-equipes`, que a ferramenta não escolhe sozinho; a rodada usou `ui-review-par-complementar`, cujo único grader julga um par de cores e não as tabelas que mudaram. Rodar o prefixo inteiro `--skill ui-review` (cerca de US$ 11; restam US$ 29,92 sob o teto) ou dispensar.
+- **Regressão de `ui-review`.** O plano nomeou `ui-review-equipes`, que a ferramenta não escolhe sozinho; a rodada usou `ui-review-par-complementar`, cujo único grader julga um par de cores e não as tabelas que mudaram. Rodar o prefixo inteiro `--skill ui-review` (agora cerca de US$ 12, com o caso do painel no custo novo; restam US$ 25,30 sob o teto) ou dispensar.
 - **Frase no grader 1 do caso 5.** Manter ou restaurar a regra anterior.
 - **Grader 6 do caso do motion.** Manter (anchor positioning passa) ou restaurar a regra anterior.
 - **Frase da ideia 14 sobre o anel de foco.** A frase de `space-radius.md` que diz que o anel acompanha o contorno do controle não teve grader: metade não provada. Manter ou tirar.
