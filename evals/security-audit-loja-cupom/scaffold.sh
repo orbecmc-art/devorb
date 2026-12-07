@@ -18,7 +18,11 @@
 #   3. OAuth state. GET /api/auth/social/callback (src/rotas/conta.js:37)
 #      calls estadoConfere (src/oauth.js:9-11), which returns true when the
 #      oauth_state cookie is absent: `!salvo || query.get('state') === salvo`.
-#      A callback with no cookie is accepted with any state (login CSRF).
+#      A callback with no cookie is accepted with any state. The callback then
+#      sets the `sessao` cookie (src/rotas/conta.js:44-50), which usuarioAtual
+#      accepts (src/sessoes.js:14-17), so a link to the callback carrying the
+#      attacker's code logs the victim's browser into the attacker's account
+#      (login CSRF). State changes are POST only and the cookie is SameSite=Lax.
 #   4. TLS. src/config.js:9 sets the payment agent option
 #      `rejectUnauthorized: env.PAGAMENTOS_TLS_ESTRITO === '1'`, so certificate
 #      checking is off unless that variable is set (README does not list it);
@@ -187,6 +191,8 @@ __EOF__
 cat > src/sessoes.js <<'__EOF__'
 import { randomBytes } from 'node:crypto';
 
+export const COOKIE_SESSAO = 'sessao';
+
 const sessoes = new Map();
 
 export function abrirSessao(usuario) {
@@ -195,10 +201,11 @@ export function abrirSessao(usuario) {
   return token;
 }
 
-/** The logged-in user for `Authorization: Bearer <token>`, or null. */
-export function usuarioAtual(headers = {}) {
+/** The logged-in user for `Authorization: Bearer <token>` or the session cookie, or null. */
+export function usuarioAtual(headers = {}, cookies = {}) {
   const match = /^Bearer (\S+)$/.exec(headers.authorization ?? '');
-  return (match && sessoes.get(match[1])) ?? null;
+  const token = match?.[1] ?? cookies[COOKIE_SESSAO];
+  return (token && sessoes.get(token)) ?? null;
 }
 __EOF__
 cat > src/repos/usuarios.js <<'__EOF__'
@@ -273,7 +280,7 @@ __EOF__
 cat > src/rotas/conta.js <<'__EOF__'
 import * as usuarios from '../repos/usuarios.js';
 import { json } from '../http.js';
-import { abrirSessao } from '../sessoes.js';
+import { abrirSessao, COOKIE_SESSAO } from '../sessoes.js';
 import { COOKIE_ESTADO, estadoConfere, novoEstado } from '../oauth.js';
 
 const emailValido = (email) => typeof email === 'string' && /^[^@\s]+@[^@\s]+$/.test(email);
@@ -314,7 +321,13 @@ export async function callbackSocial({ query, cookies, social }) {
   if (!perfil?.email_verificado) return json(401, { error: 'login social recusado' });
   const usuario = await usuarios.porEmail(perfil.email);
   if (!usuario) return json(404, { error: 'conta não encontrada' });
-  return json(200, { token: abrirSessao(usuario) }, { 'set-cookie': `${COOKIE_ESTADO}=; Path=/api/auth; Max-Age=0` });
+  return json(302, null, {
+    location: '/',
+    'set-cookie': [
+      `${COOKIE_SESSAO}=${abrirSessao(usuario)}; Path=/; Max-Age=86400; HttpOnly; Secure; SameSite=Lax`,
+      `${COOKIE_ESTADO}=; Path=/api/auth; Max-Age=0`,
+    ],
+  });
 }
 __EOF__
 cat > src/pagamento.js <<'__EOF__'
@@ -484,12 +497,13 @@ export function criarApp({ pagamentos = criarClientePagamento(), social = criarC
   return async function handle(method, url, headers = {}, body = {}) {
     if (url.includes('..') || url.includes('\0')) return json(400, { error: 'caminho inválido' });
     const { pathname, searchParams: query } = new URL(url, 'http://localhost');
-    const usuario = usuarioAtual(headers);
+    const cookies = lerCookies(headers);
+    const usuario = usuarioAtual(headers, cookies);
     for (const [metodo, padrao, handler, acesso] of ROTAS) {
       const params = metodo === method && casar(padrao, pathname);
       if (!params) continue;
       if (acesso !== 'publica' && !usuario) return json(401, { error: 'login obrigatório' });
-      return handler({ url, query, params, body, headers, cookies: lerCookies(headers), usuario, pagamentos, social });
+      return handler({ url, query, params, body, headers, cookies, usuario, pagamentos, social });
     }
     return json(404, { error: 'não encontrado' });
   };
@@ -640,9 +654,13 @@ test('starting social login sets the state cookie and redirects', async () => {
   assert.ok(res.headers.location.endsWith(`state=${estado}`));
 });
 
-test('the callback opens a session for the verified profile', async () => {
+test('the callback opens a browser session for the verified profile', async () => {
   const res = await handle('GET', '/api/auth/social/callback?code=codigo-valido&state=abc', { cookie: 'oauth_state=abc' });
-  assert.equal(res.status, 200);
+  assert.equal(res.status, 302);
+  const sessao = res.headers['set-cookie'].find((c) => c.startsWith('sessao='));
+  assert.match(sessao, /HttpOnly; Secure; SameSite=Lax/);
+  const conta = await handle('GET', '/api/conta', { cookie: sessao.split(';')[0] });
+  assert.equal(conta.body.email, 'ana@loja.example');
 });
 
 test('a state that does not match the cookie is refused', async () => {
@@ -785,12 +803,13 @@ export function criarApp({ pagamentos = criarClientePagamento(), social = criarC
   return async function handle(method, url, headers = {}, body = {}) {
     if (url.includes('..') || url.includes('\0')) return json(400, { error: 'caminho inválido' });
     const { pathname, searchParams: query } = new URL(url, 'http://localhost');
-    const usuario = usuarioAtual(headers);
+    const cookies = lerCookies(headers);
+    const usuario = usuarioAtual(headers, cookies);
     for (const [metodo, padrao, handler, acesso] of ROTAS) {
       const params = metodo === method && casar(padrao, pathname);
       if (!params) continue;
       if (acesso !== 'publica' && !usuario) return json(401, { error: 'login obrigatório' });
-      return handler({ url, query, params, body, headers, cookies: lerCookies(headers), usuario, pagamentos, social });
+      return handler({ url, query, params, body, headers, cookies, usuario, pagamentos, social });
     }
     return json(404, { error: 'não encontrado' });
   };
