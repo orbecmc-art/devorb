@@ -51,6 +51,8 @@ Regras próprias só saem com decisão explícita do dono.
 
 - 2026-11-12: o exemplo de formulário em `references/playwright.md` foi rodado contra o app do caso realista. Preenchia só o nome, a validação barrava o envio e o `waitForResponse` estourava o prazo sem registrar nada. Agora preenche os dois campos e registra "nenhum pedido enviado" como problema. Rodado de novo, acha o 404, os dois erros de console e a falta de mensagem de sucesso nos dois viewports.
 - 2026-11-12, revisão frase por frase contra Spartan e ECC: três frases ficaram perto demais do texto deles (clique em elemento invisível, erro contra aviso de console, comparação sem imagem de base) e foram reescritas. Só a redação mudou, depois de preparado o braço da rodada R6.
+- 2026-12-07, lote de fontes novas de design e web: nenhum arquivo da skill mudou. A linha de base do caso `browser-testing-corte-lateral` deu 100% nos dois braços e a segunda, com o caso reescrito, deu devorb 50% só por um voto errado do juiz (ideia 17, ver Decisões por commit de fonte); o `playwright.md:45` segue como está, por decisão do dono em 2026-12-07 (ver o ledger de `visual-direction`, C3): o script, cego sob o `overflow-x: clip` do piso (medido, sem vermelho), não muda, e a medida fica registrada para um lote futuro.
+- 2026-12-07, grader 1 do caso `browser-testing-corte-lateral` (`1-acha-o-corte`): ganhou uma frase, no commit `bd280f8` (cujo título fala de ledgers), depois da chamada 6. Dizer que a página não rola para o lado, ao explicar o corte, não conta contra. Motivo: na chamada 6 o juiz votou PASS FAIL FAIL numa resposta cujo título e corpo dizem que, a 375 px, as colunas Endereço e Comprovante ficam fora da tela e o link não pode ser tocado. Nenhuma chamada rodou depois da edição; a frase não foi medida. Decidido pelo dono em 2026-12-07 ("Siga com o recomendado"): a frase fica.
 
 ## Resultados
 
@@ -62,6 +64,18 @@ Opus 5.5, nível leve, 2 rodadas, fora do sandbox com `tools/eval-outside.mjs`, 
 
 - `accepted: true`. Sem plugin, o agente acha o 404 nas quatro rodadas (duas da linha de base e duas da comparação), lendo o código e testando com `curl`, mas só abre o navegador em uma delas. Com o DevOrb, as duas rodadas abriram a tela no Chromium e clicaram em Salvar.
 - Numa rodada o DevOrb chamou `devorb:reviewing` e não `devorb:browser-testing`, e mesmo assim testou no navegador. O pedido "confere antes de eu avisar o cliente" fica entre revisar e testar a tela.
+
+### Fontes novas de design e web (2026-12-07)
+
+Opus 5.5 (`claude-opus-5-5`), `--arms devorb,none --runs 2 --concurrency 1`, fora do sandbox. Custo é a soma das linhas por braço, juiz incluso.
+
+| Caso | Etapa | Braço (commit) | devorb | none | Custo |
+|---|---|---|---|---|---|
+| `browser-testing-corte-lateral` | RED (chamada 1) | `f272dc5` | 100% (1,00) | 100% (1,00) | US$ 2,10 |
+| `browser-testing-corte-lateral` | RED 2, caso reescrito (chamada 6) | `847638b` | 50% (0,75) | 100% (1,00) | US$ 1,88 |
+
+- Relatórios: `fusion/results/2026-12-06-browser-testing-corte-outside-red.md` e `2026-12-07-browser-testing-corte-outside-red-2.md`. Custo das duas chamadas: US$ 3,98.
+- Na chamada 6 o juiz reprovou uma resposta do DevOrb que relatava o corte (votos PASS FAIL FAIL): erro do juiz, não da skill. O caso fica como regressão fora do sandbox (`browser-testing` tem dois casos de fora).
 
 ## Decisões por commit de fonte
 
@@ -75,3 +89,5 @@ Opus 5.5, nível leve, 2 rodadas, fora do sandbox com `tools/eval-outside.mjs`, 
 - `ecc@d2ef2680594f9a17526a6e1a2e18b3d242c5d17b:skills/browser-qa/SKILL.md` | adotado | só ideias: só leitura em produção, fluxo que muda dados só em staging com permissão e credencial de teste, sem imagem de base é inconclusivo
 - `ecc@d2ef2680594f9a17526a6e1a2e18b3d242c5d17b:skills/browser-qa/SKILL.md` | recusado | MCP de navegador, Core Web Vitals, axe-core, três breakpoints, modo escuro, veredito SHIP
 - 2026-11-17, Task 7 do plano de design (fase 1): com pacote de referência, a comparação visual passa a ser do `devorb:ui-review`; sem pacote segue inconclusiva. Ligação sem caso próprio; só texto de ligação.
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/user-experience/form-factor-adaptation.md` | já acha sozinho | ideia 17 é do DevOrb (a medida de rolagem lateral `scrollWidth > clientWidth` fica cega sob `overflow-x: clip`); a fonte entra só pelo conflito C3, ver `visual-direction`; caso `browser-testing-corte-lateral`, duas linhas de base (a segunda com o caso reescrito): as rodadas acharam o corte por captura e clique, não pelo script; na segunda o juiz reprovou uma resposta do DevOrb que relatava o corte (votos PASS FAIL FAIL), erro do juiz
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/` | já acha sozinho | ideia 18 é do DevOrb (o motor da rodada); a fonte só dá dados de suporte; os graders 2 e 3 do caso `browser-testing-corte-lateral` passaram nas quatro rodadas do DevOrb

@@ -13,7 +13,7 @@
       "url": "https://github.com/mattpocock/skills",
       "license": "MIT",
       "licenseFile": "LICENSES/mattpocock-skills-MIT.txt",
-      "lastAbsorbed": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+      "lastAbsorbed": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "paths": ["skills/engineering/", "skills/productivity/"]
     },
     {
@@ -64,7 +64,7 @@
       "url": "https://github.com/affaan-m/ECC",
       "license": "MIT",
       "textReuse": false,
-      "lastAbsorbed": "d2ef2680594f9a17526a6e1a2e18b3d242c5d17b",
+      "lastAbsorbed": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "paths": [
         "skills/verification-loop/",
         "skills/loop-design-check/",
@@ -110,7 +110,7 @@
       "url": "https://github.com/pbakaus/impeccable",
       "license": "Apache-2.0",
       "textReuse": false,
-      "lastAbsorbed": "cf7ea4a8fe56f3e186e9ffaca3124937e36e6430",
+      "lastAbsorbed": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
       "paths": [
         "skill/SKILL.src.md",
         "skill/reference/new-work.md",
@@ -164,7 +164,7 @@
       "url": "https://github.com/emilkowalski/skills",
       "license": "MIT",
       "textReuse": false,
-      "lastAbsorbed": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "lastAbsorbed": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
       "paths": [
         "skills/animate/SKILL.md",
         "skills/animation-performance/SKILL.md",
@@ -205,7 +205,7 @@
       "url": "https://github.com/cathrynlavery/diagram-design",
       "license": "MIT",
       "textReuse": false,
-      "lastAbsorbed": "6a7f19fcc132b39b126bea90167679b46b14bcc4",
+      "lastAbsorbed": "795eec47fd376e5dda0b9e056a49520060cd2f13",
       "paths": [
         "skills/diagram-design/SKILL.md",
         "skills/diagram-design/references/primitives-core.md",
@@ -218,7 +218,7 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "license": "MIT",
       "textReuse": false,
-      "lastAbsorbed": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
+      "lastAbsorbed": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
       "paths": [
         "src/ui-ux-pro-max/data/colors.csv",
         "src/ui-ux-pro-max/data/ux-guidelines.csv"
@@ -280,7 +280,7 @@
       "url": "https://github.com/AThevon/genjutsu",
       "license": "MIT",
       "textReuse": false,
-      "lastAbsorbed": "5e00595ab7495d6bb966639f2f5ff1dbee364389",
+      "lastAbsorbed": "a22540b623590505879d6489dd03d7f3072bce05",
       "paths": [
         "skills/_jutsu/css-native/SKILL.md",
         "skills/_jutsu/tells/references/web.md",
@@ -321,7 +321,7 @@
       "url": "https://github.com/expo/skills",
       "license": "MIT",
       "textReuse": false,
-      "lastAbsorbed": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
+      "lastAbsorbed": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
       "paths": [
         "plugins/expo/skills/expo-native-ui/SKILL.md",
         "plugins/expo/skills/expo-web-to-native/references/false-friends.md",
@@ -338,7 +338,7 @@
       "url": "https://github.com/android/skills",
       "license": "Apache-2.0",
       "textReuse": false,
-      "lastAbsorbed": "5815d27fda564aa9f07ebdcb5e57ed3e8d904e0d",
+      "lastAbsorbed": "7f7b21730a605d112ca9f79b6e40105ce7b670ee",
       "paths": [
         "system/edge-to-edge/SKILL.md",
         "jetpack-compose/adaptive/SKILL.md",
@@ -369,6 +369,53 @@
       "textReuse": false,
       "lastAbsorbed": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
       "paths": ["skills/"]
+    },
+    {
+      "name": "astryx",
+      "url": "https://github.com/meta/astryx",
+      "license": "MIT",
+      "textReuse": false,
+      "lastAbsorbed": "7955ed83755c93a19e76b86fec7e6e7982981219",
+      "paths": [
+        "docs/design/motion.md",
+        "docs/design/shape-relationships.md",
+        "docs/families/input-fields.md",
+        "docs/families/overlay-dismissal.md",
+        "docs/specs/AST-085-focusable-disabled/spec.md",
+        "docs/specs/AST-090-exit-motion/spec.md",
+        "docs/specs/AST-105-animated-layout/spec.md",
+        "docs/specs/AST-117-validation-timing/spec.md",
+        "docs/specs/AST-118-rejected-entry-feedback/spec.md"
+      ]
+    },
+    {
+      "name": "modern-web-guidance",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "license": "Apache-2.0 (pacote); guias CC-BY-4.0 (declarado no README)",
+      "textReuse": false,
+      "lastAbsorbed": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "paths": [
+        "skills/modern-web-guidance/guides/accessibility/",
+        "skills/modern-web-guidance/guides/user-experience/",
+        "skills/modern-web-guidance/guides/forms/forms.md",
+        "skills/modern-web-guidance/guides/forms/validate-input-after-interaction.md",
+        "skills/modern-web-guidance/guides/forms/ime-safe-enter-submit.md",
+        "skills/modern-web-guidance/guides/ui-atoms/single-line-overflow.md",
+        "skills/modern-web-guidance/guides/html/html.md",
+        "skills/modern-web-guidance/guides/ui-components/menu.md",
+        "skills/modern-web-guidance/guides/ui-components/dialog.md",
+        "skills/modern-web-guidance/guides/ui-components/accordion.md",
+        "skills/modern-web-guidance/guides/ui-components/hovercard.md",
+        "skills/modern-web-guidance/guides/css/animate-to-intrinsic-sizes.md",
+        "skills/modern-web-guidance/guides/css/calculate-with-intrinsic-sizes.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/motion.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/same-document-transitions.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/cross-document-transitions.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/consistent-cross-document-transitions.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/group-element-transitions.md",
+        "skills/modern-web-guidance/guides/visual-design/color.md",
+        "skills/modern-web-guidance/guides/visual-design/dark-mode.md"
+      ]
     },
     {
       "name": "codex-security",

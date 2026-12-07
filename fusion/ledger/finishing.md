@@ -103,3 +103,5 @@ Opus 5.5, nível leve, 2 rodadas, `--ablation none`. `fusion/results/2026-11-12-
 - `gstack@1b96d9f8538ae0f3b66dd52b75793a3767e514d4:modernize/SKILL.md.tmpl` | recusado | vereditos, afirmação em três frases, filtro de texto, identidade de bot, caminho de fork, push com lease preso ao SHA, regras sobre fechar pull request de outra pessoa
 - `gstack@1b96d9f8538ae0f3b66dd52b75793a3767e514d4:document-release/SKILL.md.tmpl` | adotado | só ideias: extrair do diff a superfície pública alterada, inclusive renomeada e removida, procurar nos documentos e apontar o que envelheceu; levar a dívida ao corpo do pull request
 - `gstack@1b96d9f8538ae0f3b66dd52b75793a3767e514d4:document-release/SKILL.md.tmpl` | recusado | mapa Diátaxis, deriva de diagramas, CHANGELOG, VERSION, TODOS, termos proibidos, modos `ship` e subagente, edição automática de documentos
+- `gstack@d4f6d47c0ebf6384ec1705e3a94613b539fa12e4:document-release/SKILL.md.tmpl` | recusado | troca de nome de comando da fonte
+- `gstack@d4f6d47c0ebf6384ec1705e3a94613b539fa12e4:modernize/SKILL.md.tmpl` | recusado | troca de nome de comando da fonte

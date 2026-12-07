@@ -16,7 +16,7 @@ For an Expo (React Native) or Android screen. Walk the same steps as `SKILL.md`;
 
 ## Spring or timing
 
-**When the finger is on the element** (drag, swipe, a sheet being pulled, press and hold), use a spring, started from the release velocity, so a grab in mid-flight continues from where the element is. Overshoot only when the gesture carried momentum. With no finger involved, use the timing curves of `SKILL.md`.
+**When the finger moves the element** (drag, swipe, a sheet being pulled), use a spring, started from the release velocity, so a grab in mid-flight continues from where the element is. Overshoot only when the gesture carried momentum. A press, or a press and hold, only changes state: like motion with no finger involved, it uses the timing curves of `SKILL.md`.
 
 ## Haptics
 

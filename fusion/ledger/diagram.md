@@ -44,6 +44,8 @@ A skill foi escrita sem abrir `evals/diagram-*`, `evals-reserved/` nem `fusion/r
 | Fora de escopo: gráficos de quantidade, mapas mentais, Venn, jornada, blueprint, Wardley, importação | Task D6 ("Fora") |
 | `references/connectors.md`: as cinco regras de traçado, o traço com sentido, os rótulos, a ordem de desenho e a marcação | `diagram-design` (`primitives-core.md`: regras 1 a 6, papéis da seta, rótulo com máscara, largura por caractere de 0,6 em), só ideias. Regra 6 (máscara antes de nó) virou a seção de ordem de desenho. Exemplo de marcação e coordenadas: meus |
 | `references/template.svg`: duas caixas, um conector ortogonal com cotovelo e rótulo mascarado ao lado do trecho vertical, `role="img"`, `<title>` e `<desc>` com slug | DevOrb, escrito do zero, sem abrir os templates da fonte. Validado com `xmllint --noout` e conferência por regex; geometria conferida à mão (máscara a 8 px do traço e fora das caixas) |
+| "Animate only when the user asks": nada visível só com hover ou clique, porque cópia exportada, impressa ou embutida é o quadro parado (ciclo 2026-11) | `diagram-design` (`SKILL.md` e `references/animation.md` em `795eec4`), só ideia. Nota própria: "Nenhum fato do diagrama fica atrás de hover ou clique: a imagem parada, sem interação, já mostra tudo, porque exportação, impressão e embed só capturam esse quadro." |
+| "Finish": renderizar e olhar a imagem em tamanho real antes de entregar; sem render, dizer que ninguém viu (ciclo 2026-11) | `diagram-design` (`SKILL.md` em `795eec4`), só ideia, sem o script da fonte. Nota própria: "Antes de entregar um SVG, abra a imagem renderizada em tamanho real e procure texto cortado ou sobreposto, conector que cruza caixa alheia e conteúdo fora do quadro; conserte reorganizando e, sem como renderizar, diga que ninguém viu a imagem." |
 
 ## Conflitos resolvidos
 
@@ -84,6 +86,9 @@ Opus 5.5, nível leve, 2 rodadas. Braço: sem plugin. `fusion/results/2026-11-13
 - `diagram-design@6a7f19fcc132b39b126bea90167679b46b14bcc4:skills/diagram-design/references/animation.md` | recusado | modos, relógio, primitivas animadas, controles e teclado, controlador copiado do template, captura e verificação por script
 - `gstack@1b96d9f8538ae0f3b66dd52b75793a3767e514d4:diagram/SKILL.md.tmpl` | adotado | Mermaid como fonte versionável, texto curto no nó e detalhe na aresta, dividir quando passa do legível
 - `gstack@1b96d9f8538ae0f3b66dd52b75793a3767e514d4:diagram/SKILL.md.tmpl` | recusado | limite de 15 nós, preâmbulo, render offline com binário e navegador, trio de arquivos, `.excalidraw`, PNG, base64, pasta de saída, aviso de PDF
+- `diagram-design@795eec47fd376e5dda0b9e056a49520060cd2f13:skills/diagram-design/SKILL.md` | adotado | nada atrás de hover ou clique; olhar o render antes de entregar
+- `diagram-design@795eec47fd376e5dda0b9e056a49520060cd2f13:skills/diagram-design/references/animation.md` | adotado | a mesma ideia do hover, numa edição só
+- `diagram-design@795eec47fd376e5dda0b9e056a49520060cd2f13:skills/diagram-design/references/animation.md` | recusado | tooltip com `<title>` aninhado, não evita falha
 
 ## Revisões
 
