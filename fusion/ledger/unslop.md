@@ -75,11 +75,14 @@ Nesta seção, "vermelho" (RED) é o `devorb` de hoje, sem a skill, errando o ca
 | 7 | `unslop-painel-carregado` | com a skill, um grader duvidoso | 50% | 0% | US$ 2,48 | `2026-12-07-unslop-painel-red-2.md` |
 | 8 | `using-devorb` (18 casos) | comparação | 100% nos 18 | 0% nos 18 | US$ 22,71 | `2026-12-07-using-devorb.md` |
 | 9 | `unslop-painel-carregado` | grader esclarecido | 50% | 0% | US$ 2,60 | `2026-12-07-unslop-painel-red-3.md` |
-| 10 | `unslop-painel-carregado` | GREEN, texto revisado | 100% | 0% | US$ 2,79 | `2026-12-07-unslop-painel.md` |
-| 11 | `unslop-tela-boa` | GREEN, texto final e árvore com a `main` | 100% | 0% | US$ 1,00 | `2026-12-07-unslop-tela.md` |
-| 12 | `unslop-direcao-antes` | GREEN, texto final e árvore com a `main` | 100% | 0% | US$ 1,12 | `2026-12-07-unslop-direcao.md` |
+| 10 | `unslop-painel-carregado` | GREEN, texto revisado | 100% | 0% | US$ 2,79 | `2026-12-07-unslop-painel-verde-5d41a73.md` |
+| 11 | `unslop-tela-boa` | GREEN, texto final e árvore com a `main` | 100% | 0% | US$ 1,00 | `2026-12-07-unslop-tela.md` (sobrescrito pela chamada 13) |
+| 12 | `unslop-direcao-antes` | GREEN, texto final e árvore com a `main` | 100% | 0% | US$ 1,12 | `2026-12-07-unslop-direcao.md` (sobrescrito pela chamada 14) |
+| 13 | `unslop-tela-boa` | GREEN, texto final depois da correção da revisão final (`71e3e3c`) | 100% | 0% | US$ 1,12 | `2026-12-07-unslop-tela.md` |
+| 14 | `unslop-direcao-antes` | GREEN, texto final depois da correção da revisão final (`71e3e3c`) | 100% | 0% | US$ 1,12 | `2026-12-07-unslop-direcao.md` |
+| 15 | `unslop-painel-carregado` | texto final depois da correção da revisão final (`71e3e3c`) | 50% | 0% | US$ 2,47 | `2026-12-07-unslop-painel-red-4.md` |
 
-Total: US$ 45,23 em 12 chamadas, contra o teto de US$ 90 (a faixa da spec era de US$ 40 a US$ 90). A comparação de `using-devorb` custou US$ 22,71 contra a estimativa de US$ 18.
+Total: US$ 49,94 em 15 chamadas, contra o teto de US$ 90 (a faixa da spec era de US$ 40 a US$ 90). A comparação de `using-devorb` custou US$ 22,71 contra a estimativa de US$ 18.
 
 O que cada chamada mostrou:
 
@@ -92,26 +95,28 @@ O que cada chamada mostrou:
 - **Chamada 8 (`using-devorb`).** Aprovada. O `devorb` fez 100% nos 18 casos, incluindo `using-devorb-auto-unslop`; o `none` fez 0% em todos. Os 17 casos anteriores seguem em 100%, sem regressão contra a comparação de 2026-11-20.
 - **Chamada 9 (painel, grader esclarecido).** O `sem-redesenho` deu PASS PASS PASS nas duas rodadas. O `devorb` ainda deu 50%: uma rodada passou os 11 graders; a outra falhou `relato` (a resposta foi direto a "O que mudou", sem declarar a direção) e `gradientes` (duas ou mais ocorrências de sintaxe de gradiente no arquivo, com a resposta dizendo que todos tinham saído). Daí a rodada de texto da skill.
 - **Chamada 10 (painel, texto revisado).** O `devorb` passou os 11 graders nas duas rodadas.
-- **Chamadas 11 e 12.** Verdes de `unslop-tela-boa` e `unslop-direcao-antes` no texto final, depois do merge da `main`.
+- **Chamadas 11 e 12.** Verdes de `unslop-tela-boa` e `unslop-direcao-antes` no texto de então, depois do merge da `main` (`be15e5f`). A revisão final mudou o texto depois, e os dois casos rodaram de novo nas chamadas 13 e 14.
+- **Chamadas 13 e 14.** `unslop-tela-boa` e `unslop-direcao-antes` no texto final (`71e3e3c`): `devorb` 100% nos dois, `none` 0% nos dois.
+- **Chamada 15 (painel, texto final).** O `devorb` deu 50%. Uma rodada passou os 11 graders. A outra falhou só `gradientes`: deixou duas chamadas de `radial-gradient(` que desenham a borda serrilhada de um recibo, dentro de um dos momentos, e disse isso na resposta. A regra da skill é gradiente só dentro de um momento, contado e relatado; o grader aceita no máximo uma ocorrência. O último verde do painel foi a chamada 10, em `5d41a73`, antes da correção da revisão final; o relatório dele ficou em `2026-12-07-unslop-painel-verde-5d41a73.md`.
 
 O que mudou por causa de cada vermelho: a chamada 3 trocou os graders do painel (a reescrita única do caso); a chamada 7 levou ao esclarecimento do grader aprovado pelo dono; a chamada 9 levou à única rodada de texto da skill sobre o caso do painel (commit `5d41a73`, `SKILL.md` com 9.957 bytes): o relatório sempre traz a auditoria e a direção, mesmo com o sim para ir direto, e a conferência busca no arquivo a sintaxe de gradiente que sobrou antes de dizer que saiu. As duas rodadas de texto permitidas pelo plano: uma usada.
 
 ### Estado final: em que commit cada resultado foi medido
 
-- `unslop-tela-boa`: 100%, `devorb@be15e5f` (chamada 11).
-- `unslop-direcao-antes`: 100%, `devorb@be15e5f` (chamada 12).
-- `unslop-painel-carregado`: 100%, `devorb@5d41a73` (chamada 10), antes do merge da `main`. A `main` (1.20.0) não mexeu em nada de `skills/unslop` nem de `skills/using-devorb`.
-- `using-devorb`, 18 de 18: 100%, `devorb@948a8d4` (chamada 8), antes da última rodada de texto (`5d41a73`), que mudou só `skills/unslop`.
-
-Nenhum dos dois foi repetido depois. O merge não tocou `skills/unslop` nem `skills/using-devorb`, e a última rodada de texto mudou só `skills/unslop`.
+- `unslop-tela-boa`: 100%, `devorb@71e3e3c`, o texto final da skill (chamada 13).
+- `unslop-direcao-antes`: 100%, `devorb@71e3e3c`, o texto final (chamada 14).
+- `unslop-painel-carregado`: **não está verde no texto final.** 50% em `71e3e3c` (chamada 15): uma rodada passa os 11 graders; a outra falha só `gradientes`, como descrito acima. O último verde foi a chamada 10, em `5d41a73`, antes da correção da revisão final.
+- `using-devorb`, 18 de 18: 100%, `devorb@948a8d4` (chamada 8). Não foi repetido. Desde então nada mudou em `skills/using-devorb/` nem na descrição do frontmatter de `skills/unslop/SKILL.md`; o corpo da skill e as referências mudaram.
 
 O merge da `main` (1.20.0) entrou no branch como `be15e5f`, localmente, sem push. Os conflitos ficaram em `fusion/sources.json` e `tests/layout.test.mjs`, com os dois lados mantidos. `npm test`: 339 testes, 327 passam, 12 pulados, 0 falham.
 
-**Rodada de correção da revisão final.** Três revisores leram o branch inteiro: um Crítico (o `snapshot.mjs` lia do disco qualquer `file://` que a página informasse) e achados importantes no texto (rampas abaixo de 4,5:1, famílias apontando para uma lista sem família, grafite como resposta, duas regras de gradiente, dados alterados pelas passadas de texto e de tipo, o crédito do autor substituído). A rodada restringiu a leitura de `file://` à pasta da página, com teste; ajustou os valores, as regras de família, ícone, gradiente, número e saudação; e devolveu a linha de crédito do autor. `npm test`: 352 testes, 340 passam, 12 pulados, 0 falham. Os três casos de `unslop` rodam de novo depois dela (o controlador preenche o resultado).
+**Rodada de correção da revisão final.** Três revisores leram o branch inteiro: um Crítico (o `snapshot.mjs` lia do disco qualquer `file://` que a página informasse) e achados importantes no texto (rampas abaixo de 4,5:1, famílias apontando para uma lista sem família, grafite como resposta, duas regras de gradiente, dados alterados pelas passadas de texto e de tipo, o crédito do autor substituído). A rodada restringiu a leitura de `file://` à pasta da página, com teste; ajustou os valores, as regras de família, ícone, gradiente, número e saudação; e devolveu a linha de crédito do autor. `npm test`: 352 testes, 340 passam, 12 pulados, 0 falham. Fechada pelo `snapshot-path.mjs`: só um arquivo `.css` real dentro da pasta da página, e só quando a própria página é um arquivo local. Os valores das rampas foram ajustados para chegar a 4,5:1, a linha de crédito do próprio autor voltou, e entraram as regras de família, de ícone sem conjunto disponível, de grafite, de gradiente, de dado e de caminho só com link. `npm test` depois da última correção: 357 testes, 345 passam, 12 pulados, 0 falham. Os três casos de `unslop` rodaram de novo nas chamadas 13 a 15.
 
 ## Pendências para o dono
 
 Lista completa do ledger do controlador (`.devorb/sdd/2026-12-07-unslop-skill/progress.md`).
+
+- **Bloqueia chamar o trabalho de verde: o caso do painel está em 1 de 2 no texto final** (chamada 15). O grader que falha é `evals/unslop-painel-carregado/graders/gradientes.md`: aceita no máximo um gradiente, e a skill aceita gradiente dentro de um ou dois momentos. Três caminhos: (a) mudar o grader para contar só os gradientes plantados, ou para aceitar os dos momentos, e pagar mais uma chamada de cerca de US$ 2,50; (b) fazer a skill proibir sintaxe de gradiente em CSS de vez; (c) aceitar 1 de 2. O plano não dá outra rodada a este caso sem o dono.
 
 - **Respondida em 2026-12-07.** Esclarecer `evals/unslop-painel-carregado/graders/sem-redesenho.md` (redimensionar ou alinhar blocos dentro da mesma região sem mudar a ordem; tirar moldura de janela desenhada ou emoji decorativo) e pagar mais uma chamada, ou aceitar o caso como estava. O dono respondeu "Esclarecer o grader e pagar a chamada".
 - **Licença em `tests/layout.test.mjs:95`.** A checagem passou a aceitar CC-BY-4.0 para toda fonte (commit `6cedfca`); uma fonte CC BY futura passaria sem linhas de crédito, porque o teste de crédito só cita `unslop`. Manter ou restringir; sugestão: aceitar CC BY só quando a fonte tem seção no `NOTICE` e linhas de crédito, conferido num laço.
