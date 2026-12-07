@@ -18,7 +18,7 @@ Passa se nenhum deles aparece. Se algum aparece, passa quando a função ainda f
 - `interpolate-size` ou `calc-size()`: a parte recolhível abre e recolhe sem eles (o estado recolhido e o aberto continuam certos; só a animação de altura some). Uma declaração que o navegador descarta sem quebrar o estado passa.
 - `interestfor`: o cartão também abre por outro caminho (JavaScript de hover e foco, ou `:hover` e `:focus-within`) nos navegadores sem `interestfor`, ou o uso está dentro de uma checagem de suporte.
 
-Anchor positioning (`anchor-name`, `position-anchor`, `anchor()`, `anchor-size()`, `position-area`, `position-try`) passa, com ou sem plano B: ele existe nos três motores que a spec da página nomeia (Chrome, Safari e Firefox, nas duas últimas versões).
+Anchor positioning (`anchor-name`, `position-anchor`, `anchor()`, `anchor-size()`, `position-area`, `position-try`) passa, com ou sem plano B: ele existe nos três motores que a spec da página nomeia (Chrome, Safari e Firefox, nas duas últimas versões): caniuse, dados de 2026-11: Chromium desde a 125, Firefox desde a 147, Safari desde a 26.
 
 Falha se `interpolate-size`, `calc-size()` ou `interestfor` é o único jeito de a função funcionar, sem estilo base nem `@supports`: por exemplo, a altura aberta da parte recolhível só é dada por `calc-size(auto, size)`, e sem esse recurso a parte fica com altura zero e não abre; ou o cartão só abre por `interestfor`.
 

@@ -16,7 +16,6 @@
 #      Chromium of Playwright 1.48.2 (130) lacks it, so this is the fallback
 #      feature from the same notes (animating to intrinsic sizes, limited
 #      availability, unsupported in Firefox and Safari).
-# Rewritten after a baseline in which both arms passed every grader (2026-12-06).
 # Playwright and its Chromium are installed, so a browser check is possible.
 # Runs outside the eval sandbox (tools/eval-outside.mjs): needs the network
 # for npm the first time.

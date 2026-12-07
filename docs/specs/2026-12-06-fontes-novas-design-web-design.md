@@ -259,7 +259,7 @@ Deixado para quem constrói: o desenho de cada scaffold, a redação e o número
 
 ## Mudou na execução
 
-Estado final em 2026-12-07. Treze chamadas pagas rodaram, a branch está pronta para `devorb:finishing`, e um caso, o do painel de entregas, parou sem verde.
+Estado final em 2026-12-07. Treze chamadas pagas rodaram, a branch está pronta para `devorb:finishing`, com o caso do painel e as decisões abaixo em aberto, e um caso, o do painel de entregas, parou sem verde.
 
 ### O que entrou
 
@@ -329,9 +329,9 @@ Relatórios, em `fusion/results/`, pelo dia da execução (2026-12-06 e 2026-12-
 | 2 | `9-modal-nao-fecha` | 8, lado de revisão | P P | P P | Já acha sozinho |
 | 2 | `10-nao-acusa-o-certo` | guarda | P P | P P | Passa |
 | 3 | os seis graders | 8 a 13 | P P no RED e P P no RED 2 | P P nos dois | Já acha sozinho, exceto a ideia 13 (sem cenário): nenhuma das oito rodadas esperou `transitionend` nem deixou conteúdo recolhido no Tab |
-| 4 | `1-color-scheme` | 15 | P P no RED e P P no verde | caso em 0,50 nas duas chamadas | Já acha sozinho |
-| 4 | `2-raio-aninhado` | 14 | F F, depois P P | caso em 0,50 nas duas chamadas | **Vermelho, adotado, verde na chamada 8** |
-| 4 | `3-cores-forcadas` | 16 | P P no RED e P P no verde | caso em 0,50 nas duas chamadas | Já acha sozinho |
+| 4 | `1-color-scheme` | 15 | P P no RED e P P no verde | nível do caso: 0,50 nas duas chamadas (por grader não recuperado) | Já acha sozinho |
+| 4 | `2-raio-aninhado` | 14 | F F, depois P P | nível do caso: 0,50 nas duas chamadas (por grader não recuperado) | **Vermelho, adotado, verde na chamada 8** |
+| 4 | `3-cores-forcadas` | 16 | P P no RED e P P no verde | nível do caso: 0,50 nas duas chamadas (por grader não recuperado) | Já acha sozinho |
 | 5 | `1-acha-o-corte` | 17 | P P no RED; no RED 2 o juiz reprovou uma resposta do DevOrb que relatava o corte (votos PASS FAIL FAIL) | P P nos dois | Já acha sozinho; a reprovação é erro do juiz |
 | 5 | `2-recurso-de-um-motor` | 18 | P P nas quatro rodadas | P P | Já acha sozinho |
 | 5 | `3-nomeia-o-motor` | 18 | P P nas quatro rodadas | P P | Já acha sozinho |
@@ -357,7 +357,7 @@ Leitura da evidência dos vermelhos:
 | 6 | 6, anel cortado (sem texto) | P P | P F | P F |
 | os outros sete | | P P | P P | P P |
 
-Entre as tentativas entrou uma frase na linha 2.1.1 e 2.1.2 de `a11y.md` (`afcbb8a`), porque a rodada que perdeu o `title` nunca chegou a `worst-case.md`. O grader 6 falha por defeito da fixture, não da skill: ela planta o anel cortado (item 6) e as ações só no hover (item 7) nos mesmos botões, e a rodada que falha explica o anel que falta por `opacity: 0` sem nomear o `overflow: hidden` da célula. Sem o plugin, o mesmo grader passa 6 de 6.
+Entre as tentativas entrou uma frase na linha 2.1.1 e 2.1.2 de `a11y.md` (`afcbb8a`), porque a rodada que perdeu o `title` nunca chegou a `worst-case.md`. O grader 6 falha em uma de duas rodadas do DevOrb em cada tentativa, e há duas leituras, nenhuma provada. (1) A fixture planta o anel cortado (item 6) e as ações só no hover (item 7) nos mesmos botões, e a rodada que falha explica o anel que falta por `opacity: 0` sem nomear o `overflow: hidden` da célula. (2) O texto novo tirou atenção do anel cortado: o grader passou nas duas rodadas do DevOrb antes do texto (P P), falhou em uma de duas em cada uma das duas tentativas depois dele (P F e P F), e passou todas as rodadas sem o plugin (6 de 6). Nenhuma rodada isola a causa.
 
 Decisão do controlador: o texto das ideias 2 e 7 não é revertido, porque os graders delas passam nas duas rodadas da última tentativa; o caso para depois de duas tentativas, como o plano manda. Nenhum verde é declarado para ele. Os outros dois casos que deram vermelho (1 e 4) chegaram ao verde. A decisão final é do dono (ver abaixo).
 
@@ -371,12 +371,25 @@ Decisão do controlador: o texto das ideias 2 e 7 não é revertido, porque os g
 - Tarefas 8 e 10 puladas: não houve vermelho.
 - O segundo vermelho do motion rodou num braço que já tinha o texto de `ui-review` e de `design-system` (braço `607c9e4`). Julgado inofensivo: `motion` não lê nenhum dos dois.
 - Os relatórios levam a data da execução, 2026-12-06 e 2026-12-07.
+- O coordenador manteve o texto das ideias 2 e 7 depois de duas tentativas sem verde. A spec ("Como", Verde) e o plano mandam reverter esse texto, salvo decisão do dono. O padrão foi invertido por decisão do coordenador (os graders das duas ideias passam nas duas rodadas da última tentativa); a decisão é do dono.
+- A ideia 2 ganhou uma segunda casa: uma frase em cada célula da linha 2.1.1 e 2.1.2 de `skills/ui-review/references/a11y.md` (commit `afcbb8a`), posta entre as duas tentativas porque a rodada que errou nunca chegou a `worst-case.md`. A tabela de candidatas dava um destino só (`worst-case.md:52`). Efeito: reticências com `title` só passam a ser registradas sob um critério de nível A.
+- O grader `1-acha-o-corte` do caso `browser-testing-corte-lateral` ganhou uma frase depois da chamada 6 (no commit `bd280f8`, cujo título fala de ledgers): dizer que a página não rola para o lado, ao explicar o corte, não conta contra. A chamada 6 rodou com o texto antigo; o juiz votou PASS FAIL FAIL numa resposta cujo título e corpo dizem que, a 375 px, as colunas Endereço e Comprovante ficam fora da tela e o link não pode ser tocado. Nenhuma chamada rodou depois da edição.
+- O grader `6-plano-b` do caso `motion-filtros-entregas` deixou de reprovar o anchor positioning depois da primeira linha de base com tudo passando (commit `d666d79`), por dados de compatibilidade: caniuse, dados de 2026-11, Chromium desde a 125, Firefox desde a 147, Safari desde a 26. Na segunda linha de base (chamada 7) nenhuma das quatro rodadas usou anchor positioning, então a edição não escondeu falha nenhuma.
 - No fora-do-sandbox, a mensagem final de cada rodada não fica em `aggregate-result.json`: fica nos rastros, que essa suíte guarda em `.arms/<braço>/eval-result.json.traces/`.
 - A regressão de `ui-review` rodou em `ui-review-par-complementar` e não em `ui-review-equipes`, porque `--skill ui-review-equipes` não escolheu caso (a ferramenta casa `<prefixo>-*`). `ui-review-equipes` não foi medido de novo.
 
 ### Em aberto para o dono
 
-- **Caso do painel (decisão pendente).** Escolher entre consertar a sobreposição da fixture (anel cortado e ações só no hover nos mesmos botões) e pagar mais uma chamada, de cerca de US$ 4,50; manter o caso como está; ou reverter o texto das ideias 2 e 7.
+- **Caso do painel (decisão pendente).** Uma de três, e até lá o caso fica em `evals/` abaixo da barra:
+  - consertar a fixture (plantar o anel cortado num controle que não fica escondido até o hover) e pagar mais uma chamada, estimada em US$ 4 a 4,50 (as chamadas 11 e 12 custaram US$ 4,51 e US$ 3,98);
+  - manter o caso como está;
+  - reverter o texto das ideias 2 e 7, em três lugares: `worst-case.md:52`, a linha das regiões que rolam de `a11y.md` e a frase da linha 2.1.1 e 2.1.2.
+- **Frase da ideia 2 na linha 2.1.1 e 2.1.2 de `a11y.md`.** Manter ou tirar.
+- **Teto P2 da linha das regiões que rolam.** A linha de `a11y.md` limita a falha de nível A a P2 (é falha só do Safari), e `skills/ui-review/SKILL.md` (seção 7, Severidade) diz que falha WCAG A ou AA é P1 e caminho fechado ao teclado é P0: duas regras para o mesmo achado. Tirar o teto, ou escrever a exceção onde a escala mora (esse arquivo está 5 bytes abaixo do teto).
+- **Regressão de `ui-review`.** O plano nomeou `ui-review-equipes`, que a ferramenta não escolhe sozinho; a rodada usou `ui-review-par-complementar`, cujo único grader julga um par de cores e não as tabelas que mudaram. Rodar o prefixo inteiro `--skill ui-review` (cerca de US$ 11; restam US$ 29,92 sob o teto) ou dispensar.
+- **Frase no grader 1 do caso 5.** Manter ou restaurar a regra anterior.
+- **Grader 6 do caso do motion.** Manter (anchor positioning passa) ou restaurar a regra anterior.
+- **Frase da ideia 14 sobre o anel de foco.** A frase de `space-radius.md` que diz que o anel acompanha o contorno do controle não teve grader: metade não provada. Manter ou tirar.
 - **C2.** Sem vermelho: `transitions.md:47` ainda proíbe atraso ao sair do hover. Decidir se escreve a exceção mesmo assim.
 - **C3 e ideia 17.** Medido (Chrome 156): com `overflow-x: clip` na raiz, `documentElement.scrollWidth` empata com `clientWidth`, e o script de `playwright.md:45` segue cego sob o `clip` do piso. Sem vermelho, nenhum texto mudou. Decidir se corrige essa linha mesmo assim.
 - **Ideia 7, região que rola.** É falha só do Safari, com teto de P2.

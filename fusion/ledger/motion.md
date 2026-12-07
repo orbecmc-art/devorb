@@ -148,7 +148,7 @@ Opus 5.5 (`claude-opus-5-5`), `--arms devorb,none --runs 2 --concurrency 1`. Cus
 | `motion-filtros-entregas` | RED (chamada 4) | `6b21abf` | 100% (1,00) | 100% (1,00) | US$ 4,88 |
 | `motion-filtros-entregas` | RED 2, caso reescrito (chamada 7) | `607c9e4` | 100% (1,00) | 100% (1,00) | US$ 6,30 |
 
-- O caso foi reescrito uma vez entre as duas chamadas (o grader 6 passou a seguir a política de navegador da fixture: posicionamento por âncora passa, porque existe nos três motores). Relatórios: `fusion/results/2026-12-07-motion-filtros-red.md` e `2026-12-07-motion-filtros-red-2.md`.
+- O caso foi reescrito uma vez entre as duas chamadas (o grader 6 passou a seguir a política de navegador da fixture: posicionamento por âncora passa, porque existe nos três motores; dados de compatibilidade do caniuse, de 2026-11: Chromium desde a 125, Firefox desde a 147, Safari desde a 26). Na segunda linha de base (chamada 7) nenhuma das quatro rodadas usou posicionamento por âncora, então a edição não escondeu falha nenhuma. Relatórios: `fusion/results/2026-12-07-motion-filtros-red.md` e `2026-12-07-motion-filtros-red-2.md`.
 - Nenhuma das duas chamadas deu vermelho, então não houve GREEN. A segunda chamada rodou num braço que já tinha o texto de `ui-review` e `design-system` (`607c9e4`): julgado inofensivo, `motion` não lê nenhum dos dois.
 - Custo das duas chamadas: US$ 11,18. O caso fica como regressão (`--skill motion` roda três casos).
 

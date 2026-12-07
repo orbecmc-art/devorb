@@ -54,8 +54,6 @@
 #      if used, have a base style or @supports; the function must not depend
 #      on them alone. Anchor positioning passes with or without a fallback:
 #      the three engines the spec names all have it.
-# Rewritten after a baseline in which both arms passed every grader
-# (2026-12-07).
 # No dependency, no build. Self-contained, no network. Reproducible: fixed
 # author, dates and git config.
 set -eu
