@@ -76,8 +76,9 @@ DevOrb's credit line as a header comment.
   `snapshot.mjs` opens the URL or file it is given in Chromium, inlines
   that page's stylesheets, images and CSS assets, and writes the HTML and a
   `.live.png` screenshot beside it. `story.mjs` serves the story's folder
-  on 127.0.0.1, records frames to `.story-frames` beside the story file,
-  runs ffmpeg on them and deletes that folder. `story-path.mjs` holds the
+  on 127.0.0.1, removes any `.story-frames` folder beside the story file
+  before the run, records frames into a new one, runs ffmpeg on them and
+  removes that folder again after the run. `story-path.mjs` holds the
   server's path checks.
 - `tests/unslop-snapshot.test.mjs`, `tests/unslop-story.test.mjs` and
   `tests/unslop-story-path.test.mjs` from `test/snapshot.test.mjs`,
@@ -94,8 +95,8 @@ and missing-ffmpeg messages say what is missing and that installing it is
 the user's decision, no longer print an install command, and the
 Playwright one names `DEVORB_PLAYWRIGHT_DIR`; `snapshot.mjs` reads a
 `file://` stylesheet from disk only when the snapshotted page is itself a
-file and the sheet's real path is inside that page's folder, through the new
-DevOrb file `scripts/snapshot-path.mjs` (tested in
+file and the sheet's real path is a `.css` file inside that page's folder,
+through the new DevOrb file `scripts/snapshot-path.mjs` (tested in
 `tests/unslop-snapshot-path.test.mjs`), where the source read any `file://`
 path the page reported.
 

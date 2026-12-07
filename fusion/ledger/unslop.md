@@ -123,6 +123,11 @@ Lista completa do ledger do controlador (`.devorb/sdd/2026-12-07-unslop-skill/pr
 - **Linha dos sinais de alerta de `skills/using-devorb/SKILL.md`.** A linha "This doesn't need a formal skill" saiu para caber a rota nova; as edições anteriores do bootstrap estão em "Revisões" de `fusion/ledger/using-devorb.md` como "sem tirar regra nem linha". Restaurar ou manter; a entrada em "Revisões" foi feita.
 - **`evals/unslop-painel-carregado/graders/gradientes.md`** permite no máximo um gradiente, e a skill permite dois momentos (a chamada 9 falhou nesse grader). Manter em um, ou permitir dois.
 - **Checagens sem grader.** O primeiro vermelho do painel mostrou o plugin de hoje criando `DESIGN.md`, uma spec e um commit sem pedido; a skill proíbe, mas nenhum grader mede. "Um conjunto de ícones" e o roteamento negativo da spec também não viraram grader. Acrescentar graders ou deixar.
+- **Sem aumento de versão e sem entrada no `CHANGELOG.md`** neste branch: o manifesto fica em 1.20.0. A spec deixou isso para depois, com o dono.
+- **Servidor do `story.mjs`** (da fonte, sem mudança): não confere o cabeçalho `Host`, então os arquivos da pasta da história, inclusive os que começam com ponto, ficam acessíveis em `127.0.0.1` enquanto a renderização roda.
+- **Pasta `.story-frames`** (`story.mjs`, da fonte, sem mudança): o script apaga uma `.story-frames` que já exista ao lado da história e deixa uma vazia quando falta o Playwright.
+- **Linha de base instável em `unslop-tela-boa`:** o braço `none` deu 0% no primeiro vermelho, 100% no primeiro verde e 0% no verde seguinte. O verde desse caso diz mais contra o 0% do próprio plugin antes da skill do que contra a linha de base.
+- **O que o `snapshot.mjs` ainda expõe:** depois da correção, uma página local hostil ainda consegue puxar para a cópia outros arquivos `.css` da própria árvore de pastas.
 - **Scripts sem acompanhamento.** Os scripts foram copiados, mas não estão em `fusion/sources.json` (o teste de layout proíbe caminho de script), então uma correção de segurança deles na fonte não aparece no ciclo mensal.
 
 ## Decisões por commit de fonte

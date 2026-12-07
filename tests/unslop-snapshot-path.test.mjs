@@ -69,7 +69,8 @@ test("a stylesheet that is not a file:// URL is refused", () => {
 
 test("a folder inside the page's folder is not a stylesheet to read", () => {
   const { site, page } = setup();
-  assert.equal(localStylesheetPath(href(join(site, "css")), page), null);
+  mkdirSync(join(site, "old.css"));
+  assert.equal(localStylesheetPath(href(join(site, "old.css")), page), null);
 });
 
 test("a malformed href returns null instead of throwing", () => {
@@ -77,4 +78,45 @@ test("a malformed href returns null instead of throwing", () => {
   assert.equal(localStylesheetPath("file://%zz", page), null);
   assert.equal(localStylesheetPath("not a url", page), null);
   assert.equal(localStylesheetPath("file://remote-host/styles.css", page), null);
+});
+
+// Only stylesheets: a hostile local page could otherwise link any file under
+// its own folder tree. The name is checked on the real path, not the href.
+const setupFiles = () => {
+  const { site, page } = setup();
+  writeFileSync(join(site, "theme.css"), "h1{}");
+  // In the sub-folder: on a case-insensitive disk it would overwrite theme.css.
+  writeFileSync(join(site, "css", "Theme.CSS"), "h2{}");
+  writeFileSync(join(site, "notes.txt"), "secret");
+  writeFileSync(join(site, ".env"), "TOKEN=secret");
+  writeFileSync(join(site, "id_rsa"), "secret");
+  symlinkSync(join(site, "notes.txt"), join(site, "a.css"));
+  return { site, page };
+};
+
+test("a .css file beside the page is read", () => {
+  const { site, page } = setupFiles();
+  assert.equal(localStylesheetPath(href(join(site, "theme.css")), page), join(site, "theme.css"));
+});
+
+test("an upper-case .CSS name is read", () => {
+  const { site, page } = setupFiles();
+  assert.equal(localStylesheetPath(href(join(site, "css", "Theme.CSS")), page), join(site, "css", "Theme.CSS"));
+});
+
+test("a file beside the page that is not a .css file is refused", () => {
+  const { site, page } = setupFiles();
+  for (const name of ["notes.txt", ".env", "id_rsa"]) {
+    assert.equal(localStylesheetPath(href(join(site, name)), page), null, name);
+  }
+});
+
+test("a symlink named .css that points at a .txt inside the folder is refused", () => {
+  const { site, page } = setupFiles();
+  assert.equal(localStylesheetPath(href(join(site, "a.css")), page), null);
+});
+
+test("a .css href with a query string is read", () => {
+  const { site, page } = setupFiles();
+  assert.equal(localStylesheetPath(`${href(join(site, "styles.css"))}?v=2`, page), join(site, "styles.css"));
 });
