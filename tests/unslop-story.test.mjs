@@ -2,7 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -95,4 +96,60 @@ test("a story file that does not exist fails with a clear error, not a stack tra
   assert.equal(result.status, 1);
   assert.match(result.stderr, /no story file at/);
   assert.doesNotMatch(result.stderr, /ENOENT/);
+});
+
+// A valid story in a fresh folder, for the Playwright and ffmpeg checks.
+const validStory = () => {
+  const dir = mkdtempSync(join(tmpdir(), "unslop-story-"));
+  const file = join(dir, "story.html");
+  writeFileSync(file, story(goodMeta()));
+  return { dir, file };
+};
+
+// The script tries the folder it lives in, then the working folder, before
+// DEVORB_PLAYWRIGHT_DIR; when Playwright resolves from either, the two
+// Playwright tests below cannot produce the case they check.
+const playwrightResolves = (cwd) =>
+  ["playwright", "playwright-core"].some((name) =>
+    [script, join(cwd, "package.json")].some((from) => {
+      try {
+        createRequire(from).resolve(name);
+        return true;
+      } catch {
+        return false;
+      }
+    }),
+  );
+
+// --play skips the ffmpeg check, so only the Playwright lookup is in the way.
+test("without Playwright it exits 1 and does not tell anyone to install it", (t) => {
+  const { file } = validStory();
+  const cwd = mkdtempSync(join(tmpdir(), "unslop-nopw-"));
+  if (playwrightResolves(cwd)) return t.skip("Playwright resolves from the repo or the working folder");
+  const r = spawnSync(process.execPath, [script, file, "--play"], { cwd, encoding: "utf8", timeout: 20_000, env: { ...process.env, DEVORB_PLAYWRIGHT_DIR: "" } });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /Playwright is not installed here/);
+  assert.match(r.stderr, /DEVORB_PLAYWRIGHT_DIR/);
+  assert.doesNotMatch(r.stderr, /npm install|npx playwright/);
+});
+
+test("it finds Playwright in DEVORB_PLAYWRIGHT_DIR", (t) => {
+  const { file } = validStory();
+  const pw = mkdtempSync(join(tmpdir(), "unslop-pw-"));
+  mkdirSync(join(pw, "node_modules/playwright"), { recursive: true });
+  writeFileSync(join(pw, "node_modules/playwright/package.json"), '{"name":"playwright","main":"index.js"}');
+  writeFileSync(join(pw, "node_modules/playwright/index.js"), 'exports.chromium={launch(){throw new Error("STUB_PLAYWRIGHT")}};');
+  const cwd = mkdtempSync(join(tmpdir(), "unslop-cwd-"));
+  if (playwrightResolves(cwd)) return t.skip("Playwright resolves from the repo or the working folder");
+  const r = spawnSync(process.execPath, [script, file, "--play"], { cwd, encoding: "utf8", timeout: 20_000, env: { ...process.env, DEVORB_PLAYWRIGHT_DIR: pw } });
+  assert.match(r.stderr, /STUB_PLAYWRIGHT/);
+});
+
+test("without ffmpeg on the PATH it exits 1 and does not tell anyone to install it", () => {
+  const { dir, file } = validStory();
+  const r = spawnSync(process.execPath, [script, file, join(dir, "out.mp4")], { encoding: "utf8", timeout: 20_000, env: { ...process.env, PATH: "" } });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /ffmpeg is not installed/);
+  assert.match(r.stderr, /Installing it is your decision/);
+  assert.doesNotMatch(r.stderr, /brew install|apt install|apt-get install/);
 });

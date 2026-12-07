@@ -82,14 +82,21 @@ author.
   `tests/unslop-story-path.test.mjs` from `test/snapshot.test.mjs`,
   `test/story.test.mjs` and `test/story-path.test.mjs`, with the credit as
   a header comment; `unslop-snapshot.test.mjs` gains two tests, one for
-  the missing-Playwright message and one for `DEVORB_PLAYWRIGHT_DIR`.
+  the missing-Playwright message and one for `DEVORB_PLAYWRIGHT_DIR`, and
+  `unslop-story.test.mjs` gains three, for the same two and for the
+  missing-ffmpeg message.
 
 Changed by DevOrb in the scripts, and nothing else: the credit header;
 `snapshot.mjs` and `story.mjs` also look for Playwright in
 `DEVORB_PLAYWRIGHT_DIR` after the working folder; the missing-Playwright
 and missing-ffmpeg messages say what is missing and that installing it is
 the user's decision, no longer print an install command, and the
-Playwright one names `DEVORB_PLAYWRIGHT_DIR`.
+Playwright one names `DEVORB_PLAYWRIGHT_DIR`; `snapshot.mjs` reads a
+`file://` stylesheet from disk only when the snapshotted page is itself a
+file and the sheet's real path is inside that page's folder, through the new
+DevOrb file `scripts/snapshot-path.mjs` (tested in
+`tests/unslop-snapshot-path.test.mjs`), where the source read any `file://`
+path the page reported.
 
 Changed by DevOrb: the right-to-left and Chinese, Japanese and Korean rules
 (`rtl.md`, `cjk.md`) removed; a value rule with two cases (the project's

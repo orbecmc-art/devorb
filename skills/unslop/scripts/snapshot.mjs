@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { localStylesheetPath } from "./snapshot-path.mjs";
 
 const usage = "usage: node snapshot.mjs <url or local file> <out.html> [pass label] [--dark | --light] [--width 1440] [--height 810]";
 const args = process.argv.slice(2);
@@ -48,6 +49,11 @@ if (!onDisk && !/^[a-z][a-z\d+.-]*:/i.test(url)) {
   process.exit(1);
 }
 const target = onDisk ? pathToFileURL(resolve(url)).href : url;
+// The page's own file, when it is one: only then are file:// sheets read.
+let pageFile = onDisk ? resolve(url) : null;
+try {
+  if (!pageFile && new URL(url).protocol === "file:") pageFile = fileURLToPath(url);
+} catch {}
 
 async function browserKit() {
   for (const name of ["playwright", "playwright-core"]) {
@@ -102,9 +108,12 @@ try {
   try {
     const hrefs = await page.evaluate(() => [...document.styleSheets].map((sheet) => sheet.href).filter(Boolean));
     for (const href of hrefs) {
-      if (!href.startsWith("file://")) continue;
+      // The hrefs come from the page, so a hostile page could name any file:
+      // read only a file inside the snapshotted page's own folder.
+      const path = localStylesheetPath(href, pageFile);
+      if (!path) continue;
       try {
-        fileStyles[href] = readFileSync(fileURLToPath(href), "utf8");
+        fileStyles[href] = readFileSync(path, "utf8");
       } catch {}
     }
   } catch {}

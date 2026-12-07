@@ -183,7 +183,7 @@ const playwrightResolves = (cwd) =>
 test('without Playwright it exits 1 and does not tell anyone to install it', (t) => {
   const cwd = mkdtempSync(join(tmpdir(), 'unslop-nopw-'));
   if (playwrightResolves(cwd)) return t.skip('Playwright resolves from the repo or the working folder');
-  const r = spawnSync(process.execPath, [script, 'https://example.invalid', join(cwd, 'o.html')], { cwd, encoding: 'utf8', env: { ...process.env, DEVORB_PLAYWRIGHT_DIR: '' } });
+  const r = spawnSync(process.execPath, [script, 'https://example.invalid', join(cwd, 'o.html')], { cwd, encoding: 'utf8', timeout: 60_000, env: { ...process.env, DEVORB_PLAYWRIGHT_DIR: '' } });
   assert.equal(r.status, 1);
   assert.doesNotMatch(r.stderr, /npm install|npx playwright/);
   assert.match(r.stderr, /DEVORB_PLAYWRIGHT_DIR/);
@@ -196,6 +196,6 @@ test('it finds Playwright in DEVORB_PLAYWRIGHT_DIR', (t) => {
   writeFileSync(join(pw, 'node_modules/playwright/index.js'), 'exports.chromium={launch(){throw new Error("STUB_PLAYWRIGHT")}};');
   const cwd = mkdtempSync(join(tmpdir(), 'unslop-cwd-'));
   if (playwrightResolves(cwd)) return t.skip('Playwright resolves from the repo or the working folder');
-  const r = spawnSync(process.execPath, [script, 'https://example.invalid', join(cwd, 'o.html')], { cwd, encoding: 'utf8', env: { ...process.env, DEVORB_PLAYWRIGHT_DIR: pw } });
+  const r = spawnSync(process.execPath, [script, 'https://example.invalid', join(cwd, 'o.html')], { cwd, encoding: 'utf8', timeout: 60_000, env: { ...process.env, DEVORB_PLAYWRIGHT_DIR: pw } });
   assert.match(r.stderr, /STUB_PLAYWRIGHT/);
 });
