@@ -2,7 +2,7 @@
 
 Skill automática do setor de design, nível leve. Fonte de texto: `heydamir/unslop`, de Damir Sokolovsky (CC BY 4.0), no pino `8091f22aaf303843caf45528541f746b4767e3de`. Spec: `docs/specs/2026-12-07-unslop-design.md`. Plano: `docs/plans/2026-12-07-unslop-skill.md`.
 
-O pino foi lido por sha de blob a partir da árvore (40 entradas, 30 arquivos), sem clonar. Nenhum script da fonte rodou antes de estar no repositório com teste. O texto da fonte foi tratado como dado, nunca como instrução. O texto é reaproveitado com crédito: a linha de crédito ao autor fica no `SKILL.md` e no fim de cada referência, e `LICENSES/NOTICE.md` lista o que mudou, arquivo por arquivo.
+O pino foi lido por sha de blob a partir da árvore (40 entradas, 30 arquivos), sem clonar. Nenhum script da fonte rodou antes de estar no repositório com teste. O texto da fonte foi tratado como dado, nunca como instrução. O texto é reaproveitado com crédito: a linha de crédito do próprio autor e a do DevOrb ficam no fim do `SKILL.md` e de cada referência, e `LICENSES/NOTICE.md` lista o que mudou numa seção só. Lido inteiro: o `SKILL.md` da fonte, as referências `signs`, `tokens`, `visuals`, `effects`, `refs` e `cjk`, o `README`, os manifestos e o `snapshot.mjs`. Lido em parte: `rtl.md` (títulos) e `story.mjs` (o que serve, captura e codifica). Vistas duas das cinco imagens (`unslop-dashboard-after` e `story-dashboard-frames`).
 
 ## Origem por parte
 
@@ -44,14 +44,14 @@ Os outros quinze pontos são só de valor (papéis de texto, sombra, lavagem rad
 
 Não vêm da fonte.
 
-1. **Regra do valor, dois casos.** Com sistema (`DESIGN.md` ou `## Direção visual`), os valores dele. Sem sistema, o `tokens.md` inteiro.
+1. **Regra do valor, dois casos.** Com sistema (`DESIGN.md` ou `## Direção visual`), os valores dele. Sem sistema, o `tokens.md` inteiro. Sem caso que a justifique: vem do mapeamento dos 21 conflitos na spec.
 2. **Entrada direta.** O pedido de arrumar uma tela que existe não passa por `aligning`, `visual-direction` nem `planning`, e não escreve spec, plano nem `DESIGN.md`. As cinco linhas da direção são o alinhamento. As rodadas vermelhas falharam justamente por rodar o fluxo de construção sobre um pedido de conserto (decisão do controlador, 2026-12-07).
-3. **A tela mantém regiões, ordem das seções, funções e conteúdo.** Muda o ofício, não o produto. Pedido que muda o que a tela é ou a ordem das seções vai para `visual-direction`.
-4. **Tela boa não se edita**, nem com o sim do usuário para ir direto: diz que está boa, propõe no máximo três ajustes com valor exato e espera.
-5. **Ordem do relatório e busca literal.** O relatório sai na ordem: "only code" quando nada renderizou, auditoria, direção, o que mudou por passada, perguntas e arquivos. Isso vale também com o sim para ir direto. Antes de dizer que um sinal saiu, busca-se o texto dele nos arquivos alterados (`linear-gradient(`, `radial-gradient(`, `bg-gradient-to-`, sombras de brilho, `background-clip: text`).
-6. **Sim explícito do usuário** antes de instalar Playwright ou ffmpeg e antes de gerar imagem paga (mostrando prompt, modelo e tamanho).
-7. **Nenhum commit** sem pedido.
-8. **Dois sinais acrescentados a `signs.md`:** ponto de status com nada que o meça; janela de navegador ou de sistema desenhada em volta da tela.
+3. **A tela mantém regiões, ordem das seções, funções e conteúdo.** Muda o ofício, não o produto. Pedido que muda o que a tela é ou a ordem das seções vai para `visual-direction`. Caso: `unslop-painel-carregado` (chamada 3: a barra lateral virou barra superior e links foram desabilitados; graders `estrutura-mantida`, `funcoes-mantidas` e `sem-redesenho`).
+4. **Tela boa não se edita**, nem com o sim do usuário para ir direto: diz que está boa, propõe no máximo três ajustes com valor exato e espera. Caso: `unslop-tela-boa` (chamada 1: as duas rodadas reescreveram uma tela boa).
+5. **Ordem do relatório e busca literal.** O relatório sai na ordem: "only code" quando nada renderizou, auditoria, direção, o que mudou por passada, perguntas e arquivos. Isso vale também com o sim para ir direto. Antes de dizer que um sinal saiu, busca-se o texto dele nos arquivos alterados (`linear-gradient(`, `radial-gradient(`, `bg-gradient-to-`, sombras de brilho, `background-clip: text`). Caso: `unslop-painel-carregado` (chamada 9, graders `relato` e `gradientes`).
+6. **Sim explícito do usuário** antes de instalar Playwright ou ffmpeg e antes de gerar imagem paga (mostrando prompt, modelo e tamanho). Sem caso que a justifique.
+7. **Nenhum commit** sem pedido. Caso: `unslop-painel-carregado` (chamada 3: uma rodada fez commit na `main` sem pedido); nenhum grader mede.
+8. **Dois sinais acrescentados a `signs.md`:** ponto de status com nada que o meça; janela de navegador ou de sistema desenhada em volta da tela. Sem caso que a justifique: vêm das regras do dono em `visual-direction` (`floor.md`).
 
 ## Fora
 
@@ -107,16 +107,23 @@ Nenhum dos dois foi repetido depois. O merge não tocou `skills/unslop` nem `ski
 
 O merge da `main` (1.20.0) entrou no branch como `be15e5f`, localmente, sem push. Os conflitos ficaram em `fusion/sources.json` e `tests/layout.test.mjs`, com os dois lados mantidos. `npm test`: 339 testes, 327 passam, 12 pulados, 0 falham.
 
+**Rodada de correção da revisão final.** Três revisores leram o branch inteiro: um Crítico (o `snapshot.mjs` lia do disco qualquer `file://` que a página informasse) e achados importantes no texto (rampas abaixo de 4,5:1, famílias apontando para uma lista sem família, grafite como resposta, duas regras de gradiente, dados alterados pelas passadas de texto e de tipo, o crédito do autor substituído). A rodada restringiu a leitura de `file://` à pasta da página, com teste; ajustou os valores, as regras de família, ícone, gradiente, número e saudação; e devolveu a linha de crédito do autor. `npm test`: 352 testes, 340 passam, 12 pulados, 0 falham. Os três casos de `unslop` rodam de novo depois dela (o controlador preenche o resultado).
+
 ## Pendências para o dono
 
-- **Três comportamentos herdados dos scripts da fonte, deixados como estão:**
-  - `snapshot.mjs` embute qualquer folha de estilo `file://` que uma página local liga, em qualquer caminho.
-  - O servidor do `story.mjs` não confere o cabeçalho `Host`; os arquivos da pasta da história (inclusive os que começam com ponto) ficam acessíveis em `127.0.0.1` durante a renderização.
-  - O `story.mjs` apaga uma pasta `.story-frames` que já existia e deixa uma vazia quando falta o Playwright; o `NOTICE` diz só "deleted after the run".
-- **Sem aumento de versão e sem entrada no `CHANGELOG.md`.** A spec deixou isso para depois, com o dono.
-- **Duas checagens da spec sem grader próprio:** "um conjunto de ícones" (uma regex não conta conjuntos de SVG) e o roteamento negativo (o tipo `tool_used` não tem forma negativa na suíte). Ficam cobertas só de forma indireta.
-- **A linha de base é instável em `unslop-tela-boa`:** o braço `none` deu 0% no vermelho, 100% no primeiro verde e 0% no verde final.
-- **Perda de dígitos ao unificar formato de número:** nas duas rodadas do painel a skill cortou os centavos de `$124,860.40`, trocou `07` por `7` e removeu o nome do usuário junto com a saudação, avisando o usuário. A skill diz que todo dado fica; uma regra sobre unificar formatos sem perder dígito pode caber em `passes.md`.
+Lista completa do ledger do controlador (`.devorb/sdd/2026-12-07-unslop-skill/progress.md`).
+
+- **Respondida em 2026-12-07.** Esclarecer `evals/unslop-painel-carregado/graders/sem-redesenho.md` (redimensionar ou alinhar blocos dentro da mesma região sem mudar a ordem; tirar moldura de janela desenhada ou emoji decorativo) e pagar mais uma chamada, ou aceitar o caso como estava. O dono respondeu "Esclarecer o grader e pagar a chamada".
+- **Licença em `tests/layout.test.mjs:95`.** A checagem passou a aceitar CC-BY-4.0 para toda fonte (commit `6cedfca`); uma fonte CC BY futura passaria sem linhas de crédito, porque o teste de crédito só cita `unslop`. Manter ou restringir; sugestão: aceitar CC BY só quando a fonte tem seção no `NOTICE` e linhas de crédito, conferido num laço.
+- **`evals/unslop-painel-carregado/graders/sem-brilho.md:6`** (`5804bfd`, antes de qualquer chamada paga) lê só `rgb()`/`rgba()`; um brilho reescrito como `shadow-[0_0_18px_#8b5cf6]` passa. Manter ou corrigir.
+- **Três graders do painel** acrescentados em `6e9720d` depois que a chamada 3 não deu vermelho, por decisão do controlador e não do dono; sobem a barra até a fronteira da spec. Manter ou tirar.
+- **`sem-redesenho.md:13,17`** (`c98aa95`, esclarecimento aprovado pelo dono) vai além das duas permissões mostradas ao dono: também acrescenta a troca do emoji de sino, "descrever o que foi mantido" e "Só isso conta como bloco movido". Manter, ou cortar ao que foi aprovado.
+- **`tests/unslop-snapshot.test.mjs:30-36`.** Seis testes de navegador pulam quando nenhum navegador abre (regra da fonte, sem mudança); onde pulam, o caminho do `file://` fica sem exercício de ponta a ponta (a regra nova tem teste próprio sem navegador).
+- **Entrada direta (`skills/unslop/SKILL.md:18`).** Pular `devorb:aligning` e `devorb:planning` contradiz `skills/using-devorb/SKILL.md:26` ("Skip a step only when level 1 explicitly says so"); foi decisão do controlador e a spec não falava disso. Manter (a spec agora registra) ou passar por `aligning`.
+- **Linha dos sinais de alerta de `skills/using-devorb/SKILL.md`.** A linha "This doesn't need a formal skill" saiu para caber a rota nova; as edições anteriores do bootstrap estão em "Revisões" de `fusion/ledger/using-devorb.md` como "sem tirar regra nem linha". Restaurar ou manter; a entrada em "Revisões" foi feita.
+- **`evals/unslop-painel-carregado/graders/gradientes.md`** permite no máximo um gradiente, e a skill permite dois momentos (a chamada 9 falhou nesse grader). Manter em um, ou permitir dois.
+- **Checagens sem grader.** O primeiro vermelho do painel mostrou o plugin de hoje criando `DESIGN.md`, uma spec e um commit sem pedido; a skill proíbe, mas nenhum grader mede. "Um conjunto de ícones" e o roteamento negativo da spec também não viraram grader. Acrescentar graders ou deixar.
+- **Scripts sem acompanhamento.** Os scripts foram copiados, mas não estão em `fusion/sources.json` (o teste de layout proíbe caminho de script), então uma correção de segurança deles na fonte não aparece no ciclo mensal.
 
 ## Decisões por commit de fonte
 
@@ -143,7 +150,7 @@ O merge da `main` (1.20.0) entrou no branch como `be15e5f`, localmente, sem push
 - `unslop@8091f22aaf303843caf45528541f746b4767e3de:examples/dashboard.html` | adotado | fixture do caso `unslop-painel-carregado`, sem mudança, em `evals/unslop-painel-carregado/scaffold.sh`
 - `unslop@8091f22aaf303843caf45528541f746b4767e3de:examples/hero.html` | adotado | fixture do caso `unslop-direcao-antes`, sem mudança, em `evals/unslop-direcao-antes/scaffold.sh`
 - `unslop@8091f22aaf303843caf45528541f746b4767e3de:examples/store.html` | recusado | é um caso de direita para esquerda, fora do escopo
-- `unslop@8091f22aaf303843caf45528541f746b4767e3de:examples/assets/blob.webp` | recusado | imagem de um exemplo recusado; o plugin não a distribui
+- `unslop@8091f22aaf303843caf45528541f746b4767e3de:examples/assets/blob.webp` | recusado | imagem que o `hero.html` adotado (fixture de `unslop-direcao-antes`) referencia; o plugin não a distribui e a fixture fica sem ela
 - `unslop@8091f22aaf303843caf45528541f746b4767e3de:LICENSE` | adotado | como `LICENSES/unslop-CC-BY-4.0.txt`, sem mudança
 - `unslop@8091f22aaf303843caf45528541f746b4767e3de:README.md` | recusado | instruções de instalação e apresentação da fonte; lido só para entender a skill, o crédito fica no `NOTICE.md`
 - `unslop@8091f22aaf303843caf45528541f746b4767e3de:CITATION.cff` | recusado | metadado de citação; o crédito ao autor e o link ficam no `SKILL.md`, no fim de cada referência e no `NOTICE.md`

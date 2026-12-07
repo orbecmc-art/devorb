@@ -149,6 +149,21 @@ skills/unslop/
 
 Deixado para quem constrói: o que fica no `SKILL.md` e o que desce para `passes.md` dentro do teto; a redação da descrição; qual linha sai de `using-devorb`; o fixture da tela boa; a redação dos graders; como os scripts acham o Playwright (a convenção `--pw` e `DEVORB_PLAYWRIGHT_DIR` das outras skills, ou a resolução da fonte).
 
+## Mapa de skills
+
+Os seis caminhos de `unslop` acompanhados em `fusion/sources.json`, com o arquivo do DevOrb que cada um alimenta. O ciclo mensal (`devorb:evolving`) lê esta tabela para levar uma mudança da fonte à skill.
+
+| Skill | Fonte | Arquivo da fonte | Alimenta |
+|---|---|---|---|
+| `unslop` | `unslop` | `skills/unslop/SKILL.md` | `skills/unslop/SKILL.md`, `references/passes.md` e `references/story.md` |
+| `unslop` | `unslop` | `skills/unslop/references/signs.md` | `skills/unslop/references/signs.md` |
+| `unslop` | `unslop` | `skills/unslop/references/tokens.md` | `skills/unslop/references/tokens.md` |
+| `unslop` | `unslop` | `skills/unslop/references/visuals.md` | `skills/unslop/references/visuals.md` |
+| `unslop` | `unslop` | `skills/unslop/references/effects.md` | `skills/unslop/references/effects.md` |
+| `unslop` | `unslop` | `skills/unslop/references/refs.md` | `skills/unslop/references/refs.md` |
+
+Os scripts e testes copiados da fonte (`scripts/*.mjs`, `test/*.test.mjs`) não são acompanhados: o teste de layout proíbe caminho de script em `sources.json`.
+
 ## Apêndice: os 21 pontos de conflito
 
 Do mapeamento de 2026-12-07, contra a `main` em `526beda`. "Valor" segue a regra dos dois casos; "DevOrb" é regra do dono ou conflito já resolvido.
@@ -186,3 +201,7 @@ Do mapeamento de 2026-12-07, contra a `main` em `526beda`. "Valor" segue a regra
 - O branch recebeu a `main` (1.20.0) por merge local antes da revisão final, sem push.
 - Custo real: US$ 45,23 em 12 chamadas, contra a faixa estimada de US$ 40 a US$ 90 e o teto de US$ 90.
 - Correção de número: a spec dizia que o `SKILL.md` da fonte tem 32.338 bytes; a árvore do pino dá 32.353 (corrigido em "Restrições").
+- `unslop` é uma skill de entrada direta: o pedido de arrumar uma tela que existe não passa por `aligning`, `visual-direction` nem `planning`. O controlador decidiu isso durante a execução, pela evidência das rodadas vermelhas (o fluxo de construção rodou sobre um pedido de conserto e redesenhou a tela). Fica para o dono confirmar.
+- Três checagens que este documento listava não viraram grader: um conjunto de ícones (uma regex não conta conjuntos de SVG), o roteamento negativo (o tipo `tool_used` não tem forma negativa na suíte) e linhas iguais com altura igual.
+- O `LICENSES/NOTICE.md` tem uma seção só, `skills/unslop/`, que lista cada arquivo adaptado, em vez de uma seção por arquivo como pedia o objetivo 4.
+- A rodada de correção da revisão final mudou: o `snapshot.mjs` só lê do disco uma folha de estilo `file://` quando a página é ela mesma um arquivo e o caminho real da folha fica dentro da pasta da página (função `localStylesheetPath`, em `scripts/snapshot-path.mjs`, com teste); os valores de texto apagado e as cores semânticas de `tokens.md` subiram ou desceram o menor passo de luminosidade para chegar a 4,5:1 em toda superfície; a linha de crédito do próprio autor voltou ao fim do `SKILL.md` e de cada referência, antes da linha do DevOrb.
