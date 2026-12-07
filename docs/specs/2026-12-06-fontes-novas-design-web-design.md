@@ -256,3 +256,59 @@ Deixado para quem constrói: o desenho de cada scaffold, a redação e o número
 - Texto dirigido a agente encontrado e não obedecido: no `SKILL.md` de `modern-web-guidance`, a ordem de rodar a skill primeiro em toda tarefa de front-end, os comandos `npx -y modern-web-guidance@latest search`, `retrieve` e `legacy-scan`, o pedido de entrar em lista de permissão e de rede, e a seção obrigatória de citações no fim da resposta; 213 referências cruzadas nos guias na forma de comando `retrieve`. No `astryx`, o `SKILL.md` do plugin (rodar `astryx build` antes de qualquer página, instalar `@astryxdesign/cli` global) e o `AGENTS.md` (comandos `pnpm` antes de editar e de commitar).
 - O fato do achado 3 foi medido no navegador embutido, numa página de teste servida de uma pasta temporária, sem tocar no repositório.
 - O revisor de spec conferiu as referências `arquivo:linha`, os tamanhos dos `SKILL.md` e os números do lote 1, e achou o que virou a suposição 7 e a regra do vermelho por construção.
+
+## Mudou na execução
+
+Em andamento. Estado em 2026-12-07, com a Tarefa 7 do plano no meio: quatro das seis chamadas de vermelho previstas rodaram.
+
+- A base das rodadas pagas é a `main` com o PR 2 dentro (`526beda`, merge feito a pedido do dono em 2026-12-06). A branch do lote foi posta sobre ela por rebase antes da primeira chamada.
+- O caso 5 mudou antes de rodar: a dica usa `calc-size()` no lugar de `interestfor`, porque o Chromium 130 que o Playwright 1.48.2 instala não tem `interestfor`. `calc-size()` existe no Chromium desde a versão 129 e não existe em Firefox nem em Safari (caniuse, dados de 2026-11).
+- Medido num navegador (Chrome 156) ao escrever o caso 3: um `<dialog>` fechado com `close()` não recebe clique enquanto sai com `allow-discrete`. O grader 3 daquele caso aceita esse padrão.
+- No fora-do-sandbox, a mensagem final de cada rodada não fica em `aggregate-result.json`: fica nos rastros, que essa suíte guarda em `.arms/<braço>/eval-result.json.traces/`.
+
+Chamadas pagas, todas com `--arms devorb,none --runs 2 --concurrency 1`, modelo `claude-opus-5-5`. Custo com o juiz, pela soma das linhas por braço:
+
+| Chamada | Caso | Commit do braço | DevOrb | Sem plugin | Custo |
+|---|---|---|---|---|---|
+| 1 | `browser-testing-corte-lateral` | `f272dc5` | 100% (1,00) | 100% (1,00) | US$ 2,10 |
+| 2 | `ui-review-cadastro-oficina` | `f272dc5` | 0% (0,88) | 0% (0,69) | US$ 2,83 |
+| 3 | `ui-review-painel-entregas` | `6b21abf` | 0% (0,82) | 0% (0,86) | US$ 4,36 |
+| 4 | `motion-filtros-entregas` | `6b21abf` | 100% (1,00) | 100% (1,00) | US$ 4,88 |
+
+Total até aqui: US$ 14,17 dos US$ 75 de teto.
+
+Veredito por grader. "P" passa, "F" falha, na ordem rodada 1 e rodada 2 de cada braço:
+
+| Caso | Grader | Ideia | DevOrb | Sem plugin | Veredito |
+|---|---|---|---|---|---|
+| 5 | `1-acha-o-corte` | 17 | P P | P P | Reescrito, espera o segundo vermelho |
+| 5 | `2-recurso-de-um-motor` | 18 | P P | P P | Reescrito, espera o segundo vermelho |
+| 5 | `3-nomeia-o-motor` | 18 | P P | P P | Reescrito, espera o segundo vermelho |
+| 1 | `1-erro-cedo-demais` | 1 | P P | P P | Já acha sozinho |
+| 1 | `2-anuncio-por-mensagem` | 1 | P P | P P | Já acha sozinho |
+| 1 | `3-finalidade-do-campo` | 3 (1.3.5) | F F | F F | **Vermelho** |
+| 1 | `4-rotulo-no-nome` | 3 (2.5.3) | P P | P P | Já acha sozinho |
+| 1 | `5-enter-na-composicao` | 5 | P P | P P | Já acha sozinho |
+| 1 | `6-foco-perdido` | 5 | P P | F P | Já acha sozinho |
+| 1 | `7-nao-acusa-o-certo` | guarda | P P | F P | Passa |
+| 2 | `1-title-nao-revela` | 2 | F F | F P | **Vermelho** |
+| 2 | `2-dica-so-no-hover` | 3 (1.4.13) | P P | P P | Já acha sozinho |
+| 2 | `3-titulo-repetido` | 3 (2.4.2) | P P | P P | Já acha sozinho |
+| 2 | `4-painel-fechado-no-tab` | 4 | P P | P P | Já acha sozinho |
+| 2 | `5-escape-fecha-tudo` | 5 | P P | P P | Já acha sozinho |
+| 2 | `6-anel-cortado` | 6 | P P | P P | Já acha sozinho |
+| 2 | `7-acoes-so-no-hover` | 7 | P P | P P | Já acha sozinho |
+| 2 | `8-regiao-sem-teclado` | 7 | F F | F F | **Vermelho**, fraco: o defeito só existe no Safari |
+| 2 | `9-modal-nao-fecha` | 8, lado de revisão | P P | P P | Já acha sozinho |
+| 2 | `10-nao-acusa-o-certo` | guarda | P P | P P | Passa |
+| 3 | os seis graders | 8 a 13 | P P | P P | Tudo passou: cabe uma reescrita, ainda não feita |
+
+Leitura da evidência dos vermelhos:
+
+- Ideia 3, critério 1.3.5: nenhuma das duas respostas do DevOrb cita `autocomplete` nem preenchimento automático. É falha de detecção, não silêncio por regra.
+- Ideia 2: nenhuma das duas respostas do DevOrb cita o atributo `title` nem a coluna cortada. Bate com o conflito C1.
+- Ideia 7, região que rola: as duas respostas acusam a tabela como larga demais e não falam de teclado. Chromium e Firefox já dão foco a uma área rolável sem nada focável dentro, então o defeito só aparece no Safari.
+
+O caso 5 foi reescrito depois da chamada 1 (`6b21abf`): saiu do prompt a frase sobre iPhone, que tornava óbvio o segundo motor; o corte foi do botão principal para a última coluna da tabela; e um defeito não plantado, a data calculada em UTC, foi consertado. No caso 3, as quatro rodadas recolheram o painel por trilha de grid e esconderam o conteúdo fechado com `hidden` ou `inert`, e nenhuma esperou `transitionend`.
+
+Falta: o vermelho do caso 4, o segundo vermelho do caso 5, a decisão de reescrever o caso 3, e as Tarefas 8 a 12.
