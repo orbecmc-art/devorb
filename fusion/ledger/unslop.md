@@ -81,8 +81,9 @@ Nesta seção, "vermelho" (RED) é o `devorb` de hoje, sem a skill, errando o ca
 | 13 | `unslop-tela-boa` | GREEN, texto final depois da correção da revisão final (`71e3e3c`) | 100% | 0% | US$ 1,12 | `2026-12-07-unslop-tela.md` |
 | 14 | `unslop-direcao-antes` | GREEN, texto final depois da correção da revisão final (`71e3e3c`) | 100% | 0% | US$ 1,12 | `2026-12-07-unslop-direcao.md` |
 | 15 | `unslop-painel-carregado` | texto final depois da correção da revisão final (`71e3e3c`) | 50% | 0% | US$ 2,47 | `2026-12-07-unslop-painel-red-4.md` |
+| 16 | `unslop-painel-carregado` | GREEN, com os graders `gradientes` e `sem-brilho` decididos pelo dono (`987aa44`) | 100% | 0% | US$ 2,32 | `2026-12-07-unslop-painel.md` |
 
-Total: US$ 49,94 em 15 chamadas, contra o teto de US$ 90 (a faixa da spec era de US$ 40 a US$ 90). A comparação de `using-devorb` custou US$ 22,71 contra a estimativa de US$ 18.
+Total: US$ 52,26 em 16 chamadas, contra o teto de US$ 90 (a faixa da spec era de US$ 40 a US$ 90). A comparação de `using-devorb` custou US$ 22,71 contra a estimativa de US$ 18.
 
 O que cada chamada mostrou:
 
@@ -105,8 +106,8 @@ O que mudou por causa de cada vermelho: a chamada 3 trocou os graders do painel 
 
 - `unslop-tela-boa`: 100%, `devorb@71e3e3c`, o texto final da skill (chamada 13).
 - `unslop-direcao-antes`: 100%, `devorb@71e3e3c`, o texto final (chamada 14).
-- `unslop-painel-carregado`: **não está verde no texto final.** 50% em `71e3e3c` (chamada 15): uma rodada passa os 11 graders; a outra falha só `gradientes`, como descrito acima. O último verde foi a chamada 10, em `5d41a73`, antes da correção da revisão final.
-- `using-devorb`, 18 de 18: 100%, `devorb@948a8d4` (chamada 8). Não foi repetido. Desde então nada mudou em `skills/using-devorb/` nem na descrição do frontmatter de `skills/unslop/SKILL.md`; o corpo da skill e as referências mudaram.
+- `unslop-painel-carregado`: 100%, `devorb@987aa44` (chamada 16), com os graders `gradientes` e `sem-brilho` como o dono decidiu em 2026-12-07. O texto da skill de `987aa44` é o mesmo de `71e3e3c`: entre os dois mudaram só dois graders, um teste e os registros.
+- `using-devorb`, 18 de 18: 100%, `devorb@948a8d4` (chamada 8). A comparação não foi repetida. Desde então nada mudou em `skills/using-devorb/` nem na descrição do frontmatter de `skills/unslop/SKILL.md`; o corpo da skill e as referências mudaram.
 
 O merge da `main` (1.20.0) entrou no branch como `be15e5f`, localmente, sem push. Os conflitos ficaram em `fusion/sources.json` e `tests/layout.test.mjs`, com os dois lados mantidos. `npm test`: 339 testes, 327 passam, 12 pulados, 0 falham.
 
@@ -127,7 +128,7 @@ Lista completa do ledger do controlador (`.devorb/sdd/2026-12-07-unslop-skill/pr
 O dono aceitou as dez recomendações ("Aceito as dez"). Uma por linha:
 
 1. **`gradientes`** passa com até quatro usos de sintaxe de gradiente e falha a partir de cinco (a fixture tem catorze), porque a skill deixa gradiente dentro de um ou dois momentos. Segue mais uma chamada paga do caso do painel.
-   - Resultado da chamada 16: (a preencher pelo controlador).
+   - Resultado da chamada 16: `unslop-painel-carregado` 100% em `devorb@987aa44` (as duas rodadas passaram os 11 graders), `none` 0%, US$ 2,32. Os três casos do `unslop` estão verdes no texto final: `unslop-tela-boa` e `unslop-direcao-antes` a 100% em `71e3e3c`, `unslop-painel-carregado` a 100% em `987aa44`, que tem o mesmo texto de skill de `71e3e3c`. A comparação de `using-devorb` (chamada 8, `948a8d4`) não foi repetida.
 2. **Entrada direta.** `unslop` continua uma skill de entrada direta, sem passar por `devorb:aligning` e `devorb:planning`.
 3. **Sinais de alerta de `using-devorb`.** A linha "This doesn't need a formal skill" continua cortada.
 4. **Licença.** O teste de licença aceita fonte CC BY só com crédito conferido: `tests/layout.test.mjs` exige, para toda fonte CC-BY-4.0 que empresta texto, uma entrada com os arquivos adaptados, a linha do autor, a do DevOrb e a seção no `NOTICE`, e confere tudo num laço.
