@@ -23,7 +23,7 @@ Hoje o DevOrb dá a direção antes de construir (`visual-direction`) e mede dep
 | Licença | CC BY 4.0: adaptar e redistribuir é permitido, inclusive comercialmente, mantendo o crédito ao autor, o link e a nota do que mudou |
 | Tamanho | `SKILL.md` de 32 KB, sete referências (44 KB), três scripts (38 KB), cinco imagens de referência (1,3 MB), três telas de exemplo ruins de propósito |
 
-Lido inteiro: `SKILL.md`, as referências `signs`, `tokens`, `visuals`, `effects`, `refs` e `cjk`, o `README`, os manifestos e o `snapshot.mjs`. Lido em parte: `rtl.md` (títulos) e `story.mjs` (o que serve, captura e codifica). Vistas três das cinco imagens. Nenhum script foi rodado. Não há texto escondido: o único caractere invisível é a marca de fim de versículo em `rtl.md`.
+Lido inteiro: `SKILL.md`, as referências `signs`, `tokens`, `visuals`, `effects`, `refs` e `cjk`, o `README`, os manifestos e o `snapshot.mjs`. Lido em parte: `rtl.md` (títulos) e `story.mjs` (o que serve, captura e codifica). Vistas duas das cinco imagens (`unslop-dashboard-after` e `story-dashboard-frames`). Nenhum script foi rodado. Não há texto escondido: o único caractere invisível é a marca de fim de versículo em `rtl.md`.
 
 ## O que a skill faz
 
@@ -177,3 +177,12 @@ Do mapeamento de 2026-12-07, contra a `main` em `526beda`. "Valor" segue a regra
 | 20 | Espaço entre seções de landing | 80 a 128 | 96 a 160 (`space-radius.md:9`) | Valor |
 | 21 | Grade de 4 px | todo valor na grade | `clamp()` fluido entre degraus (`space-radius.md:10`) | Valor; valor fluido do projeto não é sinal |
 
+
+## Mudou na execução
+
+- A ordem mudou: os scripts entraram depois do texto da skill, não antes do vermelho, porque `tools/check-skills.mjs` reprova pasta de skill sem `SKILL.md` e o `SKILL.md` antes do vermelho quebraria a regra do vermelho. A linha de roteamento e o status `done` entraram antes do verde, porque o estado entregue é o que o verde deve medir.
+- O caso do painel ganhou três graders de estrutura (`estrutura-mantida`, `funcoes-mantidas`, `sem-redesenho`) depois que a primeira chamada não deu vermelho: o `devorb` de hoje passou os oito graders, mas redesenhou a tela.
+- O dono aprovou em 2026-12-07 um esclarecimento do grader `sem-redesenho` ("Esclarecer o grader e pagar a chamada"): redimensionar ou alinhar blocos dentro da mesma região é permitido.
+- O `snapshot.mjs` faz três coisas que este documento não listava: escreve `<out>.live.png`, cria a pasta de saída e embute as imagens e os ativos de CSS da página. O controlador permitiu e elas foram listadas para o dono.
+- O branch recebeu a `main` (1.20.0) por merge local antes da revisão final, sem push.
+- Custo real: US$ 45,23 em 12 chamadas, contra a faixa estimada de US$ 40 a US$ 90 e o teto de US$ 90.
