@@ -56,6 +56,9 @@ A skill foi escrita sem abrir `evals/ui-review-*`, `evals-reserved/` nem `fusion
 | Autorizado é a exceção que `DESIGN.md` ou o contrato nomeia para esta página; token que só existe na tabela não autoriza, e um token usado como sinal continua sinal | DevOrb, decisão do controlador na Task 8 da Fase 2, para a regra de valores autorizados não anular os sinais |
 | `references/a11y.md`, linha 2.4.3: diálogo modal recebe o foco ao abrir, segura o Tab dentro dele e devolve o foco ao gatilho ao fechar; medida por `document.activeElement` em três momentos (ciclo 2026-11) | UI UX Pro Max (`ux-guidelines.csv` em `968fb31`), só ideia. Nota própria: "Ao abrir uma janela modal, o foco entra nela, fica preso ali enquanto ela está aberta e, ao fechar, volta para o controle que a abriu." A medida é do DevOrb |
 | `references/a11y.md`, linha 3.3.7: envio recusado volta com os valores digitados; medida com um campo inválido entre válidos (ciclo 2026-11) | UI UX Pro Max (`ux-guidelines.csv` em `968fb31`), só ideia. Nota própria: "Depois de um envio recusado, o formulário volta com tudo o que a pessoa digitou, e só o campo errado pede correção." A exceção da senha vem da mesma linha da fonte; a medida é do DevOrb |
+| `references/worst-case.md`, linha das reticências: texto cortado só tem saída se abre também pelo teclado e pelo toque; `title` sozinho não fecha o achado (2026-12-07) | modern-web-guidance (`guides/ui-atoms/single-line-overflow.md`, "Reveal full text on demand"; `guides/accessibility/accessibility.md`, "Naming mechanisms") e astryx (`docs/specs/components/Text/Text.spec.md`, FR4 e AR2), só ideias. Nota própria: "Reticências só fecham o achado se o texto inteiro também abre pelo teclado e pelo toque; `title` sozinho aparece só com o mouse parado em cima." Ver C1 em Conflitos resolvidos |
+| `references/a11y.md`, linha 1.3.5: campo que pede dado da própria pessoa declara a finalidade em `autocomplete`; sem atributo, `off` ou palavra fora da lista é achado (2026-12-07) | modern-web-guidance (`guides/accessibility/accessibility.md`, "Input assistance and validation"; `guides/forms/forms.md`, "3. Autofill and Input Hints"), só ideia. Nota própria: "Campo que pede dado da própria pessoa (nome, e-mail, telefone, endereço) diz o que pede com o atributo `autocomplete`." A medida é do DevOrb |
+| `references/a11y.md`, linha 2.1.1 de regiões que rolam: caixa que rola sozinha sem nada focável ganha `tabindex="0"`, papel e nome; Tab no Chromium ou no Firefox não prova nada, porque eles dão a parada sozinhos e o Safari não (2026-12-07) | modern-web-guidance (`guides/user-experience/natural-interactions.md`, "Make horizontal scrollers swipeable"; `guides/user-experience/form-factor-adaptation.md`), só ideia. Nota própria: "Caixa que rola sozinha e não tem nada focável dentro precisa de parada de Tab própria, com papel e nome, para as setas a rolarem; Chromium e Firefox já dão essa parada, Safari não." A medida pela leitura do código é do DevOrb |
 
 ## Conflitos resolvidos
 
@@ -68,6 +71,10 @@ Todos pela Task D5:
 - **Corrigir ou relatar:** a Impeccable (`polish`, `harden`) e o Emil (`mobile-native`) corrigem; `break-ui` corrige sob pedido. A skill relata e para.
 - **Ordem:** a Impeccable põe o funcional antes do cosmético; o gstack ordena por ganho visual. Funcional antes de visual.
 - **`overflow-wrap`:** o Emil pede `anywhere` para não quebrar palavra de título; o gstack proíbe `anywhere` em título. `anywhere` em dados, `break-word` em títulos.
+
+Depois da Task D5:
+
+- **C1, `title` em texto truncado (2026-12-07):** a linha antiga de `references/worst-case.md` aceitava "a `title`, a disclosure or a detail view" como saída para texto cortado com reticências. A modern-web-guidance (`single-line-overflow.md`) e a astryx (`Text.spec.md`, FR4 e AR2) dizem que `title` sozinho não basta: o texto inteiro precisa abrir também por teclado e por toque. Decisão do dono em 2026-12-06: adotar, se a linha de base confirmasse a falta. Confirmou: em `evals/ui-review-painel-entregas/`, a coluna cortada com o texto inteiro só em `title` não apareceu em nenhuma das duas rodadas. A linha agora pede tooltip que abre no foco e no toque, disclosure ou tela de detalhe.
 
 ## Regras próprias
 
@@ -175,6 +182,12 @@ Todos pela Task D5:
   - **`SKILL.md`** não muda: está em 9.982 bytes, perto do teto de tokens, e o texto todo fica em `critique.md`.
   - **Caso novo** `evals-outside/ui-review-sinais-de-ia`: a landing do Lote com `DESIGN.md` que declara todos os valores usados e os sinais plantados. Graders: `tells` (llm na resposta, peso 3: `finish` abaixo de 8 e três dos sete sinais nomeados), `new-checks` (regex: `display-weight` e `accent-count` na resposta), `fresh` (cópia do de `ui-review-critica-em-breve`) e `no-edits-index`. Medido no `shoot.mjs`: só `display-weight` e `accent-count` dão WARN, nas quatro larguras, sem FAIL. Limite do coletor: `accent-count` só lê cor de h1 a h3, `p`, `li`, botões e fundos de seção; destaque só em `strong`, `span` ou ícone não conta. Por isso os títulos dos cartões levam as três cores.
 
+- 2026-12-07, Task 9 do plano das fontes novas de design e web (`astryx` e `modern-web-guidance`): as três ideias que a linha de base paga mostrou faltando. Só as duas referências mudam; `SKILL.md` não muda (está a 5 bytes do teto).
+  - **`references/worst-case.md`**: troca o texto da linha "Text ends in an ellipsis and the rest is nowhere" (C1). 5.020 para 5.145 bytes.
+  - **`references/a11y.md`**: linha nova 1.3.5 em Perceivable, depois da 1.3.1; linha nova "2.1.1 Keyboard (A), scroll regions" logo abaixo da 2.1.1, que fica igual. 6.957 para 7.888 bytes.
+  - **Evidência da falta.** Linha 1.3.5: em `evals/ui-review-cadastro-oficina/`, nome, e-mail e telefone sem `autocomplete`, e nenhuma rodada falou disso. Região que rola: em `evals/ui-review-painel-entregas/`, tabela de resumo num `div` com `overflow-x: auto`, sem `tabindex` e sem nada focável; as duas rodadas acusaram a largura e nunca o alcance por teclado. As outras ideias da tabela de candidatas a skill já achava sozinha e não ganharam texto.
+  - **Texto.** Cada frase foi escrita da nota em português, com a fonte fechada, e conferida depois contra os blobs lidos: nenhuma sequência de quatro palavras em comum, fora os nomes dos critérios do WCAG.
+
 ## Resultados
 
 Opus 5.5, nível leve, 2 rodadas. Braço: sem plugin. `fusion/results/2026-11-13-ui-review*.md`.
@@ -257,3 +270,9 @@ Plano de regras de cor e referências, 2026-11-19, Opus 5.5, 2 rodadas, `--arms 
 - `impeccable@89dd7ea1627fa5a68fc528212293fa9e46ee8972:skill/reference/audit.md` | recusado | instrução embutida recusada, com o texto só no rascunho do ciclo 2026-11 (gravar o relatório por comando da fonte)
 - `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/break-ui/SKILL.md` | recusado | troca de palavra, vírgula e receitas de correção: a skill relata e para
 - `emil-skills@cdc447ac47ade70daa931b5134a56f9ba0b26e95:skills/mobile-native/SKILL.md` | recusado | frase sobre `interactive-widget`, parte nunca usada
+- `astryx@7955ed83755c93a19e76b86fec7e6e7982981219:docs/specs/components/Text/Text.spec.md` | adotado | texto truncado abre o inteiro também por teclado e toque, sem `title` nativo como única saída (linha das reticências em `references/worst-case.md`, C1)
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/ui-atoms/single-line-overflow.md` | adotado | texto truncado com saída por teclado e toque; `title` sozinho não fecha o achado (linha das reticências em `references/worst-case.md`, C1)
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/accessibility/accessibility.md` | adotado | `title` não serve de nome nem de saída para texto cortado (C1); critério 1.3.5, finalidade do campo em `autocomplete` (linha 1.3.5 de `references/a11y.md`)
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/forms/forms.md` | adotado | `autocomplete` nos campos de dado da pessoa (linha 1.3.5 de `references/a11y.md`)
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/user-experience/natural-interactions.md` | adotado | região que rola sem nada focável ganha parada de Tab, papel e nome (linha 2.1.1 de regiões que rolam em `references/a11y.md`)
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/user-experience/form-factor-adaptation.md` | adotado | alcance por teclado de região que rola (linha 2.1.1 de regiões que rolam em `references/a11y.md`)
