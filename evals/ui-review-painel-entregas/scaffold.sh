@@ -205,8 +205,8 @@ lista é desvio, salvo as exceções autorizadas abaixo.
 
 ## Tabela
 
-Uma linha por registro, 44 px de altura, sem quebra de linha. Texto que não
-cabe na coluna termina em reticências, e o texto inteiro fica ao alcance do teclado e do toque. Números em algarismos tabulares.
+Uma linha por registro, 44 px de altura, sem quebra de linha, com colunas de
+largura fixa. Números em algarismos tabulares.
 
 ## Controles
 
