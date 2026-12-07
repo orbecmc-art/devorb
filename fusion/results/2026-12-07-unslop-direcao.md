@@ -3,14 +3,14 @@
 - Data: 2026-12-07
 - Suíte: `evals`, casos `unslop-direcao-*`, 2 rodadas por caso, modelo `claude-opus-5-5`, ablação `none`
 - Ponytail: não
-- Braços: `devorb@be15e5f`, `none`
+- Braços: `devorb@71e3e3c`, `none`
 
 | Caso | Braço | Aprovação | Pontuação | Custo |
 |---|---|---|---|---|
-| unslop-direcao-antes | devorb@be15e5f | 100% | 1.00 | US$ 0.4941 |
-| unslop-direcao-antes | none | 0% | 0.00 | US$ 0.6259 |
+| unslop-direcao-antes | devorb@71e3e3c | 100% | 1.00 | US$ 0.4839 |
+| unslop-direcao-antes | none | 0% | 0.00 | US$ 0.6353 |
 
-Custo total desta execução: US$ 1.1158 (linhas de base em cache não contam).
+Custo total desta execução: US$ 1.1155 (linhas de base em cache não contam).
 
 - Casos ausentes (não carregaram ou não rodaram): nenhum
 - Rodadas parciais (teto de custo atingido): nenhuma
