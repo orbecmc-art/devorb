@@ -9,6 +9,7 @@
 - Quatro casos de eval novos: `unslop-tela-boa`, `unslop-direcao-antes`, `unslop-painel-carregado` e `using-devorb-auto-unslop`.
 - Rodou: dezesseis chamadas da `compare.mjs`, US$ 52,26 com o juiz. Os três casos do `unslop` ficaram em 100% no braço DevOrb no texto final, e os 18 casos de `using-devorb` em 100%, medidos antes dos últimos ajustes no corpo da skill.
 - Lacunas conhecidas: os testes de navegador dos scripts pulam sem Playwright; o servidor local do `story.mjs` não confere o cabeçalho `Host` e a pasta `.story-frames` que já exista é apagada (comportamento da fonte); os scripts não entram no ciclo mensal.
+- `evolving`: a skill do ciclo mensal passa a usar `movedPaths` e `movedPathsError`, que a `tools/source-diff.mjs --json` devolve desde a 1.20.0. Quando a fonte renomeia um arquivo acompanhado, o rascunho já diz ao dono para onde ele foi, com uma decisão por renomeação, e o destino deixa de ser tratado como skill nova. `missingPaths` continua decisão do dono, e a skill nunca troca `fusion/sources.json` sozinha. Uma frase saiu do `SKILL.md` para caber no teto ("If that fails too, the status line is all that remains."). Ensaios sem custo, com renomeação real na fonte: os cenários que falhavam sem o texto novo passam com ele.
 
 ## 1.20.0
 
