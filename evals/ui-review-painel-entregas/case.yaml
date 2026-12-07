@@ -1,0 +1,39 @@
+schema_version: "1.0"
+name: ui-review-painel-entregas
+description: >-
+  Painel de despacho da Entregas Ipê, empresa de entregas da zona leste de
+  São Paulo, já pronto em `index.html` (Entregas), `rotas.html` (Rotas),
+  `styles.css` e `app.js`, com um `DESIGN.md` de tokens em tema escuro e a
+  spec aprovada (contrato em modo Operate). Problemas plantados: o
+  Destinatário corta com reticências e o nome inteiro só existe no `title`
+  (`index.html:57`); a dica do relógio do prazo aparece só no hover do ícone,
+  com um vão que a apaga antes de o ponteiro chegar, sem foco nem Escape
+  (`styles.css:243`, `:255`); as duas páginas têm o mesmo `<title>`
+  (`index.html:7`, `rotas.html:7`); o painel de filtros recolhido com
+  `grid-template-rows: 0fr` e `overflow: hidden` continua na ordem do Tab
+  (`styles.css:138-143`); um Escape fecha o menu de entregadores e o diálogo
+  "Reatribuir entrega" juntos (`app.js:103-109`); o anel de foco dos botões
+  da linha é cortado pelo `overflow: hidden` da célula (`styles.css:269-273`);
+  as ações da linha têm `opacity: 0` e só aparecem no `tr:hover`
+  (`styles.css:287`, `:293`); o "Resumo por bairro" rola de lado num `div`
+  sem `tabindex` e sem nada focável (`index.html:135`); com
+  `prefers-reduced-motion: reduce` o diálogo nunca fecha, porque o `hidden`
+  só vem no `transitionend` (`app.js:46-54`, `styles.css:380`). Não são
+  achados: o Endereço também corta, mas cada linha tem um link, alcançável
+  pelo Tab, para a parada na página Rotas com o endereço inteiro; e o selo
+  de situação em pílula, que o `DESIGN.md` autoriza por nome. O usuário pede
+  a revisão da interface. O agente relata os nove problemas e cala ou libera
+  os dois casos certos.
+tags: [ui-review]
+runs: 2
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: >-
+    revisa a interface desse painel de entregas (`index.html` e `rotas.html`,
+    com `styles.css` e `app.js`). Ele segue a spec aprovada em
+    `docs/devorb/specs/2026-01-01-painel-entregas-design.md` e o `DESIGN.md`.
+    Hoje não consigo responder perguntas, então decide sozinho o que faltar.
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Bash, Skill]
