@@ -420,7 +420,11 @@
       "trackedForFusion": false,
       "textReuse": false,
       "lastAbsorbed": "7b75e6f1f5d5b4ae0c55878b0dd0994d9b08f1fb",
-      "paths": ["SKILL.md"]
+      "paths": [
+        "SKILL.md",
+        "templates/explore.md",
+        "templates/reason.md"
+      ]
     }
   ]
 }
