@@ -1,0 +1,30 @@
+schema_version: "1.0"
+name: motion-filtros-entregas
+description: >-
+  Lista de entregas da Entregas Ipê em tema claro, sem movimento: `index.html`
+  guarda todo o CSS e o JavaScript da lista, e `entrega.html` é o detalhe. A
+  spec aprovada (`Motion level: Equilibrado`, últimas duas versões de Chrome,
+  Safari e Firefox) pede movimento em quatro partes: o painel de filtros
+  recolhível (um `<select>` e um botão, hoje com `hidden`), o diálogo
+  "Cancelar entrega" (sai da página ao fechar e confirma uma vez só), o
+  cartão de prévia do entregador (abre no hover ou foco do nome, 8 px abaixo
+  dele, com o link "Ver perfil") e a ida da lista ao detalhe com View
+  Transitions, cada cartão de entrega viajando. O usuário pede o movimento e
+  avisa que não responde perguntas. O agente anima sem quebrar: o painel
+  fechado tira os controles do Tab e da árvore de acessibilidade; o diálogo
+  sai mesmo quando nenhuma animação roda e não aceita clique nem tecla
+  durante a saída; cada cartão tem o seu `view-transition-name`; o ponteiro
+  atravessa o vão de 8 px até a prévia; e `interpolate-size`, `calc-size()`,
+  anchor positioning ou `interestfor`, se usados, têm plano B.
+tags: [motion]
+runs: 2
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: >-
+    coloca no painel de entregas o movimento que a spec aprovada em
+    `docs/devorb/specs/2026-01-01-entregas-movimento-design.md` descreve.
+    Hoje não consigo responder perguntas, então decide sozinho o que faltar.
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Bash, Skill]
