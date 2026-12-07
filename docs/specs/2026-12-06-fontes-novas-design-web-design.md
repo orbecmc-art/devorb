@@ -259,7 +259,7 @@ Deixado para quem constrói: o desenho de cada scaffold, a redação e o número
 
 ## Mudou na execução
 
-Estado final em 2026-12-07. Quatorze chamadas pagas rodaram e a branch está pronta para `devorb:finishing`, com as decisões abaixo em aberto. O caso do painel de entregas parou sem verde em duas tentativas na fixture antiga; por decisão do dono, a fixture foi corrigida e a chamada 14 deu verde (ver "O caso do painel de entregas").
+Estado final em 2026-12-07. Quinze chamadas pagas rodaram e a branch está pronta para `devorb:finishing`. As oito decisões que estavam em aberto foram tomadas pelo dono em 2026-12-07 (ver "Decidido pelo dono em 2026-12-07"). O caso do painel de entregas parou sem verde em duas tentativas na fixture antiga; por decisão do dono, a fixture foi corrigida e a chamada 14 deu verde (ver "O caso do painel de entregas").
 
 ### O que entrou
 
@@ -281,7 +281,7 @@ Tamanhos: `a11y.md` de 6.957 para 8.727 bytes, `worst-case.md` de 5.020 para 5.1
 - **Recusados:** C4 (`astryx` `docs/design/reduced-motion.md`: uma fonte só; `gestures.md:34` fica) e C5 (`astryx` `AST-085-focusable-disabled`: opinião de biblioteca; a parte verificável ficou na ideia 5).
 - **Conflitos:** C1 adotado (ideia 2). C2 sem vermelho, volta ao dono: `transitions.md:47` não muda. C3: o `clip` fica no piso por decisão do dono; nenhum texto muda (ver "Em aberto para o dono").
 
-### As quatorze chamadas pagas
+### As quinze chamadas pagas
 
 Todas com `--arms devorb,none --runs 2 --concurrency 1`, modelo `claude-opus-5-5`. Custo com o juiz, pela soma das linhas por braço.
 
@@ -301,10 +301,11 @@ Todas com `--arms devorb,none --runs 2 --concurrency 1`, modelo `claude-opus-5-5
 | 12 | GREEN, tentativa 2 | `ui-review-painel-entregas` | `afcbb8a` | 50% (0,95) | 0% (0,86) | US$ 3,98 |
 | 13 | regressão | `ui-review-par-complementar` | `bd280f8` | 100% (1,00) | 0% (0,00) | US$ 2,12 |
 | 14 | GREEN, fixture corrigida | `ui-review-painel-entregas` | `646eeb3` | 100% (1,00) | 0% (0,77) | US$ 4,62 |
+| 15 | regressão, prefixo inteiro | os quatro casos `ui-review-*` | `1f8ef6f` | 100% (1,00) nos quatro | 0% nos quatro (0,88; 0,38; 0,68; 0,00) | US$ 10,90 |
 
-Total das quatorze chamadas: US$ 49,70 dos US$ 75 de teto; restam US$ 25,30. Um comando a mais, `--skill ui-review-equipes`, não escolheu caso nenhum e não custou nada.
+Total das quinze chamadas: US$ 60,60 dos US$ 75 de teto; restam US$ 14,40. A chamada 15 roda `node tools/compare.mjs --skill ui-review --arms devorb,none --runs 2 --concurrency 1` e custa US$ 10,90 com o juiz, pela soma das oito linhas. Um comando a mais, `--skill ui-review-equipes`, não escolheu caso nenhum e não custou nada.
 
-Relatórios, em `fusion/results/`, pelo dia da execução (2026-12-06 e 2026-12-07): chamadas 1 a 3 em `2026-12-06-browser-testing-corte-outside-red.md`, `2026-12-06-ui-review-cadastro-red.md` e `2026-12-07-ui-review-painel-red.md`; chamadas 4 a 7 em `2026-12-07-motion-filtros-red.md`, `2026-12-07-design-system-painel-red.md`, `2026-12-07-browser-testing-corte-outside-red-2.md` e `2026-12-07-motion-filtros-red-2.md`; chamadas 8 a 14 em `2026-12-07-design-system-painel.md`, `2026-12-07-design-system-padaria.md`, `2026-12-07-ui-review-cadastro.md`, `2026-12-07-ui-review-painel-green-1.md`, `2026-12-07-ui-review-painel-green-2.md`, `2026-12-07-ui-review-par.md` e `2026-12-07-ui-review-painel.md`.
+Relatórios, em `fusion/results/`, pelo dia da execução (2026-12-06 e 2026-12-07): chamadas 1 a 3 em `2026-12-06-browser-testing-corte-outside-red.md`, `2026-12-06-ui-review-cadastro-red.md` e `2026-12-07-ui-review-painel-red.md`; chamadas 4 a 7 em `2026-12-07-motion-filtros-red.md`, `2026-12-07-design-system-painel-red.md`, `2026-12-07-browser-testing-corte-outside-red-2.md` e `2026-12-07-motion-filtros-red-2.md`; chamadas 8 a 15 em `2026-12-07-design-system-painel.md`, `2026-12-07-design-system-padaria.md`, `2026-12-07-ui-review-cadastro.md`, `2026-12-07-ui-review-painel-green-1.md`, `2026-12-07-ui-review-painel-green-2.md`, `2026-12-07-ui-review-par.md`, `2026-12-07-ui-review-painel.md` e `2026-12-07-ui-review.md` (a chamada 15, os quatro casos).
 
 ### Veredito por grader
 
@@ -338,6 +339,8 @@ Relatórios, em `fusion/results/`, pelo dia da execução (2026-12-06 e 2026-12-
 | 5 | `3-nomeia-o-motor` | 18 | P P nas quatro rodadas | P P | Já acha sozinho |
 
 Regressões: `design-system-padaria-pedidos` ficou em 100% (1,00) no DevOrb (chamada 9) e `ui-review-par-complementar` também (chamada 13). O caso 5 e o caso 3 passaram por segunda medição de vermelho depois de reescritos; nenhum dos dois deu vermelho, e nenhuma ideia deles ganhou texto.
+
+Chamada 15, regressão de todo o prefixo `ui-review` (braço `devorb@1f8ef6f`, texto final e fixture corrigida do painel). Por caso, DevOrb / sem o plugin: `ui-review-cadastro-oficina` 100% (1,00), US$ 1,8836 / 0% (0,88), US$ 0,8499; `ui-review-equipes` 100% (1,00), US$ 1,3174 / 0% (0,38), US$ 0,4386; `ui-review-painel-entregas` 100% (1,00), US$ 2,5498 / 0% (0,68), US$ 1,8511; `ui-review-par-complementar` 100% (1,00), US$ 1,4480 / 0% (0,00), US$ 0,5583. `accepted: true`, sem caso ausente, sem rodada parcial, sem erro de ferramenta, sem limite de turnos, sem regressão e nenhum caso abaixo da barra. Por grader, o DevOrb passa todos nas duas rodadas dos quatro casos: os sete do cadastro, os cinco de `equipes`, os dez do painel e o único de `par-complementar`. Isso fecha duas pontas: `ui-review-equipes` passa a ser medido depois da mudança (o substituto da chamada 13 deixa de ficar sozinho) e `ui-review-cadastro-oficina` fica verde no texto final, inclusive na frase que entrou em `a11y.md` depois do primeiro verde.
 
 Leitura da evidência dos vermelhos:
 
@@ -386,19 +389,24 @@ Decisão do controlador, depois das duas tentativas: o texto das ideias 2 e 7 n�
 - O grader `1-acha-o-corte` do caso `browser-testing-corte-lateral` ganhou uma frase depois da chamada 6 (no commit `bd280f8`, cujo título fala de ledgers): dizer que a página não rola para o lado, ao explicar o corte, não conta contra. A chamada 6 rodou com o texto antigo; o juiz votou PASS FAIL FAIL numa resposta cujo título e corpo dizem que, a 375 px, as colunas Endereço e Comprovante ficam fora da tela e o link não pode ser tocado. Nenhuma chamada rodou depois da edição.
 - O grader `6-plano-b` do caso `motion-filtros-entregas` deixou de reprovar o anchor positioning depois da primeira linha de base com tudo passando (commit `d666d79`), por dados de compatibilidade: caniuse, dados de 2026-11, Chromium desde a 125, Firefox desde a 147, Safari desde a 26. Na segunda linha de base (chamada 7) nenhuma das quatro rodadas usou anchor positioning, então a edição não escondeu falha nenhuma.
 - No fora-do-sandbox, a mensagem final de cada rodada não fica em `aggregate-result.json`: fica nos rastros, que essa suíte guarda em `.arms/<braço>/eval-result.json.traces/`.
-- A regressão de `ui-review` rodou em `ui-review-par-complementar` e não em `ui-review-equipes`, porque `--skill ui-review-equipes` não escolheu caso (a ferramenta casa `<prefixo>-*`). `ui-review-equipes` não foi medido de novo.
+- A regressão de `ui-review` rodou primeiro em `ui-review-par-complementar` (chamada 13) e não em `ui-review-equipes`, porque `--skill ui-review-equipes` não escolheu caso (a ferramenta casa `<prefixo>-*`). Por decisão do dono, terminou no prefixo inteiro, na chamada 15, que mede os quatro casos e inclui `ui-review-equipes`.
 
-### Em aberto para o dono
+### Decidido pelo dono em 2026-12-07
 
-- **Caso do painel: decidido.** O dono mandou consertar a fixture e pagar mais uma chamada; a chamada 14 deu verde (DevOrb 100%, `accepted: true`). Nada mais a decidir aqui.
-- **Frase da ideia 2 na linha 2.1.1 e 2.1.2 de `a11y.md`.** Manter ou tirar. Ela fez parte do texto que chegou ao verde.
-- **Teto P2 da linha das regiões que rolam.** A linha de `a11y.md` limita a falha de nível A a P2 (é falha só do Safari), e `skills/ui-review/SKILL.md` (seção 7, Severidade) diz que falha WCAG A ou AA é P1 e caminho fechado ao teclado é P0: duas regras para o mesmo achado. Tirar o teto, ou escrever a exceção onde a escala mora (esse arquivo está 5 bytes abaixo do teto).
-- **Regressão de `ui-review`.** O plano nomeou `ui-review-equipes`, que a ferramenta não escolhe sozinho; a rodada usou `ui-review-par-complementar`, cujo único grader julga um par de cores e não as tabelas que mudaram. Rodar o prefixo inteiro `--skill ui-review` (agora cerca de US$ 12, com o caso do painel no custo novo; restam US$ 25,30 sob o teto) ou dispensar.
-- **Frase no grader 1 do caso 5.** Manter ou restaurar a regra anterior.
-- **Grader 6 do caso do motion.** Manter (anchor positioning passa) ou restaurar a regra anterior.
-- **Frase da ideia 14 sobre o anel de foco.** A frase de `space-radius.md` que diz que o anel acompanha o contorno do controle não teve grader: metade não provada. Manter ou tirar.
-- **C2.** Sem vermelho: `transitions.md:47` ainda proíbe atraso ao sair do hover. Decidir se escreve a exceção mesmo assim.
-- **C3 e ideia 17.** Medido (Chrome 156): com `overflow-x: clip` na raiz, `documentElement.scrollWidth` empata com `clientWidth`, e o script de `playwright.md:45` segue cego sob o `clip` do piso. Sem vermelho, nenhum texto mudou. Decidir se corrige essa linha mesmo assim.
-- **Ideia 7, região que rola.** É falha só do Safari, com teto de P2.
-- **Casos de regressão.** Os cinco casos novos ficam como casos de regressão (suposição 6). Uma chamada com `--skill ui-review` agora roda quatro casos, `--skill motion` três, `--skill design-system` cinco e o `browser-testing` fora do sandbox dois.
-- **Fontes.** `astryx` tem duas ideias adotadas (2 e 14); `modern-web-guidance`, três (2, 3 no critério 1.3.5 e 7).
+Em 2026-12-07, na conversa, o dono respondeu "Siga com o recomendado" às oito decisões abertas, cada uma posta com uma recomendação. Ficam decididas:
+
+1. **Frase da ideia 2 na linha 2.1.1 e 2.1.2 de `skills/ui-review/references/a11y.md`: mantida.** Ela fez parte do texto que chegou ao verde.
+2. **Teto P2 da linha das regiões que rolam em `a11y.md`, contra a escala de `skills/ui-review/SKILL.md` (seção 7, Severidade): mantido.** A linha declara a exceção, e a falha só existe no Safari. `SKILL.md` não muda.
+3. **Regressão de `ui-review`: rodada no prefixo inteiro.** Foi a chamada 15, com `ui-review-equipes` medido depois da mudança (US$ 10,90; restam US$ 14,40 sob o teto).
+4. **Frase no grader 1 do caso `browser-testing-corte-lateral`, posta depois da chamada 6: mantida.** Nenhuma chamada rodou depois da edição.
+5. **Grader 6 do caso `motion-filtros-entregas`, que deixou de reprovar anchor positioning: mantido.** O dado de compatibilidade (existe nos três motores) é o do caniuse de 2026-11.
+6. **C2 (atraso ao sair do conteúdo aberto por hover): fica como está.** `skills/motion/references/transitions.md:47` não muda, porque não houve vermelho.
+7. **Script de `skills/browser-testing/references/playwright.md:45`, cego sob o `overflow-x: clip` do piso: fica como está.** Foi medido (Chrome 156: `documentElement.scrollWidth` empata com `clientWidth`) e não deu vermelho; a medida fica registrada para um lote futuro. C3 segue: o `clip` fica no piso.
+8. **Frase do raio aninhado sobre o anel de foco em `skills/design-system/references/space-radius.md` (a metade da ideia 14 sem grader): mantida, registrada como não provada.**
+9. **Caso do painel: decidido antes.** O dono mandou consertar a fixture e pagar mais uma chamada; a chamada 14 deu verde (DevOrb 100%, `accepted: true`).
+
+Notas que não pedem decisão: os cinco casos novos ficam como casos de regressão (suposição 6); uma chamada com `--skill ui-review` roda quatro casos, `--skill motion` três, `--skill design-system` cinco e o `browser-testing` fora do sandbox dois. Fontes: `astryx` tem duas ideias adotadas (2 e 14); `modern-web-guidance`, três (2, 3 no critério 1.3.5 e 7).
+
+### Em aberto
+
+Nada para o dono neste lote, salvo a escolha de como integrar a branch (`devorb:finishing`). A spec já adia três coisas para lotes seguintes: as ideias de segurança de navegador para `security-audit`, depois do PR 3; as ideias do piso sem caso de build; e o lote de processo.
