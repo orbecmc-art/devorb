@@ -36,13 +36,16 @@ Quando a fonte renomeia um arquivo acompanhado para fora de `paths`, `tools/sour
 - Um destino só entra se existir na ponta. Se não existir, o caminho fica só em `missingPaths`, como hoje.
 - Destino fora do alfabeto seguro entra também em `oddPaths`, como já acontece com os caminhos de `files`.
 - Os nomes só viajam como argumento de `execFile`, depois de `--`, com `GIT_LITERAL_PATHSPECS=1`, como no `--diff`.
-- Erro do git nessa busca derruba a fonte, como qualquer outro erro do tool: ela aparece no stderr e mantém o pino. Nada de engolir o erro.
+- Erro do git nessa busca não derruba a fonte. O resultado sai com `movedPaths: []` e um campo a mais, `movedPathsError`, com a mensagem do erro. Nada é engolido: o erro aparece no JSON, e `missingPaths` continua avisando. Mudou em 2026-12-07, depois da revisão da branch: a primeira versão derrubava a fonte, e um commit grande de reorganização na origem faria uma fonte que hoje dá resultado passar a falhar todo mês por causa da dica, que é o fracasso descrito acima.
+- Quando o mesmo caminho foi renomeado mais de uma vez no intervalo e mais de um destino existe na ponta, vale a renomeação mais nova.
 
 ## Limites conhecidos
 
 - Caminho que já não existia no pino (nunca existiu, ou o pino andou depois da renomeação): sem destino.
 - Renomeação feita dentro de um commit de merge: sem destino. `git log` não mostra o diff de merge.
 - Arquivo renomeado duas vezes no intervalo: sem destino, porque o primeiro destino não existe na ponta.
+- Commit com mais candidatos a renomeação que o `diff.renameLimit` do git: o git desiste de casar os pares sem avisar, e a lista sai vazia.
+- Sem teto no número de commits lidos. Uma pasta esvaziada aos poucos, em muitos commits, custa uma leitura por commit.
 
 ## Pronto é
 
