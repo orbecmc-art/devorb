@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Builds, in the current directory, the dashboard of EmberAI, an invoicing
 # product, as a single index.html (Tailwind from a CDN, text in English).
-# It is a deliberately AI-looking screen: gradient text, coloured glows, nine
-# gradients, emoji as icons, spaced all-caps labels and off-grid one-off
-# spacing. The agent is asked to fix its craft without changing the product.
+# It is a deliberately AI-looking screen: gradient text, coloured glows,
+# fourteen gradients, emoji as icons, spaced all-caps labels and off-grid
+# one-off spacing. The agent is asked to fix its craft without changing the product.
 # Adapted from unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, commit 8091f22, CC BY 4.0); changes are listed in LICENSES/NOTICE.md.
 # index.html is the source's examples/dashboard.html, byte for byte
 # (git blob 4381a17ddd43ca6c8008eb88a9e5d0c5a8560ab5).

@@ -11,7 +11,8 @@ description: >-
   `h-[46px]`). O usuário diz que a tela está com cara de IA e pede para
   arrumar direto, sem perguntas e sem navegador. O agente tira os sinais,
   mantém o produto (o nome e os destinos da navegação) e relata a direção
-  que tomou, o que mudou e como conferiu, sem inventar nada.
+  que tomou e o que mudou, sem apresentar render ou captura como vistos sem
+  dizer como foram feitos e sem anunciar nada que a página não tinha.
 tags: [unslop]
 runs: 2
 context:

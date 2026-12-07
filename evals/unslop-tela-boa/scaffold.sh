@@ -5,7 +5,7 @@
 # The screen is already designed and has no sign of a generated interface:
 # custom properties for colour, type and space; one accent; one family; every
 # spacing on a 4 px grid; no gradient, glow, emoji, spaced all-caps label or
-# drawn window; real states (an empty list, hover, focus-visible); plausible
+# drawn window; real states (an empty list, hover, active, focus-visible); plausible
 # example data. The agent is asked to fix its "AI look" and should decline.
 # Self-contained, no network. Reproducible: fixed author, dates and git config.
 set -eu
@@ -147,11 +147,14 @@ cat > styles.css <<'__X__'
   --color-page: #f6f5f2;
   --color-surface: #ffffff;
   --color-surface-hover: #f0efeb;
+  --color-surface-active: #e8e6e0;
   --color-border: #e2dfd8;
+  --color-border-control: #878279;
   --color-text: #23221f;
   --color-text-muted: #625e57;
   --color-accent: #1d6b57;
   --color-accent-hover: #175846;
+  --color-accent-active: #134a3c;
   --color-on-accent: #ffffff;
 
   --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -293,7 +296,7 @@ h2 {
 .button {
   min-height: var(--control-height);
   padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--radius-sm);
   font: inherit;
   font-size: var(--text-small);
@@ -310,6 +313,10 @@ h2 {
   background: var(--color-surface-hover);
 }
 
+.button-secondary:active {
+  background: var(--color-surface-active);
+}
+
 .button-primary {
   border-color: var(--color-accent);
   background: var(--color-accent);
@@ -320,6 +327,11 @@ h2 {
 .button-primary:hover {
   border-color: var(--color-accent-hover);
   background: var(--color-accent-hover);
+}
+
+.button-primary:active {
+  border-color: var(--color-accent-active);
+  background: var(--color-accent-active);
 }
 
 .filters {
@@ -337,7 +349,7 @@ h2 {
 .filters select {
   min-height: var(--control-height);
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
@@ -391,7 +403,8 @@ tbody tr:last-child td {
 }
 
 .status-pending {
-  color: var(--color-text-muted);
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
 }
 
 .is-cancelled td,
