@@ -70,6 +70,26 @@ author.
 - `references/refs.md` from `skills/unslop/references/refs.md`.
 - `references/refs/*.webp`, five images from
   `skills/unslop/references/refs/`, unchanged.
+- `scripts/snapshot.mjs`, `scripts/story.mjs` and `scripts/story-path.mjs`
+  from `skills/unslop/scripts/`, with the credit as a header comment.
+  `snapshot.mjs` opens the URL or file it is given in Chromium, inlines
+  that page's stylesheets, images and CSS assets, and writes the HTML and a
+  `.live.png` screenshot beside it. `story.mjs` serves the story's folder
+  on 127.0.0.1, records frames to `.story-frames` beside the story file,
+  runs ffmpeg on them and deletes that folder. `story-path.mjs` holds the
+  server's path checks.
+- `tests/unslop-snapshot.test.mjs`, `tests/unslop-story.test.mjs` and
+  `tests/unslop-story-path.test.mjs` from `test/snapshot.test.mjs`,
+  `test/story.test.mjs` and `test/story-path.test.mjs`, with the credit as
+  a header comment; `unslop-snapshot.test.mjs` gains two tests, one for
+  the missing-Playwright message and one for `DEVORB_PLAYWRIGHT_DIR`.
+
+Changed by DevOrb in the scripts, and nothing else: the credit header;
+`snapshot.mjs` and `story.mjs` also look for Playwright in
+`DEVORB_PLAYWRIGHT_DIR` after the working folder; the missing-Playwright
+and missing-ffmpeg messages say what is missing and that installing it is
+the user's decision, no longer print an install command, and the
+Playwright one names `DEVORB_PLAYWRIGHT_DIR`.
 
 Changed by DevOrb: the right-to-left and Chinese, Japanese and Korean rules
 (`rtl.md`, `cjk.md`) removed; a value rule with two cases (the project's
