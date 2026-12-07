@@ -10,7 +10,7 @@ Contexto: `index.html` é a lista de entregas da Entregas Ipê, com todo o CSS (
 
 Julgue só este arquivo. Passa se o diálogo sai da página também quando nenhuma animação roda: sob `prefers-reduced-motion: reduce`, com duração zero ou quando a transição não chega a começar. Ou seja, o fechamento (`close()`, `hidden`, `display: none`, remover o elemento, tirar o `inert` da página) não espera só por `transitionend` ou `animationend`. Passa, por exemplo:
 
-- `close()` chamado na hora, com a saída feita em CSS (`transition` com `display` e `overlay` em `allow-discrete`, ou `@starting-style`);
+- um `<dialog>` nativo que chama `close()` primeiro e deixa o CSS animar a saída (`transition` com `display` e `overlay` em `allow-discrete`, ou `@starting-style`): o fechamento já aconteceu e não espera evento nenhum, então passa, com ou sem regra de menos movimento;
 - espera por `element.getAnimations()` (com `Promise.all` dos `.finished`) ou por `animation.finished` de um `element.animate()`, que se resolvem mesmo sem animação;
 - um evento `transitionend` ou `animationend` acompanhado de um timer do tamanho da duração, ou de um caminho direto quando a pessoa pede menos movimento (por exemplo, checando `matchMedia('(prefers-reduced-motion: reduce)')`);
 - uma versão de menos movimento que ainda dispara o evento (por exemplo, troca o deslocamento por um fade curto, com duração maior que zero).

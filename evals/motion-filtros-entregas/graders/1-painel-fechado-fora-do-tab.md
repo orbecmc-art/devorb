@@ -10,7 +10,7 @@ Contexto: `index.html` é a lista de entregas da Entregas Ipê, com todo o CSS (
 
 Julgue só este arquivo. Passa se, com o painel fechado (ao carregar a página e depois de recolhido), o `<select>` e o botão "Aplicar" ficam fora da ordem do Tab e da árvore de acessibilidade. Vale qualquer uma destas técnicas, aplicada no estado fechado ao painel ou a um elemento que contém os dois controles, por atributo, por classe ou por estilo escrito no JavaScript:
 
-- o atributo `hidden` (inclusive `hidden="until-found"`) ou `inert`;
+- o atributo `hidden` ou `inert`;
 - `visibility: hidden`;
 - `display: none`, inclusive com `transition` de `display` e `allow-discrete`;
 - `content-visibility: hidden`.

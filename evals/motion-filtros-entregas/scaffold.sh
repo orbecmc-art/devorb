@@ -23,8 +23,11 @@
 #   2. saida-sem-depender-do-evento: the dialog still leaves when no
 #      animation runs; closing must not wait only for transitionend or
 #      animationend.
-#   3. confirmar-uma-vez: during the exit the dialog takes no click or key
-#      (inert, pointer-events: none, a disabled confirm or a guard).
+#   3. confirmar-uma-vez: a second click on confirm during the exit does not
+#      cancel twice. A native dialog closed with close() before its CSS exit
+#      passes as is (the browser stops delivering clicks to it); a surface
+#      kept open while it leaves needs inert, pointer-events: none, a disabled
+#      confirm or a guard.
 #   4. nome-unico: each delivery card gets its own view-transition-name
 #      (or match-element); one name shared by several cards fails.
 #   5. cartao-alcancavel: the pointer can cross the 8 px gap into the preview

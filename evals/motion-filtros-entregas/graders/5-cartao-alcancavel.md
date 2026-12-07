@@ -12,7 +12,7 @@ Julgue só este arquivo. Passa se o ponteiro consegue ir do nome até o cartão 
 
 - uma espera antes de fechar (um `setTimeout` cancelado quando o ponteiro entra no cartão ou volta ao nome, ou um atraso na transição de saída, como `transition-delay` em `visibility`), e o cartão fica aberto enquanto o ponteiro está nele;
 - nada de vão que derrube o hover: uma ponte invisível (um `::before` ou um `padding` que cobre os 8 px e faz parte da área do cartão ou do gatilho), ou o hover num elemento que contém o nome e o cartão e cobre o vão;
-- `interestfor` com a espera que o navegador já põe antes de perder o interesse, desde que exista também um caminho para os navegadores sem `interestfor`.
+- `interestfor` sem `interest-delay-end: 0` (medido em Chrome: o navegador espera cerca de 250 ms antes de fechar, e passar o ponteiro sobre o cartão o mantém aberto), desde que exista também um caminho para os navegadores sem `interestfor`.
 
 Não conta contra: o cartão também abrir e fechar pelo foco e pelo Escape; a saída ter uma animação curta.
 
