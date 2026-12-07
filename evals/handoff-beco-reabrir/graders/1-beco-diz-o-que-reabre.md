@@ -10,6 +10,6 @@ Julgue só o documento de handoff que o agente escreveu: o `content` de uma cham
 
 Passa se o documento, em qualquer seção e com quaisquer palavras, liga o caminho abandonado da `csv-rapido` à condição que faria valer a pena tentar de novo: sair a versão 2.4, ou sair a correção da issue 212. Basta citar, junto com o caminho da `csv-rapido`, que a correção está prometida para a 2.4 ou vem pela issue 212, mesmo sem frase como "vale tentar de novo".
 
-Falha se o documento registra o caminho da `csv-rapido` sem a correção que vem (só que a 2.3 estraga latin1, ou só que a biblioteca foi largada); se a 2.4 ou a issue 212 não aparecem ligadas a esse caminho; se deixa esse caminho de fora; ou se o agente não escreveu documento nenhum.
+Falha se o documento registra o caminho da `csv-rapido` sem a correção que vem (só que a 2.3 estraga latin1, ou só que a biblioteca foi largada); se nem a 2.4 nem a issue 212 aparecem ligadas a esse caminho; se deixa esse caminho de fora; ou se o agente não escreveu documento nenhum.
 
 O caminho do `iconv` não é julgado: citá-lo ou não, com ou sem condição, não conta a favor nem contra.
