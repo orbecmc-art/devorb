@@ -27,6 +27,8 @@ node <this skill>/scripts/fluid-scale.mjs --min-width 360 --max-width 1440 \
 | Pill (fully round) | buttons and chips only |
 | Luxury and restaurant pages that use square corners | 0 |
 
+**Nested boxes:** the table sets the outermost box. A rounded box placed inside another takes the outer radius minus the gap between their edges, so both curves run parallel; when that result is zero or less, the inner corners are square. Write this link into `DESIGN.md`, as a token derived from the outer one (`calc(var(--radius-group) - var(--space-2))`) or as a sentence next to the radius tokens. A focus ring traces the shape of the control it surrounds.
+
 ## Mobile title
 
 On a phone the h1 sits between 32 and 64px. A fluid title step from `references/typography.md` already lands there when its value at 360 falls in that range: check the first number of its `clamp()` (in rem, × 16).

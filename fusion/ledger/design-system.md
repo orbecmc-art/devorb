@@ -58,6 +58,7 @@ O trecho de contraste de `references/contrast.md` foi escrito aqui e rodado ante
 | Seções do corpo em ordem, com a tabela de contraste em `## Colors` | Impeccable (`document`, oito seções) |
 | Nota de fonte livre que substitui uma proprietária; seção `## Known gaps` | getdesign.md (`cal/DESIGN.md`, "Note on Font Substitutes" e "Known Gaps"), só ideias, por decisão da Task D3 |
 | Arquivos de marcas reais só para ver a estrutura | Task D3 e spec (getdesign.md, "só a estrutura") |
+| `references/space-radius.md`, "Nested boxes": raio de dentro é o de fora menos o vão entre as bordas, canto reto quando dá zero ou menos, a ligação escrita em `DESIGN.md`, anel de foco no contorno do controle | astryx (`docs/design/shape-relationships.md` DR2, DR4 e DR6; `docs/architecture/container-padding.md`, "Corner geometry"), só ideia, palavras próprias. Nota de partida: "caixa arredondada dentro de outra: raio de dentro = raio de fora menos o vão entre as bordas, com piso em zero; o anel de foco segue o contorno do seu dono; a ligação vai escrita no `DESIGN.md`" |
 
 ## Conflitos resolvidos
 
@@ -98,6 +99,8 @@ As candidatas da spec **não entraram**: foco com `outline` por `forced-colors`,
   - Pares de fontes: são 6, por categoria. Cada face foi conferida em 2026-11-18 por três checagens. A página `https://fonts.google.com/specimen/<Nome>` responde 200 (um nome falso dá 404). O `METADATA.pb` em `google/fonts/ofl/<nome>` diz `license: "OFL"`. A API `fonts.googleapis.com/css2` carrega os pesos 400 e 500 (um nome falso dá 400). As faces conferidas: Geist, Geist Mono, Inter, JetBrains Mono, Newsreader, Bricolage Grotesque, DM Sans, Cormorant Garamond, Manrope, IBM Plex Sans e IBM Plex Mono.
   - `SKILL.md` ganhou uma frase em **Type**, uma em **Spacing and radius** e os arquivos novos em `Uses`. O arquivo foi de 6.958 para 7.355 bytes, cerca de 1.840 tokens, com teto de 2.500.
   - O caso novo é `evals/design-system-escala-fluida`: a landing do Lote (devtools, Persuade, Geist e Geist Mono), com `:root {}` vazio e sem `DESIGN.md`. Os graders são `fluid`, `type-recipe` e `finish-recipe`. Depois do RED, os dois graders `llm` ganharam uma frase que só endurece: o valor precisa estar ligado ao seu papel ou uso, e um número solto numa escala não conta.
+
+- 2026-12-07, Task 11 do plano de fontes novas de design e web (ideia 14, raio aninhado). No RED de `evals/design-system-painel-noturno` (`fusion/results/2026-12-07-design-system-painel-red.md`), as duas rodadas deram 6 px ao cartão de grupo e 4 px ao de sensor, sem nada que ligasse um ao outro nem aos 8 px entre eles. `references/space-radius.md` ganhou um parágrafo em "Radius", depois da tabela: a tabela vale para a caixa de fora; a de dentro usa o raio de fora menos o vão, e fica com canto reto quando a conta dá zero ou menos (é o que a nota apoia: piso em zero, sem aumentar o raio de fora); a ligação vai para `DESIGN.md` como token derivado ou frase ao lado dos tokens; o anel de foco acompanha o contorno do controle. Escrito a partir da nota, com a fonte fechada; conferido contra os dois blobs, sem nenhuma sequência de quatro palavras em comum. O arquivo foi de 1.603 para 2.065 bytes. `SKILL.md` não mudou. As ideias 15 (`color-scheme` no tema escuro) e 16 (cores forçadas) passaram no RED e não ganharam texto.
 
 ## Resultados
 
@@ -159,3 +162,5 @@ RED em 2026-11-18, GREEN em 2026-11-19, Opus 5.5, 2 rodadas, `--arms devorb,none
 - `awesome-design-md@fcc70284932276d085f01ef9f83edde90b1258cb:design-md/cal/DESIGN.md` | recusado | cores, fontes e assinatura da marca, seções de comportamento responsivo e guia de iteração
 - `awesome-design-md@fcc70284932276d085f01ef9f83edde90b1258cb:design-md/airbnb/DESIGN.md` | adotado | só a confirmação da estrutura (frontmatter e seções)
 - `awesome-design-md@fcc70284932276d085f01ef9f83edde90b1258cb:README.md` | recusado | o índice de marcas e o pedido de novos arquivos
+- `astryx@7955ed83755c93a19e76b86fec7e6e7982981219:docs/design/shape-relationships.md` | adotado | curvas aninhadas concêntricas (DR2, DR4) e anel de foco no contorno do dono (DR6), em `references/space-radius.md`
+- `astryx@7955ed83755c93a19e76b86fec7e6e7982981219:docs/architecture/container-padding.md` | adotado | a conta do raio de dentro (raio de fora menos o vão, piso em zero), estendida de filhos que sangram até a borda para qualquer caixa aninhada, em `references/space-radius.md`
