@@ -140,6 +140,19 @@ RED em 2026-11-18, GREEN em 2026-11-19, Opus 5.5, 2 rodadas, `--arms devorb,none
 
 - Custo total do plano: US$ 43,09 dos US$ 50 aprovados (RED 3,83 + 2,09 + 7,66 + RED2 1,56 + RED3 1,56; GREEN 6,39 + 7,79 + 2,06 + 4,25 + GREEN2 2,06 + GREEN3 1,95; diagnóstico 1,89).
 
+### Fontes novas de design e web (2026-12-07)
+
+Opus 5.5 (`claude-opus-5-5`), `--arms devorb,none --runs 2 --concurrency 1`. Custo é a soma das linhas por braço, juiz incluso.
+
+| Caso | Etapa | Braço (commit) | devorb | none | Custo |
+|---|---|---|---|---|---|
+| `design-system-painel-noturno` | RED (chamada 5) | `d2d7481` | 0% (0,50) | 0% (0,50) | US$ 3,48 |
+| `design-system-painel-noturno` | GREEN (chamada 8) | `607c9e4` | 100% (1,00) | 0% (0,50) | US$ 3,65 |
+| `design-system-padaria-pedidos` | regressão (chamada 9) | `055be32` | 100% (1,00) | 0% (0,60) | US$ 1,90 |
+
+- Relatórios: `fusion/results/2026-12-07-design-system-painel-red.md` (RED), `2026-12-07-design-system-painel.md` (GREEN) e `2026-12-07-design-system-padaria.md` (regressão). Custo das três chamadas: US$ 9,03.
+- O RED é o da ideia 14 (raio aninhado), já registrada em Revisões e em Decisões por commit de fonte; as ideias 15 e 16 passaram nos graders 1 e 3 do mesmo caso, sem texto novo.
+
 ## Decisões por commit de fonte
 
 - `impeccable@cf7ea4a8fe56f3e186e9ffaca3124937e36e6430:skill/reference/extract.md` | adotado | ler o que existe primeiro, três usos com a mesma intenção, primitivo e semântico, parecidos com intenções diferentes ficam separados, seguir as convenções do projeto
@@ -164,3 +177,5 @@ RED em 2026-11-18, GREEN em 2026-11-19, Opus 5.5, 2 rodadas, `--arms devorb,none
 - `awesome-design-md@fcc70284932276d085f01ef9f83edde90b1258cb:README.md` | recusado | o índice de marcas e o pedido de novos arquivos
 - `astryx@7955ed83755c93a19e76b86fec7e6e7982981219:docs/design/shape-relationships.md` | adotado | curvas aninhadas concêntricas (DR2, DR4) e anel de foco no contorno do dono (DR6), em `references/space-radius.md`
 - `astryx@7955ed83755c93a19e76b86fec7e6e7982981219:docs/architecture/container-padding.md` | adotado | a conta do raio de dentro (raio de fora menos o vão, piso em zero), estendida de filhos que sangram até a borda para qualquer caixa aninhada, em `references/space-radius.md`
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/visual-design/dark-mode.md` | já acha sozinho | `color-scheme` no tema escuro; o grader 1 do caso `design-system-painel-noturno` passou nas duas rodadas do RED
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/visual-design/color.md` | já acha sozinho | cores forçadas; o grader 3 do caso `design-system-painel-noturno` passou
