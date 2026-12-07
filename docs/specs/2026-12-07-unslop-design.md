@@ -89,7 +89,7 @@ O `references/passes.md` e o `tokens.md` são escritos já com essas seis resolu
 
 ## Restrições
 
-- **Teto.** `SKILL.md` em até 10.000 bytes (2.500 tokens); a fonte tem 32.338. `tools/check-skills.mjs` cobra.
+- **Teto.** `SKILL.md` em até 10.000 bytes (2.500 tokens); a fonte tem 32.353. `tools/check-skills.mjs` cobra.
 - **Orçamento de descrição.** O setor de design tem 55 tokens livres de 250. A descrição da skill cabe nisso.
 - **`using-devorb`** está com 1 byte de folga (3.499 de 3.500) e 0 tokens. A linha nova só entra cortando algo; o plano de design já cortou linhas de "Red Flags" que nenhum teste exige. `tests/bootstrap.test.mjs:65-73` exige que toda skill `done` de setor apareça ali.
 - **Testes que fixam a lista.** `tests/layout.test.mjs:123-137` lista as cinco skills de design e conta 20 de base; passa a listar seis. `tests/layout.test.mjs:92-98` só deixa fonte MIT ou Apache-2.0 emprestar texto; passa a aceitar também CC-BY-4.0. Nenhum caminho acompanhado pode ser script (`layout.test.mjs:57-61`), então os `.mjs` entram no pino e não são acompanhados.
@@ -177,7 +177,6 @@ Do mapeamento de 2026-12-07, contra a `main` em `526beda`. "Valor" segue a regra
 | 20 | Espaço entre seções de landing | 80 a 128 | 96 a 160 (`space-radius.md:9`) | Valor |
 | 21 | Grade de 4 px | todo valor na grade | `clamp()` fluido entre degraus (`space-radius.md:10`) | Valor; valor fluido do projeto não é sinal |
 
-
 ## Mudou na execução
 
 - A ordem mudou: os scripts entraram depois do texto da skill, não antes do vermelho, porque `tools/check-skills.mjs` reprova pasta de skill sem `SKILL.md` e o `SKILL.md` antes do vermelho quebraria a regra do vermelho. A linha de roteamento e o status `done` entraram antes do verde, porque o estado entregue é o que o verde deve medir.
@@ -186,3 +185,4 @@ Do mapeamento de 2026-12-07, contra a `main` em `526beda`. "Valor" segue a regra
 - O `snapshot.mjs` faz três coisas que este documento não listava: escreve `<out>.live.png`, cria a pasta de saída e embute as imagens e os ativos de CSS da página. O controlador permitiu e elas foram listadas para o dono.
 - O branch recebeu a `main` (1.20.0) por merge local antes da revisão final, sem push.
 - Custo real: US$ 45,23 em 12 chamadas, contra a faixa estimada de US$ 40 a US$ 90 e o teto de US$ 90.
+- Correção de número: a spec dizia que o `SKILL.md` da fonte tem 32.338 bytes; a árvore do pino dá 32.353 (corrigido em "Restrições").

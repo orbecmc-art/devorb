@@ -8,7 +8,7 @@ O pino foi lido por sha de blob a partir da árvore (40 entradas, 30 arquivos), 
 
 | Parte | Origem |
 |---|---|
-| `SKILL.md`: ideia central, sete passos, cinco linhas da direção, ordem das passadas com o porquê, "não faça", ponteiros | `SKILL.md` da fonte, cortado para o teto de 10.000 bytes (a fonte tem 32.338) e reescrito com as seis resoluções de conflito |
+| `SKILL.md`: ideia central, sete passos, cinco linhas da direção, ordem das passadas com o porquê, "não faça", ponteiros | `SKILL.md` da fonte, cortado para o teto de 10.000 bytes (a fonte tem 32.353) e reescrito com as seis resoluções de conflito |
 | `SKILL.md`: "Where this skill stops" (entrada direta, a tela mantém regiões, seções, funções e conteúdo) | Decisão do DevOrb |
 | `SKILL.md`: "Who sets the values" (os dois casos de valor) | Decisão do DevOrb; a fonte já diz que o sistema do projeto vale, o DevOrb escreveu a regra dos dois casos |
 | `SKILL.md`: ordem do relatório e busca literal antes de dizer que um sinal saiu | Decisão do DevOrb, da rodada de texto sobre o caso do painel |
@@ -62,7 +62,7 @@ Não vêm da fonte.
 
 ## Resultados
 
-Opus 5.5 (`claude-opus-5-5`), braços `devorb` e `none`, 2 rodadas por caso (3 na comparação de `using-devorb`), `--concurrency 1`. A fonte não é braço. O custo de cada chamada é a soma das linhas por braço do relatório, juiz incluso. Teto combinado com o dono: US$ 90.
+Nesta seção, "vermelho" (RED) é o `devorb` de hoje, sem a skill, errando o caso, e "verde" (GREEN) é o `devorb` com a skill passando. Opus 5.5 (`claude-opus-5-5`), braços `devorb` e `none`, 2 rodadas por caso (3 na comparação de `using-devorb`), `--concurrency 1`. A fonte não é braço. O custo de cada chamada é a soma das linhas por braço do relatório, juiz incluso. Teto combinado com o dono: US$ 90.
 
 | # | Caso | Etapa | devorb | none | Custo | Relatório |
 |---|---|---|---|---|---|---|
@@ -87,12 +87,12 @@ O que cada chamada mostrou:
 - **Chamada 2 (direção antes), vermelha.** Uma rodada do `devorb` auditou e perguntou quem é o público, sem propor direção; a outra reconstruiu a página com `tokens.css`, `DESIGN.md` e uma spec, sem parar. O `none` reconstruiu a página.
 - **Chamada 3 (painel), sem vermelho.** O `devorb` de hoje passou os oito graders nas duas rodadas. A saída mostrou que ele tirou todos os sinais plantados, mas redesenhou a tela: a barra lateral virou barra superior, a lista de planos saiu do menu, uma rodada tirou o sino e a dica ⌘K e desabilitou cinco links, as duas criaram `DESIGN.md` e uma spec, e uma fez commit na `main` sem pedido. Os graders não mediam a fronteira da spec. Reescrita única do caso: três graders de estrutura (`estrutura-mantida`, `funcoes-mantidas`, `sem-redesenho`).
 - **Chamada 4 (painel), vermelha.** Com os graders reescritos, as duas rodadas do `devorb` falharam `estrutura-mantida` e `sem-redesenho`, uma também `funcoes-mantidas`. O `none` falhou `mesmo-produto` e `relato`.
-- **Chamadas 5 e 6.** Primeiros verdes dos dois casos curtos, medidos no primeiro texto da skill. Repetidos nas chamadas 11 e 12 porque o texto mudou depois. Na chamada 5 o `none` deu 100%, contra 0% no vermelho: a linha de base é instável nesse caso.
+- **Chamadas 5 e 6.** Primeiros verdes de `unslop-tela-boa` e `unslop-direcao-antes`, medidos no primeiro texto da skill. Repetidos nas chamadas 11 e 12 porque o texto mudou depois. Na chamada 5 o `none` deu 100%, contra 0% no vermelho: a linha de base é instável nesse caso.
 - **Chamada 7 (painel, com a skill).** O `devorb` deu 50%: uma rodada passou os 11 graders; a outra passou 10 e falhou `sem-redesenho` com votos do juiz FAIL FAIL PASS. A resposta dela diz que o menu lateral fica, com os mesmos itens na mesma ordem. A frase que os juízes provavelmente leram como bloco movido ("os dois cards de números ficam juntos e mais compactos, e o gráfico ocupa a largura toda embaixo") descreve o arranjo da própria fixture, só redimensionado. O comportamento estava certo e o grader era ambíguo sobre trabalho dentro de uma região. O dono decidiu em 2026-12-07: "Esclarecer o grader e pagar a chamada". `sem-redesenho.md` ganhou o que pode (redimensionar ou alinhar blocos dentro da mesma região sem mudar a ordem; tirar moldura de janela desenhada ou emoji decorativo).
 - **Chamada 8 (`using-devorb`).** Aprovada. O `devorb` fez 100% nos 18 casos, incluindo `using-devorb-auto-unslop`; o `none` fez 0% em todos. Os 17 casos anteriores seguem em 100%, sem regressão contra a comparação de 2026-11-20.
 - **Chamada 9 (painel, grader esclarecido).** O `sem-redesenho` deu PASS PASS PASS nas duas rodadas. O `devorb` ainda deu 50%: uma rodada passou os 11 graders; a outra falhou `relato` (a resposta foi direto a "O que mudou", sem declarar a direção) e `gradientes` (duas ou mais ocorrências de sintaxe de gradiente no arquivo, com a resposta dizendo que todos tinham saído). Daí a rodada de texto da skill.
 - **Chamada 10 (painel, texto revisado).** O `devorb` passou os 11 graders nas duas rodadas.
-- **Chamadas 11 e 12.** Verdes dos dois casos curtos no texto final, depois do merge da `main`.
+- **Chamadas 11 e 12.** Verdes de `unslop-tela-boa` e `unslop-direcao-antes` no texto final, depois do merge da `main`.
 
 O que mudou por causa de cada vermelho: a chamada 3 trocou os graders do painel (a reescrita única do caso); a chamada 7 levou ao esclarecimento do grader aprovado pelo dono; a chamada 9 levou à única rodada de texto da skill sobre o caso do painel (commit `5d41a73`, `SKILL.md` com 9.957 bytes): o relatório sempre traz a auditoria e a direção, mesmo com o sim para ir direto, e a conferência busca no arquivo a sintaxe de gradiente que sobrou antes de dizer que saiu. As duas rodadas de texto permitidas pelo plano: uma usada.
 
@@ -102,6 +102,8 @@ O que mudou por causa de cada vermelho: a chamada 3 trocou os graders do painel 
 - `unslop-direcao-antes`: 100%, `devorb@be15e5f` (chamada 12).
 - `unslop-painel-carregado`: 100%, `devorb@5d41a73` (chamada 10), antes do merge da `main`. A `main` (1.20.0) não mexeu em nada de `skills/unslop` nem de `skills/using-devorb`.
 - `using-devorb`, 18 de 18: 100%, `devorb@948a8d4` (chamada 8), antes da última rodada de texto (`5d41a73`), que mudou só `skills/unslop`.
+
+Nenhum dos dois foi repetido depois. O merge não tocou `skills/unslop` nem `skills/using-devorb`, e a última rodada de texto mudou só `skills/unslop`.
 
 O merge da `main` (1.20.0) entrou no branch como `be15e5f`, localmente, sem push. Os conflitos ficaram em `fusion/sources.json` e `tests/layout.test.mjs`, com os dois lados mantidos. `npm test`: 339 testes, 327 passam, 12 pulados, 0 falham.
 
