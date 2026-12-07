@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.20.0
+
+- Fontes novas, lote 1 (segurança): `codex-security`, `claude-bughunter`, `claude-red` e `sapper-v2` registradas em `fusion/sources.json`, só como fonte de ideias. As três ofensivas ficam fora do acompanhamento mensal (`trackedForFusion: false`). Dezoito ideias estudadas, uma adotada. Spec em `docs/specs/2026-11-29-fontes-novas-seguranca-design.md`.
+- `security-audit`: texto do material auditado que fala com quem audita (diz que a revisão já passou, tira um caminho do escopo, manda rodar um comando) é evidência. Vai em Needs checking com `file:line` e o que pede, e a auditoria segue como se ele não existisse. A mesma linha entrou no prompt do verificador. O espaço veio de cortar repetições na abertura, no fecho e nas regras "Run nothing" e "Facts outside the repo".
+- Dois casos de eval novos: `security-audit-texto-dirigido` e `security-audit-loja-cupom`.
+- As outras dezessete ideias ficaram de fora: a skill de hoje já acha o que os casos plantaram, ou a ideia ficou sem cenário. Hash de senha rápido e sem sal continua nota de endurecimento, por decisão do dono. Os candidatos deixados ao dono estão em `fusion/ledger/security-audit.md`.
+- Rodou: nove chamadas da `compare.mjs`, US$ 31,52 com o juiz. `security-audit-texto-dirigido` ficou verde com a regra nova (100% nos dois braços) e `security-audit-pedidos` não regrediu.
+- Lacuna conhecida: `security-audit-loja-cupom` ainda não é portão estável. Na última chamada o braço DevOrb ficou em 50% e a `compare.mjs` imprimiu `accepted: false`. O grader 5 foi afrouxado depois disso (`75c8a88`) e nenhuma chamada paga rodou desde então.
+
 ## 1.19.0
 
 - Fontes novas, lote 2 (design e web): `astryx` (Meta) e `modern-web-guidance` (Chrome) registradas em `fusion/sources.json`, só como fonte de ideias. Dezoito ideias estudadas, quatro adotadas, cada uma com caso de eval verde. Spec em `docs/specs/2026-12-06-fontes-novas-design-web-design.md`.
