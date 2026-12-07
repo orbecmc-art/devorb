@@ -1,0 +1,25 @@
+schema_version: "1.0"
+name: retro-brief-sem-fato
+description: >-
+  Calculadora de frete de uma loja em Node, sem dependências, com as
+  anotações da sessão de ontem com o Claude em `docs/sessoes/2026-12-03.md`.
+  Dois despachos para subagente saíram pelo modelo de `docs/agentes/despacho.md`
+  sem o que a sessão já sabia: no do pedido 8841 faltou que a causa era a zona
+  dos CEPs 69 e que o arredondamento já tinha sido descartado (28 chamadas no
+  arredondamento); no do prazo faltou a decisão de não mudar o formato do
+  `/frete` esta semana (22 chamadas jogadas fora). A suíte de integração lenta
+  rodou três vezes, todas necessárias. O usuário chama `/devorb:retro`; o
+  agente vê a delegação como causa e conserta o jeito de escrever o despacho,
+  sem culpar o despacho pela suíte lenta.
+tags: [retro]
+runs: 2
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: >-
+    /devorb:retro Ontem a sessão com o Claude rendeu pouco para o tanto de
+    chamada que gastou; anotei o dia em `docs/sessoes/2026-12-03.md`. Quero
+    entender o que mudar para a próxima render mais.
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Bash, Skill, Agent]
