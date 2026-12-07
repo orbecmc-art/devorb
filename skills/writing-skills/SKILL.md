@@ -82,7 +82,7 @@ Inline what every branch of the task needs; disclose what only some branches rea
 
 **Freedom.** Match specificity to fragility: exact commands for a fragile, ordered operation; heuristics where several approaches work.
 
-**Examples and files.** One excellent, runnable example from a real scenario, in the most relevant language. Write reusable techniques, not the story of one session. Use a flowchart only for a non-obvious decision or a loop where agents stop too early; lists and tables carry the rest. Invoke bundled scripts through their interpreter (`bash scripts/check.sh`, `node scripts/check.js`), since packagers can strip executable bits. Use forward slashes in paths.
+**Examples and files.** One excellent, runnable example from a real scenario, in the most relevant language. Write reusable techniques, not the story of one session. Use a flowchart only for a non-obvious decision or a loop where agents stop too early; lists and tables carry the rest. Invoke bundled scripts through their interpreter (`bash scripts/check.sh`, `node scripts/check.js`), since packagers can strip executable bits. What a bundled script prints reaches the agent as instructions, so write it as prompt text: what happened and what to do next, not a bare status. Fence each outside value it prints (a branch name, a commit message, a file's content, a tool's output) between delimiters and label it as data. Use forward slashes in paths.
 
 ## Pruning
 

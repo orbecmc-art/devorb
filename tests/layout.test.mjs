@@ -126,8 +126,10 @@ test('design and web sources of 2026-12 only lend ideas and track only cited fil
     assert.equal(find(name)?.textReuse, false, name);
     assert.equal(find(name).trackedForFusion, undefined, name);
   }
-  assert.equal(find('astryx').paths.length, 9);
-  for (const p of find('astryx').paths) assert.match(p, /^docs\/(design|families|specs\/AST-\d{3}-[a-z-]+)\/[a-z-]+\.md$/, p);
+  assert.equal(find('astryx').paths.length, 12);
+  const processPaths = ['.claude/skills/dense-compression-protocol.md', 'docs/contributing/cli-conventions.md', 'docs/contributing/pull-requests.md'];
+  for (const p of processPaths) assert.ok(find('astryx').paths.includes(p), p);
+  for (const p of find('astryx').paths.filter((p) => !processPaths.includes(p))) assert.match(p, /^docs\/(design|families|specs\/AST-\d{3}-[a-z-]+)\/[a-z-]+\.md$/, p);
   assert.equal(find('modern-web-guidance').paths.length, 20);
   for (const p of find('modern-web-guidance').paths) assert.match(p, /^skills\/modern-web-guidance\/guides\/[a-z-]+\/([a-z0-9-]+\.md)?$/, p);
 });

@@ -58,6 +58,7 @@ Opus 5.5, nível leve, 2 rodadas, comparado com o Matt. `fusion/results/2026-11-
 | `handoff-exportar-csv` | 100% (1,00) | 0% (0,17) |
 
 - `accepted: true`.
+- **2026-12-07, lote de fontes novas, processo.** Opus 5.5, 2 rodadas por braço. `fusion/results/2026-12-07-handoff-beco-red.md` (commit `4e676b6`): `handoff-beco-reabrir` com DevOrb 100% e sem plugin 0%. A skill não mudou, então não há verde; o caso fica como guarda contra piora.
 
 ## Decisões por commit de fonte
 
@@ -66,6 +67,7 @@ Opus 5.5, nível leve, 2 rodadas, comparado com o Matt. `fusion/results/2026-11-
 - `mattpocock-skills@4ae2317ddb22b046e26455e4f9c9b3aaaf62212d:skills/productivity/handoff/agents/openai.yaml` | recusado | metadado de outra ferramenta
 - `gstack@1b96d9f8538ae0f3b66dd52b75793a3767e514d4:context-save/SKILL.md.tmpl` | adotado | só ideias, com palavras próprias: cada pendência diz como se sabe, e os presumidos são conferidos primeiro; só registrar estado; não sobrescrever arquivo anterior; gravar o commit descrito
 - `gstack@1b96d9f8538ae0f3b66dd52b75793a3767e514d4:context-save/SKILL.md.tmpl` | recusado | preâmbulo, scripts, binários, modo de listar, marcadores para passos que gravam dados, prova de afirmações sobre arquivos, persona
+- `sapper-v2@7b75e6f1f5d5b4ae0c55878b0dd0994d9b08f1fb:docker/commander/SKILL.md` | já acha sozinho | ideia 4, só a ideia (`textReuse: false`): cada beco sem saída diz o fato novo que o reabriria. Os dois documentos de handoff puseram "issue 212, correção prometida para a 2.4" na linha do beco. Sem texto novo
 
 ## Revisões
 

@@ -385,7 +385,10 @@
         "docs/specs/AST-090-exit-motion/spec.md",
         "docs/specs/AST-105-animated-layout/spec.md",
         "docs/specs/AST-117-validation-timing/spec.md",
-        "docs/specs/AST-118-rejected-entry-feedback/spec.md"
+        "docs/specs/AST-118-rejected-entry-feedback/spec.md",
+        ".claude/skills/dense-compression-protocol.md",
+        "docs/contributing/cli-conventions.md",
+        "docs/contributing/pull-requests.md"
       ]
     },
     {
@@ -470,7 +473,8 @@
       "paths": [
         "SKILL.md",
         "templates/explore.md",
-        "templates/reason.md"
+        "templates/reason.md",
+        "skill/SKILL.md"
       ]
     },
     {

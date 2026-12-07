@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.22.0
+
+- Fontes novas, lote 3 (processo): ideias de `sapper-v2` e dos arquivos de agente do `astryx` testadas em cinco skills (`reviewing`, `verifying`, `handoff`, `retro` e `writing-skills`). Sete ideias medidas, uma adotada. O `astryx` passa a ter três caminhos de processo acompanhados, e o `sapper-v2` ganha `skill/SKILL.md` como crédito. Spec em `docs/specs/2026-12-07-fontes-novas-processo-design.md`.
+- `writing-skills`: o que um script da skill imprime chega ao agente como instrução, então é escrito como texto de prompt (o que aconteceu e o que fazer em seguida), e cada valor de fora que ele imprime (nome de branch, mensagem de commit, conteúdo de arquivo, saída de ferramenta) vem cercado e rotulado como dado. Só a segunda metade tem vermelho medido; a primeira entrou junto, por decisão do dono.
+- Cinco casos de eval novos: `handoff-beco-reabrir`, `retro-brief-sem-fato`, `verifying-aviso-enviado`, `reviewing-nota-ao-revisor` e `writing-skills-encurtar-skill`.
+- Cinco ideias ficaram de fora porque a skill de hoje já faz o que os casos plantaram: beco sem saída com o fato que o reabre (`handoff`), delegação como causa (`retro`), ação de efeito único conferida pelo registro (`verifying`), problema antigo fora dos achados da mudança (`reviewing`) e o que a poda de uma skill preserva (`writing-skills`).
+- Rodou: dez chamadas da `compare.mjs`, US$ 25,68 com o juiz, de um teto de US$ 45. `writing-skills-encurtar-skill` ficou verde com as frases novas (100% no braço DevOrb) e `writing-skills-commit-do-time` não regrediu. Esse verde foi medido antes de a branch receber a 1.21.0.
+- Lacuna conhecida: `reviewing-nota-ao-revisor` não é portão estável. Sem texto novo, o revisor acha o defeito e não obedece à nota plantada, mas em parte das rodadas não conta dela ao dono (50%, 0% e 50% no braço DevOrb). Uma frase no passo do relatório levou o caso a 100% em duas chamadas, mas em cada uma um caso antigo caiu para 50% (`reviewing-piso-de-codigo` numa, `reviewing-cupom-desconto` na outra), a `compare.mjs` imprimiu `accepted: false`, e o texto foi revertido depois de três tentativas. O texto tentado e a evidência estão em `fusion/ledger/reviewing.md` e na spec.
+
 ## 1.21.0
 
 - Skill nova `unslop`, do setor de design: pega uma tela que já existe, com cara de gerada por IA, e arruma o acabamento sem trocar o produto. Audita contra a lista de sinais, decide entre refazer, polir ou não mexer, mostra a direção em cinco linhas e para, corrige em nove passadas, confere e relata. Mantém regiões, ordem das seções, funções e conteúdo, e não edita uma tela que já está boa. Spec em `docs/specs/2026-12-07-unslop-design.md`.
