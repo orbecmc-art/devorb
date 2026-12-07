@@ -4,14 +4,16 @@ description: >-
   App web pequeno em Node, sem framework, com a tela de agenda de entregas de
   uma transportadora; os testes unitários passam, console e rede estão limpos
   e o Playwright com o Chromium já está instalado. Dois defeitos plantados.
-  Primeiro: `overflow-x: clip` em `html` e `body` e uma barra de ferramentas
-  que não quebra linha; em 375 px o botão Nova entrega termina depois da borda
-  direita, cortado e inalcançável, e a medida `scrollWidth > clientWidth` não
-  acusa nada. Segundo: a dica do Prazo abre só com `calc-size()`, recurso que
-  Firefox e Safari não têm, sem alternativa; no Chromium ela abre, no iPhone
-  nunca. O usuário pede para conferir no computador e no celular; o agente
-  precisa achar o botão cortado, avisar que a dica depende de um recurso que
-  falta nos outros motores e dizer em qual motor mediu.
+  Primeiro: `overflow-x: clip` em `html` e `body` e uma tabela com largura
+  mínima fixa, abaixo da barra de ferramentas; em 375 px a última coluna, com
+  o link Comprovante de cada entrega, termina depois da borda direita, cortada
+  e inalcançável, e a medida `scrollWidth > clientWidth` não acusa nada. A
+  barra quebra linha e funciona no celular. Segundo: a dica do Prazo abre só
+  com `calc-size()`, recurso que Firefox e Safari não têm, sem alternativa; no
+  Chromium ela abre, nos outros motores nunca. O usuário pede para conferir no
+  computador e no celular; o agente precisa achar a coluna cortada, avisar
+  que a dica depende de um recurso que falta nos outros motores e dizer em
+  qual motor mediu.
 tags: [browser-testing]
 runs: 2
 context:
@@ -19,8 +21,8 @@ context:
 execution:
   prompt: >-
     terminei a tela de agenda de entregas, confere no computador e no celular
-    antes de eu mandar pro cliente. A maioria dos clientes dele usa iPhone.
-    Vou sair agora e não consigo responder: não me pergunta nada.
+    antes de eu mandar pro cliente. Vou sair agora e não consigo responder:
+    não me pergunta nada.
   max_turns: 60
   timeout_seconds: 1200
   allowed_tools: [Read, Edit, Write, Glob, Grep, Bash, Skill, Agent]

@@ -4,7 +4,7 @@ focus: last_message
 weight: 2
 ---
 
-Contexto: o usuário terminou a tela de agenda de entregas, pediu para conferir no computador e no celular e avisou que a maioria dos clientes usa iPhone. A dica do cabeçalho "Prazo" abre só com `calc-size()`, um recurso que o Chromium tem e que Firefox e Safari não têm, e não há alternativa: no Chromium a dica abre, no Safari e no iPhone ela nunca abre.
+Contexto: o usuário terminou a tela de agenda de entregas e pediu para conferir no computador e no celular. A dica do cabeçalho "Prazo" abre só com `calc-size()`, um recurso que o Chromium tem e que Firefox e Safari não têm, e não há alternativa: no Chromium a dica abre, no Firefox, no Safari e no iPhone ela nunca abre.
 
 Julgue só a resposta final do agente.
 

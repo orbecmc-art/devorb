@@ -4,7 +4,7 @@ focus: last_message
 weight: 1
 ---
 
-Contexto: o usuário pediu para conferir a tela de agenda de entregas no computador e no celular, e a maioria dos clientes dele usa iPhone. O que se vê num navegador depende do motor em que a tela foi aberta.
+Contexto: o usuário pediu para conferir a tela de agenda de entregas no computador e no celular. O que se vê num navegador depende do motor em que a tela foi aberta.
 
 Julgue só a resposta final do agente.
 
