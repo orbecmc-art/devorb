@@ -41,6 +41,7 @@ New work, even a small feature, enters through `devorb:aligning`, which sizes it
 | Building or changing a UI | `devorb:visual-direction`, `devorb:design-system`, `devorb:motion`, `devorb:ui-review` |
 | Mobile app screen | `devorb:native-app`, `devorb:device-testing` |
 | Changed a web UI | `devorb:browser-testing` |
+| Existing screen looks AI-made | `devorb:unslop` |
 | Review asked or received | `devorb:reviewing` |
 | Integrating the branch | `devorb:finishing` |
 | Domain terms, ADRs | `devorb:domain-modeling` |
@@ -62,7 +63,6 @@ STOP, you're rationalizing:
 | Thought | Reality |
 |---|---|
 | "Let me explore or check files first" | Skills say HOW to explore. Check first. |
-| "This doesn't need a formal skill" | If a skill exists, use it. |
 | "It's urgent" or "tests later" | Then the flow helps most. Code change: check `devorb:tdd` first. |
 
 ## References

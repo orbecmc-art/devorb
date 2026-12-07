@@ -159,7 +159,7 @@
     "invocation": "auto",
     "level": "light",
     "ceilingTokens": 2500,
-    "status": "planned",
+    "status": "done",
     "sector": "design"
   },
   "native-app": {
