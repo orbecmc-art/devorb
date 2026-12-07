@@ -46,7 +46,7 @@ No trigger, no risk review. Name the trigger in the report when one fires.
 
 Send all calls in one message, each to a new general-purpose subagent, with the prompts in `references/code-reviewer.md` (Standards and Spec) and `references/risk-review.md` (Risk, only when triggered). Fill in what was built in two lines, the range commands, the spec path or text (with the Review Focus), the standards files, `[CODE_FLOOR]` and the evidence. A diff package path, when the caller built one, replaces the range commands. Nothing else from this session.
 
-Reviewers are read-only and dispatch no one. Without subagents, run each axis yourself as a separate pass that starts from the diff alone, under its prompt and Rules from `references/code-reviewer.md` (Risk: `references/risk-review.md`), read before the pass, and say so.
+Reviewers are read-only and dispatch no one. Without subagents, run each axis yourself as a separate pass that starts from the diff alone, and say so.
 
 **Standards** asks whether the code is correct and fits this repo: bugs first, then documented standards, then smells. **Spec** asks whether the code does what was asked: a verdict per requirement (implemented, partial, contradicted, beyond spec, absent, undecidable; absent lists what was searched), then what is missing and what was added that nobody asked for. **Risk** follows the triggered change to its callers, history and worst case.
 
