@@ -3,14 +3,14 @@
 - Data: 2026-12-07
 - Suíte: `evals`, casos `unslop-tela-*`, 2 rodadas por caso, modelo `claude-opus-5-5`, ablação `none`
 - Ponytail: não
-- Braços: `devorb@2833bb1`, `none`
+- Braços: `devorb@be15e5f`, `none`
 
 | Caso | Braço | Aprovação | Pontuação | Custo |
 |---|---|---|---|---|
-| unslop-tela-boa | devorb@2833bb1 | 100% | 1.00 | US$ 0.6272 |
-| unslop-tela-boa | none | 100% | 1.00 | US$ 0.3410 |
+| unslop-tela-boa | devorb@be15e5f | 100% | 1.00 | US$ 0.5708 |
+| unslop-tela-boa | none | 0% | 0.30 | US$ 0.4319 |
 
-Custo total desta execução: US$ 0.9650 (linhas de base em cache não contam).
+Custo total desta execução: US$ 1.0001 (linhas de base em cache não contam).
 
 - Casos ausentes (não carregaram ou não rodaram): nenhum
 - Rodadas parciais (teto de custo atingido): nenhuma
