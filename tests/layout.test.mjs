@@ -120,6 +120,29 @@ test('mobile sources only lend ideas', () => {
   }
 });
 
+test('design and web sources of 2026-12 only lend ideas and track only cited files', () => {
+  const find = (name) => sources.sources.find((s) => s.name === name);
+  for (const name of ['astryx', 'modern-web-guidance']) {
+    assert.equal(find(name)?.textReuse, false, name);
+    assert.equal(find(name).trackedForFusion, undefined, name);
+  }
+  assert.equal(find('astryx').paths.length, 9);
+  for (const p of find('astryx').paths) assert.match(p, /^docs\/(design|families|specs\/AST-\d{3}-[a-z-]+)\/[a-z-]+\.md$/, p);
+  assert.equal(find('modern-web-guidance').paths.length, 20);
+  for (const p of find('modern-web-guidance').paths) assert.match(p, /^skills\/modern-web-guidance\/guides\/[a-z-]+\/([a-z0-9-]+\.md)?$/, p);
+});
+
+test('security sources only lend ideas, and the offensive ones are not tracked', () => {
+  const find = (name) => sources.sources.find((s) => s.name === name);
+  for (const name of ['codex-security', 'claude-bughunter', 'claude-red', 'sapper-v2']) {
+    assert.equal(find(name)?.textReuse, false, name);
+    assert.match(find(name).lastAbsorbed, /^[0-9a-f]{40}$/, name);
+  }
+  assert.equal(find('codex-security').trackedForFusion, undefined);
+  for (const name of ['claude-bughunter', 'claude-red', 'sapper-v2']) assert.equal(find(name).trackedForFusion, false, name);
+  for (const p of find('codex-security').paths) assert.match(p, /^plugins\/codex-security\/.+\.md$/);
+});
+
 test('registry has the 20 base skills and the 6 design skills of the spec', () => {
   const design = Object.keys(registry).filter((name) => registry[name].sector === 'design');
   const base = Object.keys(registry).filter((name) => !registry[name].sector);

@@ -90,7 +90,7 @@
         "review/gate-integrity.md",
         "review/checklist.md",
         "review/specialists/targeted.md",
-        "verify/SKILL.md.tmpl",
+        "build-check/SKILL.md.tmpl",
         "benchmark/sections/vet-the-number.md.tmpl",
         "modernize/SKILL.md.tmpl",
         "document-release/SKILL.md.tmpl",
@@ -259,9 +259,9 @@
       "textReuse": false,
       "lastAbsorbed": "1e424943582cbbdb6e3f410687e39f96451447bb",
       "paths": [
-        "plugins/motion/skills/motion/best-practices/react.md",
-        "plugins/motion/skills/motion/best-practices/base-ui.md",
-        "plugins/motion/skills/motion/best-practices/index.md"
+        "skills/animate/react.md",
+        "skills/animate/base-ui.md",
+        "skills/animate/SKILL.md"
       ]
     },
     {
@@ -369,6 +369,109 @@
       "textReuse": false,
       "lastAbsorbed": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
       "paths": ["skills/"]
+    },
+    {
+      "name": "astryx",
+      "url": "https://github.com/meta/astryx",
+      "license": "MIT",
+      "textReuse": false,
+      "lastAbsorbed": "7955ed83755c93a19e76b86fec7e6e7982981219",
+      "paths": [
+        "docs/design/motion.md",
+        "docs/design/shape-relationships.md",
+        "docs/families/input-fields.md",
+        "docs/families/overlay-dismissal.md",
+        "docs/specs/AST-085-focusable-disabled/spec.md",
+        "docs/specs/AST-090-exit-motion/spec.md",
+        "docs/specs/AST-105-animated-layout/spec.md",
+        "docs/specs/AST-117-validation-timing/spec.md",
+        "docs/specs/AST-118-rejected-entry-feedback/spec.md"
+      ]
+    },
+    {
+      "name": "modern-web-guidance",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "license": "Apache-2.0 (pacote); guias CC-BY-4.0 (declarado no README)",
+      "textReuse": false,
+      "lastAbsorbed": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "paths": [
+        "skills/modern-web-guidance/guides/accessibility/",
+        "skills/modern-web-guidance/guides/user-experience/",
+        "skills/modern-web-guidance/guides/forms/forms.md",
+        "skills/modern-web-guidance/guides/forms/validate-input-after-interaction.md",
+        "skills/modern-web-guidance/guides/forms/ime-safe-enter-submit.md",
+        "skills/modern-web-guidance/guides/ui-atoms/single-line-overflow.md",
+        "skills/modern-web-guidance/guides/html/html.md",
+        "skills/modern-web-guidance/guides/ui-components/menu.md",
+        "skills/modern-web-guidance/guides/ui-components/dialog.md",
+        "skills/modern-web-guidance/guides/ui-components/accordion.md",
+        "skills/modern-web-guidance/guides/ui-components/hovercard.md",
+        "skills/modern-web-guidance/guides/css/animate-to-intrinsic-sizes.md",
+        "skills/modern-web-guidance/guides/css/calculate-with-intrinsic-sizes.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/motion.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/same-document-transitions.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/cross-document-transitions.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/consistent-cross-document-transitions.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/group-element-transitions.md",
+        "skills/modern-web-guidance/guides/visual-design/color.md",
+        "skills/modern-web-guidance/guides/visual-design/dark-mode.md"
+      ]
+    },
+    {
+      "name": "codex-security",
+      "url": "https://github.com/openai/codex-security",
+      "license": "Apache-2.0",
+      "textReuse": false,
+      "lastAbsorbed": "4370dd37a527d2a14845a4bb4aed180d6a3497c6",
+      "paths": [
+        "plugins/codex-security/references/baseline-auditor.md",
+        "plugins/codex-security/references/core-scan.md",
+        "plugins/codex-security/references/default-severity-rubric.md",
+        "plugins/codex-security/references/focused-investigator.md",
+        "plugins/codex-security/references/static-finding-assessment.md",
+        "plugins/codex-security/references/threat-model.md",
+        "plugins/codex-security/skills/assess-patch-risk/references/risk-rubric.md",
+        "plugins/codex-security/skills/attack-path-analysis/references/severity-policy.md",
+        "plugins/codex-security/skills/check-skills/SKILL.md",
+        "plugins/codex-security/skills/define-security-policy/SKILL.md",
+        "plugins/codex-security/skills/finding-discovery/SKILL.md",
+        "plugins/codex-security/skills/fix-finding/SKILL.md",
+        "plugins/codex-security/skills/fix-finding/references/verification-standard.md",
+        "plugins/codex-security/skills/triage-finding/SKILL.md",
+        "plugins/codex-security/skills/validation/references/validation-guidance.md",
+        "plugins/codex-security/skills/verify-fix/SKILL.md"
+      ]
+    },
+    {
+      "name": "claude-bughunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "license": "MIT no código, CC BY 4.0 no conteúdo; parte vem de shuvonsec/claude-bug-bounty, licença não conferida",
+      "trackedForFusion": false,
+      "textReuse": false,
+      "lastAbsorbed": "18670ab9dc9c171e2b198a2b7d3dadbc5e1d4af5",
+      "paths": ["skills/hunt-race-condition/SKILL.md"]
+    },
+    {
+      "name": "claude-red",
+      "url": "https://github.com/SnailSploit/Claude-Red",
+      "license": "MIT; parte deriva de sahar042/offensive-checklist, licença não conferida",
+      "trackedForFusion": false,
+      "textReuse": false,
+      "lastAbsorbed": "6196ba7464662de34e8744d359f175d1a7bca530",
+      "paths": ["Skills/web/offensive-business-logic/SKILL.md"]
+    },
+    {
+      "name": "sapper-v2",
+      "url": "https://github.com/N1nEmAn/sapper-v2",
+      "license": "MIT",
+      "trackedForFusion": false,
+      "textReuse": false,
+      "lastAbsorbed": "7b75e6f1f5d5b4ae0c55878b0dd0994d9b08f1fb",
+      "paths": [
+        "SKILL.md",
+        "templates/explore.md",
+        "templates/reason.md"
+      ]
     },
     {
       "name": "unslop",

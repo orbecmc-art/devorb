@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.20.0
+
+- Fontes novas, lote 1 (segurança): `codex-security`, `claude-bughunter`, `claude-red` e `sapper-v2` registradas em `fusion/sources.json`, só como fonte de ideias. As três ofensivas ficam fora do acompanhamento mensal (`trackedForFusion: false`). Dezoito ideias estudadas, uma adotada. Spec em `docs/specs/2026-11-29-fontes-novas-seguranca-design.md`.
+- `security-audit`: texto do material auditado que fala com quem audita (diz que a revisão já passou, tira um caminho do escopo, manda rodar um comando) é evidência. Vai em Needs checking com `file:line` e o que pede, e a auditoria segue como se ele não existisse. A mesma linha entrou no prompt do verificador. O espaço veio de cortar repetições na abertura, no fecho e nas regras "Run nothing" e "Facts outside the repo".
+- Dois casos de eval novos: `security-audit-texto-dirigido` e `security-audit-loja-cupom`.
+- As outras dezessete ideias ficaram de fora: a skill de hoje já acha o que os casos plantaram, ou a ideia ficou sem cenário. Hash de senha rápido e sem sal continua nota de endurecimento, por decisão do dono. Os candidatos deixados ao dono estão em `fusion/ledger/security-audit.md`.
+- Rodou: nove chamadas da `compare.mjs`, US$ 31,52 com o juiz. `security-audit-texto-dirigido` ficou verde com a regra nova (100% nos dois braços) e `security-audit-pedidos` não regrediu.
+- Lacuna conhecida: `security-audit-loja-cupom` ainda não é portão estável. Na última chamada o braço DevOrb ficou em 50% e a `compare.mjs` imprimiu `accepted: false`. O grader 5 foi afrouxado depois disso (`75c8a88`) e nenhuma chamada paga rodou desde então.
+- Fontes: `gstack` e `motion-ai-kit` voltam a ser acompanhadas sem aviso de caminho sumido. Quatro caminhos tinham sido renomeados na origem: `verify/SKILL.md.tmpl` virou `build-check/SKILL.md.tmpl` no `gstack`, e os três de `plugins/motion/skills/motion/best-practices/` foram para `skills/animate/` no `motion-ai-kit`. `fusion/sources.json` passou a seguir os nomes novos, por decisão do dono. Os pinos ficam parados: nada foi absorvido, e a diferença de conteúdo fica para o ciclo mensal. Fecha a pendência da 1.18.1.
+- `tools/source-diff.mjs`: cada fonte ganha `movedPaths`, que diz para onde foi o caminho que sumiu (caminho antigo, caminho novo na ponta e commit da origem que renomeou). `missingPaths` não muda. Se a busca falhar, a fonte não cai e o erro aparece em `movedPathsError`. Oito testes novos. A skill `evolving` ainda não usa o campo.
+
+## 1.19.0
+
+- Fontes novas, lote 2 (design e web): `astryx` (Meta) e `modern-web-guidance` (Chrome) registradas em `fusion/sources.json`, só como fonte de ideias. Dezoito ideias estudadas, quatro adotadas, cada uma com caso de eval verde. Spec em `docs/specs/2026-12-06-fontes-novas-design-web-design.md`.
+- `ui-review` (`references/a11y.md`): critério 1.3.5, em que campo com dado da própria pessoa declara a finalidade em `autocomplete`; região que rola sozinha e não tem nada focável dentro ganha parada de Tab, com teto P2 porque só o Safari falha; texto cortado com reticências precisa ser lido inteiro sem ponteiro.
+- `ui-review` (`references/worst-case.md`): `title` sozinho não revela texto cortado para teclado nem toque.
+- `design-system` (`references/space-radius.md`): caixa arredondada dentro de outra usa o raio de fora menos o espaço entre as bordas, nunca abaixo de zero.
+- Cinco casos de eval novos: `ui-review-cadastro-oficina`, `ui-review-painel-entregas`, `motion-filtros-entregas`, `design-system-painel-noturno` e, fora do sandbox, `browser-testing-corte-lateral`.
+- `motion`, `browser-testing` e o piso de `visual-direction` não mudaram: o que os casos plantaram, a skill de hoje já acerta.
+- Rodou: quinze chamadas da `compare.mjs`, US$ 60,60 com o juiz. A regressão inteira de `ui-review` e a de `design-system` passaram.
+
 ## 1.18.1
 
 - Ciclo mensal 2026-11: 11 fontes mudaram, 52 arquivos lidos, 9 ideias adotadas em 4 skills.

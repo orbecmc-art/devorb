@@ -76,6 +76,7 @@ A skill foi escrita sem abrir `evals/visual-direction-*`, `evals-reserved/` nem 
 - **Fato e envio falso:** o taste-skill aceita preço e horário plausíveis marcados (`data-assumed`) e o gstack simula estados de formulário sem backend. Vale o Hallmark (spec): fato ausente vira lacuna visível, e formulário sem endpoint não mostra sucesso.
 - **Listas de fontes:** a Impeccable lista faces saturadas; o gstack as recebe da Impeccable. Nenhuma lista vira lei (spec): a skill descreve a categoria sem nomes, pede motivo registrado em Persuade, e o brief vence.
 - **Perguntar ou seguir:** a Impeccable e o Hallmark perguntam antes de construir (duas a quatro perguntas). No DevOrb a skill recebe spec aprovada de `devorb:aligning`, então pede só material, uma vez, e só se houver alguém na conversa e a spec não disser o que existe. É ajuste de encaixe no fluxo, não regra própria.
+- **`overflow-x: clip` na raiz (C3, lote de fontes novas de 2026-12-07), decidido pelo dono em 2026-12-07:** o `modern-web-guidance` (`user-experience/form-factor-adaptation.md`) proíbe `overflow-x: clip` e `hidden` na raiz; o piso mantém `clip`, por decisão do dono na spec (`docs/specs/2026-12-06-fontes-novas-design-web-design.md`). Nenhum texto mudou, porque a ideia 17 não deu vermelho. Fato medido (Chrome 156): com o `clip` em `html` e `body`, `documentElement.scrollWidth` empata com `clientWidth` enquanto um controle está cortado, então o script de `skills/browser-testing/references/playwright.md:45` segue cego sob o piso. O dono confirmou em 2026-12-07 ("Siga com o recomendado") que o `clip` fica no piso e que o script de `playwright.md:45` fica como está; a medida fica registrada para um lote futuro.
 
 ## Regras próprias
 
@@ -106,6 +107,7 @@ A candidata da spec (a fonte escolhida tem os acentos do português) **não entr
 - **gstack:** `gstack-design-lint`, os arquétipos de `design-shotgun`, as perguntas uma a uma do `plan-design-review`, as notas de 0 a 10, o modelo de `DESIGN.md` (fica para `design-system`), a lista de estéticas prontas, os mockups pagos e o JSON-LD.
 - **genjutsu:** o formato de três campos e as entradas que já estão no piso por outra fonte.
 - **Monich:** o vocabulário controlado em chinês e o índice de marcas.
+- **Lote de fontes novas de design e web (2026-12-07):** política de suporte de navegador por faixa de Baseline, e caixa de mídia reservada com prioridade de LCP e `text-wrap: balance`. As duas ideias de piso que a spec deixou de fora ficam como "sem caso de construção neste lote" (`docs/specs/2026-12-06-fontes-novas-design-web-design.md`).
 
 ## Revisões
 

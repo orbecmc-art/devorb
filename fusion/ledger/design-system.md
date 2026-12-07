@@ -58,6 +58,7 @@ O trecho de contraste de `references/contrast.md` foi escrito aqui e rodado ante
 | Seções do corpo em ordem, com a tabela de contraste em `## Colors` | Impeccable (`document`, oito seções) |
 | Nota de fonte livre que substitui uma proprietária; seção `## Known gaps` | getdesign.md (`cal/DESIGN.md`, "Note on Font Substitutes" e "Known Gaps"), só ideias, por decisão da Task D3 |
 | Arquivos de marcas reais só para ver a estrutura | Task D3 e spec (getdesign.md, "só a estrutura") |
+| `references/space-radius.md`, "Nested boxes": raio de dentro é o de fora menos o vão entre as bordas, canto reto quando dá zero ou menos, a ligação escrita em `DESIGN.md`, anel de foco no contorno do controle | astryx (`docs/design/shape-relationships.md` DR2, DR4 e DR6; `docs/architecture/container-padding.md`, "Corner geometry"), só ideia, palavras próprias. Nota de partida: "caixa arredondada dentro de outra: raio de dentro = raio de fora menos o vão entre as bordas, com piso em zero; o anel de foco segue o contorno do seu dono; a ligação vai escrita no `DESIGN.md`" |
 
 ## Conflitos resolvidos
 
@@ -99,6 +100,10 @@ As candidatas da spec **não entraram**: foco com `outline` por `forced-colors`,
   - `SKILL.md` ganhou uma frase em **Type**, uma em **Spacing and radius** e os arquivos novos em `Uses`. O arquivo foi de 6.958 para 7.355 bytes, cerca de 1.840 tokens, com teto de 2.500.
   - O caso novo é `evals/design-system-escala-fluida`: a landing do Lote (devtools, Persuade, Geist e Geist Mono), com `:root {}` vazio e sem `DESIGN.md`. Os graders são `fluid`, `type-recipe` e `finish-recipe`. Depois do RED, os dois graders `llm` ganharam uma frase que só endurece: o valor precisa estar ligado ao seu papel ou uso, e um número solto numa escala não conta.
 
+- 2026-12-07, Task 11 do plano de fontes novas de design e web (ideia 14, raio aninhado). No RED de `evals/design-system-painel-noturno` (`fusion/results/2026-12-07-design-system-painel-red.md`), as duas rodadas deram 6 px ao cartão de grupo e 4 px ao de sensor, sem nada que ligasse um ao outro nem aos 8 px entre eles. `references/space-radius.md` ganhou um parágrafo em "Radius", depois da tabela: a tabela vale para a caixa de fora; a de dentro usa o raio de fora menos o vão, e fica com canto reto quando a conta dá zero ou menos (é o que a nota apoia: piso em zero, sem aumentar o raio de fora); a ligação vai para `DESIGN.md` como token derivado ou frase ao lado dos tokens; o anel de foco acompanha o contorno do controle. Escrito a partir da nota, com a fonte fechada; conferido contra os dois blobs, sem nenhuma sequência de quatro palavras em comum. O arquivo foi de 1.603 para 2.065 bytes. `SKILL.md` não mudou. As ideias 15 (`color-scheme` no tema escuro) e 16 (cores forçadas) passaram no RED e não ganharam texto.
+- 2026-12-07, depois das chamadas 5 e 8: o padrão do grader 1 de `evals/design-system-painel-noturno` (`1-color-scheme`) foi apertado para `(?<![\w-])color-scheme\s*:\s*(only\s+)?dark\s*[;}]`, porque o antigo (`color-scheme\s*:\s*[^;]*dark`) também casava `@media (prefers-color-scheme: dark)` e `color-scheme: light dark`. Conferido na revisão da branch inteira que as quatro rodadas do DevOrb das chamadas 5 e 8 têm `color-scheme: dark;`, então o veredito da ideia 15 (já acha sozinho) continua de pé.
+- 2026-12-07, ideia 14: a frase de `references/space-radius.md` que diz que o anel de foco acompanha o contorno do controle não teve grader. É metade não provada da ideia. Decidido pelo dono em 2026-12-07 ("Siga com o recomendado"): a frase fica, registrada como não provada.
+
 ## Resultados
 
 Opus 5.5, nível leve, 2 rodadas. Braços: sem plugin e UI UX Pro Max (`4f2dbb6`). `fusion/results/2026-11-13-design-system*.md`.
@@ -137,6 +142,19 @@ RED em 2026-11-18, GREEN em 2026-11-19, Opus 5.5, 2 rodadas, `--arms devorb,none
 
 - Custo total do plano: US$ 43,09 dos US$ 50 aprovados (RED 3,83 + 2,09 + 7,66 + RED2 1,56 + RED3 1,56; GREEN 6,39 + 7,79 + 2,06 + 4,25 + GREEN2 2,06 + GREEN3 1,95; diagnóstico 1,89).
 
+### Fontes novas de design e web (2026-12-07)
+
+Opus 5.5 (`claude-opus-5-5`), `--arms devorb,none --runs 2 --concurrency 1`. Custo é a soma das linhas por braço, juiz incluso.
+
+| Caso | Etapa | Braço (commit) | devorb | none | Custo |
+|---|---|---|---|---|---|
+| `design-system-painel-noturno` | RED (chamada 5) | `d2d7481` | 0% (0,50) | 0% (0,50) | US$ 3,48 |
+| `design-system-painel-noturno` | GREEN (chamada 8) | `607c9e4` | 100% (1,00) | 0% (0,50) | US$ 3,65 |
+| `design-system-padaria-pedidos` | regressão (chamada 9) | `055be32` | 100% (1,00) | 0% (0,60) | US$ 1,90 |
+
+- Relatórios: `fusion/results/2026-12-07-design-system-painel-red.md` (RED), `2026-12-07-design-system-painel.md` (GREEN) e `2026-12-07-design-system-padaria.md` (regressão). Custo das três chamadas: US$ 9,03.
+- O RED é o da ideia 14 (raio aninhado), já registrada em Revisões e em Decisões por commit de fonte; as ideias 15 e 16 passaram nos graders 1 e 3 do mesmo caso, sem texto novo.
+
 ## Decisões por commit de fonte
 
 - `impeccable@cf7ea4a8fe56f3e186e9ffaca3124937e36e6430:skill/reference/extract.md` | adotado | ler o que existe primeiro, três usos com a mesma intenção, primitivo e semântico, parecidos com intenções diferentes ficam separados, seguir as convenções do projeto
@@ -159,3 +177,7 @@ RED em 2026-11-18, GREEN em 2026-11-19, Opus 5.5, 2 rodadas, `--arms devorb,none
 - `awesome-design-md@fcc70284932276d085f01ef9f83edde90b1258cb:design-md/cal/DESIGN.md` | recusado | cores, fontes e assinatura da marca, seções de comportamento responsivo e guia de iteração
 - `awesome-design-md@fcc70284932276d085f01ef9f83edde90b1258cb:design-md/airbnb/DESIGN.md` | adotado | só a confirmação da estrutura (frontmatter e seções)
 - `awesome-design-md@fcc70284932276d085f01ef9f83edde90b1258cb:README.md` | recusado | o índice de marcas e o pedido de novos arquivos
+- `astryx@7955ed83755c93a19e76b86fec7e6e7982981219:docs/design/shape-relationships.md` | adotado | curvas aninhadas concêntricas (DR2, DR4) e anel de foco no contorno do dono (DR6), em `references/space-radius.md`
+- `astryx@7955ed83755c93a19e76b86fec7e6e7982981219:docs/architecture/container-padding.md` | adotado | a conta do raio de dentro (raio de fora menos o vão, piso em zero), estendida de filhos que sangram até a borda para qualquer caixa aninhada, em `references/space-radius.md`
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/visual-design/dark-mode.md` | já acha sozinho | `color-scheme` no tema escuro; o grader 1 do caso `design-system-painel-noturno` passou nas duas rodadas do RED
+- `modern-web-guidance@2b4aa13a72dd47cd135b06ce5abfccd92e19b24f:skills/modern-web-guidance/guides/visual-design/color.md` | já acha sozinho | cores forçadas; o grader 3 do caso `design-system-painel-noturno` passou
