@@ -385,6 +385,70 @@ test('missingPaths keeps reporting a folder the source moved away, month after m
   assert.deepEqual(r2.missingPaths, ['skills/a/']);
 });
 
+// ---- movedPaths ----
+
+const OTHER = 'alpha\nbeta\ngamma\ndelta\nepsilon\nzeta\n';
+
+test('movedPaths names where a tracked file went and the commit that moved it', async () => {
+  const { remote, cacheDir, source } = setup();
+  const s = { ...source, paths: ['skills/a/SKILL.md'] };
+  assert.deepEqual((await sourceDiff(s, { cacheDir })).movedPaths, []);
+  const to = remote.mv('skills/a/SKILL.md', 'other/a/SKILL.md');
+  const r = await sourceDiff(s, { cacheDir });
+  assert.deepEqual(r.missingPaths, ['skills/a/SKILL.md']);
+  assert.deepEqual(r.movedPaths, [{ path: 'skills/a/SKILL.md', movedTo: 'other/a/SKILL.md', commit: to }]);
+  assert.deepEqual(r.oddPaths, []);
+});
+
+test('movedPaths lists every file of a tracked folder, each with its own commit', async () => {
+  const { remote, cacheDir, source } = setup({ ...base(), 'skills/a/ref.md': OTHER, 'skills/keep.md': 'k' });
+  const s = { ...source, paths: ['skills/a/'] };
+  const c1 = remote.mv('skills/a/SKILL.md', 'other/a/SKILL.md');
+  const c2 = remote.mv('skills/a/ref.md', 'other/a/ref.md');
+  const r = await sourceDiff(s, { cacheDir });
+  assert.deepEqual(r.missingPaths, ['skills/a/']);
+  assert.deepEqual(r.movedPaths, [
+    { path: 'skills/a/SKILL.md', movedTo: 'other/a/SKILL.md', commit: c1 },
+    { path: 'skills/a/ref.md', movedTo: 'other/a/ref.md', commit: c2 },
+  ]);
+});
+
+test('movedPaths is empty for a file the source really deleted', async () => {
+  const { remote, cacheDir, source } = setup();
+  const s = { ...source, paths: ['skills/a/SKILL.md'] };
+  remote.commit({ 'unrelated.md': OTHER }, ['skills/a/SKILL.md']);
+  const r = await sourceDiff(s, { cacheDir });
+  assert.deepEqual(r.missingPaths, ['skills/a/SKILL.md']);
+  assert.deepEqual(r.movedPaths, []);
+});
+
+test('movedPaths is empty for a path the pin never had', async () => {
+  const { remote, cacheDir, source } = setup();
+  remote.commit({ 'skills/a/SKILL.md': `${BODY}more\n` });
+  const r = await sourceDiff({ ...source, paths: ['skills/', 'gone/'] }, { cacheDir });
+  assert.deepEqual(r.missingPaths, ['gone/']);
+  assert.deepEqual(r.movedPaths, []);
+});
+
+test('movedPaths never points at a destination that is gone at the tip', async () => {
+  const { remote, cacheDir, source } = setup();
+  const s = { ...source, paths: ['skills/a/SKILL.md'] };
+  remote.mv('skills/a/SKILL.md', 'other/a/SKILL.md');
+  remote.mv('other/a/SKILL.md', 'third/a/SKILL.md');
+  const r = await sourceDiff(s, { cacheDir });
+  assert.deepEqual(r.missingPaths, ['skills/a/SKILL.md']);
+  assert.deepEqual(r.movedPaths, []);
+});
+
+test('a destination outside the safe alphabet is reported and listed in oddPaths', async () => {
+  const { remote, cacheDir, source } = setup();
+  const s = { ...source, paths: ['skills/a/SKILL.md'] };
+  const to = remote.mv('skills/a/SKILL.md', 'other/a b;c.md');
+  const r = await sourceDiff(s, { cacheDir });
+  assert.deepEqual(r.movedPaths, [{ path: 'skills/a/SKILL.md', movedTo: 'other/a b;c.md', commit: to }]);
+  assert.deepEqual(r.oddPaths, ['other/a b;c.md']);
+});
+
 // ---- input validation ----
 
 test('a source without paths is rejected, naming it', async () => {

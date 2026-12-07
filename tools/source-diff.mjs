@@ -102,6 +102,33 @@ function validateSource(source) {
   if (source.paths.some((p) => typeof p !== 'string' || !p)) throw bad('paths must be non-empty strings');
 }
 
+// Where did each missing path go? Only the commits that deleted it are read, and a
+// destination counts only while it still exists at `to`.
+async function findMoved(g, from, to, missingPaths) {
+  const literal = { env: { GIT_LITERAL_PATHSPECS: '1' } };
+  const moved = new Map();
+  for (const p of missingPaths) {
+    const commits = (await g(['log', '--no-renames', '--diff-filter=D', '--format=%H', `${from}..${to}`, '--', p], literal))
+      .split('\n').filter(Boolean);
+    for (const commit of commits) {
+      const parts = (await g(['diff', '--name-status', '-z', '-M', `${commit}^1`, commit])).split('\0');
+      for (let i = 0; i < parts.length && parts[i] !== ''; ) {
+        const code = parts[i][0];
+        if (code !== 'R' && code !== 'C') {
+          i += 2;
+          continue;
+        }
+        const [old, now] = [parts[i + 1], parts[i + 2]];
+        i += 3;
+        if (code !== 'R' || !(old === p || (p.endsWith('/') && old.startsWith(p)))) continue;
+        if ((await g(['ls-tree', '--name-only', to, '--', now], literal)).trim() === '') continue;
+        moved.set(old, { path: old, movedTo: now, commit });
+      }
+    }
+  }
+  return [...moved.values()].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+}
+
 async function analyze(source, { cacheDir, timeoutMs }) {
   validateSource(source);
   const ctx = { source, cacheDir, timeoutMs };
@@ -128,6 +155,7 @@ async function analyze(source, { cacheDir, timeoutMs }) {
     scriptsOrHooks: [],
     oddPaths: [],
     missingPaths,
+    movedPaths: [],
   };
   const done = (r) => ({ result: r, ctx, dir });
 
@@ -149,6 +177,7 @@ async function analyze(source, { cacheDir, timeoutMs }) {
     return done({ ...result, status: 'sha-missing' });
   }
   if ((await g(['rev-parse', `${from}^{commit}`])).trim() === to) return done(result);
+  const movedPaths = missingPaths.length ? await findMoved(g, from, to, missingPaths) : [];
 
   const out = await g(['diff', '--name-status', '-z', '-M', `${from}..${to}`, '--', ...source.paths]);
   const files = parseNameStatus(out);
@@ -162,7 +191,9 @@ async function analyze(source, { cacheDir, timeoutMs }) {
     files,
     newSkills: [...new Set(newSkills)].sort(),
     scriptsOrHooks: files.map((f) => f.path).filter(isScriptOrHook).sort(),
-    oddPaths: files.map((f) => f.path).filter((p) => !SAFE_PATH.test(p)).sort(),
+    oddPaths: [...new Set([...files.map((f) => f.path), ...movedPaths.map((m) => m.movedTo)])]
+      .filter((p) => !SAFE_PATH.test(p)).sort(),
+    movedPaths,
   });
 }
 
