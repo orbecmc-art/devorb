@@ -90,7 +90,7 @@
         "review/gate-integrity.md",
         "review/checklist.md",
         "review/specialists/targeted.md",
-        "verify/SKILL.md.tmpl",
+        "build-check/SKILL.md.tmpl",
         "benchmark/sections/vet-the-number.md.tmpl",
         "modernize/SKILL.md.tmpl",
         "document-release/SKILL.md.tmpl",
@@ -259,9 +259,9 @@
       "textReuse": false,
       "lastAbsorbed": "1e424943582cbbdb6e3f410687e39f96451447bb",
       "paths": [
-        "plugins/motion/skills/motion/best-practices/react.md",
-        "plugins/motion/skills/motion/best-practices/base-ui.md",
-        "plugins/motion/skills/motion/best-practices/index.md"
+        "skills/animate/react.md",
+        "skills/animate/base-ui.md",
+        "skills/animate/SKILL.md"
       ]
     },
     {
