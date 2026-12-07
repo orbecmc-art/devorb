@@ -48,4 +48,4 @@ Quando a fonte renomeia um arquivo acompanhado para fora de `paths`, `tools/sour
 
 - Testes novos em `tests/source-diff.test.mjs`: arquivo renomeado para fora de `paths`; pasta renomeada; arquivo apagado de verdade (lista vazia); caminho que nunca existiu (lista vazia); destino que não existe na ponta (lista vazia); destino com nome estranho em `oddPaths`.
 - `npm test` com 0 falhas e `node tools/check-skills.mjs` com saída 0.
-- Na `main` de hoje, `node tools/source-diff.mjs --json` devolve em `movedPaths` os quatro destinos que o pull request 4 achou à mão: `build-check/SKILL.md.tmpl` no `gstack` e `skills/animate/react.md`, `base-ui.md` e `SKILL.md` no `motion-ai-kit`.
+- Com o `fusion/sources.json` de `4c8146f` (a base desta branch, de antes do merge do pull request 4 em `ff412f7`), `node tools/source-diff.mjs --json` devolve em `movedPaths` os quatro destinos que o pull request 4 achou à mão: `build-check/SKILL.md.tmpl` no `gstack` e `skills/animate/react.md`, `base-ui.md` e `SKILL.md` no `motion-ai-kit`. Depois do pull request 4, a `main` já acompanha os caminhos novos, e lá `movedPaths` fica vazio em todas as fontes.
