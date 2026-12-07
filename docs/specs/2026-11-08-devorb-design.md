@@ -109,11 +109,11 @@ A versão fica em `plugin.json` e sobe a cada pull request, porque uma cópia in
 | Implementar | `implementing` | `subagent-driven-development`, `executing-plans`, `dispatching-parallel-agents`, `using-git-worktrees`, `implement`, `implement-spec`, `karpathy-guidelines` | Automática |
 | Testar | `tdd` | `test-driven-development`, `tdd`, `property-based-testing` | Automática |
 | Depurar | `debugging` | `systematic-debugging`, `diagnosing-bugs`, `implement-patch`, `variant-analysis`, `service-debugging`, `click-path-audit` | Automática |
-| Verificar | `verifying` | `verification-before-completion`, `verification-loop`, `loop-design-check`, `benchmark-optimization-loop`, `verify`, `benchmark`, `review/gate-integrity.md` | Automática |
+| Verificar | `verifying` | `verification-before-completion`, `verification-loop`, `loop-design-check`, `benchmark-optimization-loop`, `verify`, `benchmark`, `review/gate-integrity.md`. Fontes novas de 2026-12 no mapa de docs/specs/2026-12-07-fontes-novas-processo-design.md | Automática |
 | Testar no navegador | `browser-testing` | `webapp-testing`, `browser-qa` (Spartan e ECC) | Automática |
-| Revisar | `reviewing` | `requesting-code-review`, `receiving-code-review`, `code-review`, `differential-review`, `spec-to-code-compliance`, `fp-check`, `js-security-audit`, `review` | Automática |
+| Revisar | `reviewing` | `requesting-code-review`, `receiving-code-review`, `code-review`, `differential-review`, `spec-to-code-compliance`, `fp-check`, `js-security-audit`, `review`. Fontes novas de 2026-12 no mapa de docs/specs/2026-12-07-fontes-novas-processo-design.md | Automática |
 | Finalizar | `finishing` | `finishing-a-development-branch`, `pr`, `modernize`, `document-release` | Automática |
-| Escrever skills | `writing-skills` | `writing-skills`, `writing-for-agents` | Automática |
+| Escrever skills | `writing-skills` | `writing-skills`, `writing-for-agents`. Fontes novas de 2026-12 no mapa de docs/specs/2026-12-07-fontes-novas-processo-design.md | Automática |
 | Evoluir | `evolving` | Nova | Manual e agendada |
 | Auditar segurança | `security-audit` | `security-audit` da Cloudflare, mais as ideias da skill que o dono enviou num zip; fontes novas de 2026-11 no mapa de docs/specs/2026-11-29-fontes-novas-seguranca-design.md | Manual |
 
@@ -125,8 +125,8 @@ Itens que só o Matt tem e que entram na primeira versão, por decisão do dono:
 | `codebase-design` | `codebase-design` | Automática |
 | `improve-architecture` | `improve-codebase-architecture` | Manual |
 | `prototype` | `prototype`, com uma ideia de Emil `prototype` | Manual |
-| `handoff` | `handoff`, com uma ideia de `context-save` | Manual |
-| `retro` | `retro` | Manual |
+| `handoff` | `handoff`, com uma ideia de `context-save`. Fontes novas de 2026-12 no mapa de docs/specs/2026-12-07-fontes-novas-processo-design.md | Manual |
+| `retro` | `retro`. Fontes novas de 2026-12 no mapa de docs/specs/2026-12-07-fontes-novas-processo-design.md | Manual |
 
 "A base" são as 19 skills destas duas tabelas. A skill `performance` entrou na base em 2026-11-20, como a vigésima (`docs/specs/2026-11-20-performance-design.md`). A `security-audit` entrou depois das outras 18 e só aparece em `using-devorb` quando estiver pronta. `GLOSSARY.md` e `docs/adr/` são mantidos por `domain-modeling`.
 
