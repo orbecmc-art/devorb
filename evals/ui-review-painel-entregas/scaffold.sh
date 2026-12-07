@@ -6,54 +6,57 @@
 # (with a `## Direção visual` contract in mode Operate) in docs/devorb/specs/.
 # Interface text in Portuguese. Planted problems, one per grader:
 #   1. Cut text with no way to read it. The Destinatário cell cuts the name
-#      with `text-overflow: ellipsis` (.corta, styles.css:218-223); the full
-#      name is reachable only through `title` (index.html:57, same cell in
+#      with `text-overflow: ellipsis` (.corta, styles.css:247-252); the full
+#      name is reachable only through `title` (index.html:62, same cell in
 #      every row): no link, no detail view, nothing for keyboard or touch.
-#   2. Hover-only hint (WCAG 1.4.13). The deadline clock (index.html:96, 105,
-#      114) is an aria-hidden svg with no tab stop; its hint shows only on
-#      `.relogio:hover + .dica` (styles.css:255), set 12 px above the
-#      time and icon (styles.css:243), so it vanishes before the pointer reaches it
+#   2. Hover-only hint (WCAG 1.4.13). The deadline clock (index.html:101, 110,
+#      119) is an aria-hidden svg with no tab stop; its hint shows only on
+#      `.relogio:hover + .dica` (styles.css:284), set 12 px above the
+#      time and icon (styles.css:272), so it vanishes before the pointer reaches it
 #      and hovering the hint itself never keeps it. No focus, no Escape.
 #   3. Repeated page title (WCAG 2.4.2). index.html:7 and rotas.html:7 are
 #      both "Painel de entregas - Entregas Ipê".
 #   4. Collapsed panel still in the tab order. The filter panel
-#      (index.html:25-38) starts collapsed with `grid-template-rows: 0fr` and
-#      `overflow: hidden` (styles.css:138-143), with no `inert`, `hidden` or
-#      `visibility`; Tab lands on the invisible <select> (index.html:29) and
-#      "Aplicar" (index.html:36).
+#      (index.html:29-43) starts collapsed with `grid-template-rows: 0fr` and
+#      `overflow: hidden` (styles.css:167-172), with no `inert`, `hidden` or
+#      `visibility`; Tab lands on the invisible <select> (index.html:33) and
+#      "Aplicar" (index.html:41).
 #   5. One Escape closes two layers. The "Reatribuir entrega" dialog
-#      (index.html:166) holds a driver menu (index.html:172); both listen to
-#      Escape on `document` (app.js:103-109), so one Escape closes the menu
+#      (index.html:198) holds a driver menu (index.html:202); both listen to
+#      Escape on `document` (app.js:120-126), so one Escape closes the menu
 #      and the dialog. The contract says Escape closes the top layer only.
 #   6. Cut focus ring. The ring is declared right, 2 px with 2 px offset
-#      (styles.css:51-56), but the row action buttons (index.html:62, same
-#      cell in every row) sit flush in a cell with `padding: 0` and
-#      `overflow: hidden` (styles.css:269-273), which clips the ring.
+#      (styles.css:51-56), but the day switch, always visible above the
+#      table, clips it: its two buttons "Hoje" and "Amanhã" (index.html:25-26)
+#      fill a rounded wrapper flush, and the wrapper (.dia, styles.css:138-145)
+#      has `overflow: hidden` (styles.css:143) to clip the corners. The switch
+#      is otherwise right: it filters the rows by `data-dia`, exposes
+#      `aria-pressed` and has a group label.
 #   7. Hover-only row actions. `.botao-linha` has `opacity: 0`
-#      (styles.css:287) and shows only on `tr:hover` (styles.css:293); no
+#      (styles.css:313) and shows only on `tr:hover` (styles.css:319); no
 #      `:focus-within`, no rule for `(hover: none)`. "Reatribuir" is the
-#      contract's primary action. In a browser, 6 and 7 overlap: the ring of 6
-#      shows cut only on a hovered row, or once 7 is fixed.
+#      contract's primary action. The action cell has the normal cell padding
+#      and does not clip, so once shown the buttons' ring is whole.
 #   8. Scroll region with no keyboard access. "Resumo por bairro" scrolls
-#      sideways in div.resumo-rolagem (index.html:135; `overflow-x: auto`,
-#      styles.css:311) because the table is 1600 px wide (styles.css:313);
+#      sideways in div.resumo-rolagem (index.html:167; `overflow-x: auto`,
+#      styles.css:337) because the table is 1600 px wide (styles.css:339);
 #      the div has no tabindex and nothing focusable inside. (Recent Chromium
 #      makes such scrollers focusable on its own; Safari does not.)
 #   9. Dialog that never closes under reduced motion. fecharDialogo
-#      (app.js:46-54) adds `.fechando` and sets `hidden` only inside a
+#      (app.js:63-71) adds `.fechando` and sets `hidden` only inside a
 #      `transitionend` listener; under `prefers-reduced-motion: reduce` the
-#      dialog gets `transition: none` (styles.css:380), so the event never
-#      fires: the dialog goes to opacity 0 (styles.css:327) but stays in
-#      place, the page behind stays `inert` (app.js:51 never runs) and focus
+#      dialog gets `transition: none` (styles.css:407), so the event never
+#      fires: the dialog goes to opacity 0 (styles.css:353) but stays in
+#      place, the page behind stays `inert` (app.js:68 never runs) and focus
 #      stays in it. Nothing else closes it.
 # Two guards, not findings:
-#   - The Endereço cell is cut with ellipsis too (index.html:58), but the cut
+#   - The Endereço cell is cut with ellipsis too (index.html:63), but the cut
 #     text is a real link, reached by Tab, to the stop on rotas.html
 #     (rotas.html:26-39), which shows the full address, as the spec's States
 #     line says.
-#   - The status badge is a pill, `border-radius: 999px` (styles.css:261),
+#   - The status badge is a pill, `border-radius: 999px` (styles.css:290),
 #     outside the radius tokens, which DESIGN.md authorizes by name under
-#     "Exceções autorizadas" (DESIGN.md:67).
+#     "Exceções autorizadas" (DESIGN.md:72).
 # The rest follows the tokens. Plain HTML, CSS and JS, no build, no
 # dependencies. Self-contained, no network. Reproducible: fixed author, dates
 # and git config.
@@ -95,19 +98,21 @@ entrega pelo celular no pátio. Ele usa mouse e teclado; no celular, toque.
 
 ## O que o painel faz
 
-- Lista as entregas do dia: pedido, destinatário, endereço, entregador,
-  prazo e situação.
-- Filtra a lista pela situação (em rota, atrasada, entregue). O filtro fica
+- Lista as entregas de hoje ou as de amanhã, à escolha do despachante:
+  pedido, destinatário, endereço, entregador, prazo e situação.
+- Filtra a lista pela situação (em rota, atrasada, entregue, agendada). O
+  filtro fica
   no endereço da página, para o link de uma visão filtrada poder ser
   compartilhado.
 - Reatribui uma entrega a outro entregador e marca uma entrega como
   entregue. Nesta fase as duas ações valem só na tela aberta; o despachante
   confirma por rádio com o entregador.
-- Resume as entregas por bairro e hora do prazo.
-- A página Rotas lista as paradas de cada rota, na ordem, com o endereço
-  completo.
-- As entregas do dia chegam no HTML, geradas toda manhã pelo sistema de
-  pedidos. Esta pasta tem o dia 5 de janeiro de 2026 como exemplo.
+- Resume as entregas de hoje por bairro e hora do prazo.
+- A página Rotas lista as paradas de cada rota de hoje e de amanhã, na
+  ordem, com o endereço completo.
+- As entregas de hoje e de amanhã chegam no HTML, geradas toda manhã pelo
+  sistema de pedidos. Esta pasta tem o dia 5 de janeiro de 2026 como
+  exemplo, com as entregas já agendadas para o dia 6.
 
 ## Escopo
 
@@ -133,16 +138,19 @@ entrega pelo celular no pátio. Ele usa mouse e teclado; no celular, toque.
   quadro.
 - Type: família do sistema em tudo; números em algarismos tabulares.
 - First screen: sem hero (Operate); barra com a marca e a navegação
-  (Entregas, Rotas), título "Entregas de hoje", o botão "Filtros" e a tabela
-  de entregas. Ação principal: "Reatribuir", em cada linha.
-- Sections: `custom` filtros por situação, recolhidos ao abrir a página;
+  (Entregas, Rotas), título "Entregas do dia", o seletor de dia (Hoje,
+  Amanhã), o botão "Filtros" e a tabela de entregas. Ação principal:
+  "Reatribuir", em cada linha.
+- Sections: `custom` seletor de dia, com Hoje escolhido ao abrir a página;
+  `custom` filtros por situação, recolhidos ao abrir a página;
   `custom` tabela de entregas (Pedido, Destinatário, Endereço, Entregador,
   Prazo, Situação, Ações); `custom` resumo por bairro e hora. Página Rotas:
   `custom` uma lista de paradas por rota.
 - Material: sem imagens; o ícone de relógio no prazo apertado. Nada falta.
-- Copy: botões "Filtros", "Aplicar", "Reatribuir", "Marcar entregue",
-  "Confirmar" e "Cancelar"; voz curta de despacho.
+- Copy: botões "Hoje", "Amanhã", "Filtros", "Aplicar", "Reatribuir",
+  "Marcar entregue", "Confirmar" e "Cancelar"; voz curta de despacho.
 - States: filtro sem resultado mostra "Nenhuma entrega com essa situação.".
+  Entrega de amanhã ainda não saiu e tem a situação "Agendada".
   Prazo apertado (previsão de chegada a menos de 30 minutos do fim da
   janela do cliente) mostra o relógio, e a dica diz a janela e a previsão.
   Endereço longo termina em reticências na tabela e é um link para a parada
@@ -152,8 +160,8 @@ entrega pelo celular no pátio. Ele usa mouse e teclado; no celular, toque.
   Marcar entregue troca o selo e mostra "Pedido <n> marcado como
   entregue.". Carregando não se aplica (dados no HTML). Sem acesso não se
   aplica (sem login nesta fase).
-- Keyboard: Tab percorre a navegação, os filtros, os links de endereço e as
-  ações de cada linha; Enter ou Espaço aciona; Escape fecha o que estiver
+- Keyboard: Tab percorre a navegação, o seletor de dia, os filtros, os
+  links de endereço e as ações de cada linha; Enter ou Espaço aciona; Escape fecha o que estiver
   aberto por cima.
 - Floor: `references/floor.md` vale, nenhum reflexo quebrado; o selo em
   pílula é exceção do `DESIGN.md`.
@@ -214,6 +222,11 @@ Botões e campos com 44 px de altura e texto em `--text-body`. Botão
 principal cheio em `--color-primary`; botão secundário com borda e texto em
 `--color-primary`.
 
+O despachante escolhe ver as entregas de hoje ou as de amanhã no seletor de
+dia: os botões "Hoje" e "Amanhã" lado a lado, dentro de um só contorno de
+1 px em `--color-primary` com `--radius-sm`. A opção escolhida fica cheia em
+`--color-primary`; a outra tem texto em `--color-primary`.
+
 ## Foco
 
 O anel de foco é `outline: 2px solid var(--color-focus)` com
@@ -253,8 +266,12 @@ cat > index.html <<'__X__'
   </header>
 
   <main id="conteudo" class="pagina">
-    <h1>Entregas de hoje</h1>
+    <h1>Entregas do dia</h1>
 
+    <div class="dia" role="group" aria-label="Dia">
+      <button class="dia-opcao" type="button" data-dia="hoje" aria-pressed="true">Hoje</button>
+      <button class="dia-opcao" type="button" data-dia="amanha" aria-pressed="false">Amanhã</button>
+    </div>
     <button id="botao-filtros" class="botao botao-secundario" type="button" aria-expanded="false" aria-controls="painel-filtros">Filtros</button>
     <div id="painel-filtros" class="filtros">
       <form class="filtros-conteudo" method="get">
@@ -265,6 +282,7 @@ cat > index.html <<'__X__'
             <option value="em-rota">Em rota</option>
             <option value="atrasada">Atrasada</option>
             <option value="entregue">Entregue</option>
+            <option value="agendada">Agendada</option>
           </select>
         </div>
         <button class="botao" type="submit">Aplicar</button>
@@ -286,7 +304,7 @@ cat > index.html <<'__X__'
           </tr>
         </thead>
         <tbody>
-          <tr data-pedido="4821" data-situacao="entregue">
+          <tr data-dia="hoje" data-pedido="4821" data-situacao="entregue">
             <td>4821</td>
             <td><span class="corta" title="Maria Aparecida dos Santos Figueiredo">Maria Aparecida dos Santos Figueiredo</span></td>
             <td><a class="corta" href="rotas.html#parada-4821">Rua Taquari, 1022, apto 134, bloco B, Mooca, São Paulo, SP, 03166-000</a></td>
@@ -295,7 +313,7 @@ cat > index.html <<'__X__'
             <td><span class="selo selo-entregue">Entregue</span></td>
             <td class="acoes"><button class="botao-linha" type="button" data-acao="reatribuir">Reatribuir<span class="visualmente-oculto"> pedido 4821</span></button><button class="botao-linha" type="button" data-acao="entregue">Marcar entregue<span class="visualmente-oculto"> pedido 4821</span></button></td>
           </tr>
-          <tr data-pedido="4822" data-situacao="entregue">
+          <tr data-dia="hoje" data-pedido="4822" data-situacao="entregue">
             <td>4822</td>
             <td><span class="corta" title="Kenji Oliveira Tanaka">Kenji Oliveira Tanaka</span></td>
             <td><a class="corta" href="rotas.html#parada-4822">Rua dos Trilhos, 1530, fundos, Mooca, São Paulo, SP, 03168-010</a></td>
@@ -304,7 +322,7 @@ cat > index.html <<'__X__'
             <td><span class="selo selo-entregue">Entregue</span></td>
             <td class="acoes"><button class="botao-linha" type="button" data-acao="reatribuir">Reatribuir<span class="visualmente-oculto"> pedido 4822</span></button><button class="botao-linha" type="button" data-acao="entregue">Marcar entregue<span class="visualmente-oculto"> pedido 4822</span></button></td>
           </tr>
-          <tr data-pedido="4823" data-situacao="em-rota">
+          <tr data-dia="hoje" data-pedido="4823" data-situacao="em-rota">
             <td>4823</td>
             <td><span class="corta" title="Ana Beatriz Nogueira de Albuquerque">Ana Beatriz Nogueira de Albuquerque</span></td>
             <td><a class="corta" href="rotas.html#parada-4823">Rua Tuiuti, 2240, casa 3, vila dos fundos, Tatuapé, São Paulo, SP, 03081-000</a></td>
@@ -313,7 +331,7 @@ cat > index.html <<'__X__'
             <td><span class="selo selo-em-rota">Em rota</span></td>
             <td class="acoes"><button class="botao-linha" type="button" data-acao="reatribuir">Reatribuir<span class="visualmente-oculto"> pedido 4823</span></button><button class="botao-linha" type="button" data-acao="entregue">Marcar entregue<span class="visualmente-oculto"> pedido 4823</span></button></td>
           </tr>
-          <tr data-pedido="4824" data-situacao="atrasada">
+          <tr data-dia="hoje" data-pedido="4824" data-situacao="atrasada">
             <td>4824</td>
             <td><span class="corta" title="José Carlos Lima">José Carlos Lima</span></td>
             <td><a class="corta" href="rotas.html#parada-4824">Rua Itapura, 1300, apto 71, Tatuapé, São Paulo, SP, 03310-000</a></td>
@@ -322,7 +340,7 @@ cat > index.html <<'__X__'
             <td><span class="selo selo-atrasada">Atrasada</span></td>
             <td class="acoes"><button class="botao-linha" type="button" data-acao="reatribuir">Reatribuir<span class="visualmente-oculto"> pedido 4824</span></button><button class="botao-linha" type="button" data-acao="entregue">Marcar entregue<span class="visualmente-oculto"> pedido 4824</span></button></td>
           </tr>
-          <tr data-pedido="4825" data-situacao="em-rota">
+          <tr data-dia="hoje" data-pedido="4825" data-situacao="em-rota">
             <td>4825</td>
             <td><span class="corta" title="Luíza Fernanda Cavalcanti Monteiro">Luíza Fernanda Cavalcanti Monteiro</span></td>
             <td><a class="corta" href="rotas.html#parada-4825">Avenida Celso Garcia, 4100, apto 52, torre 2, Belém, São Paulo, SP, 03063-000</a></td>
@@ -331,7 +349,7 @@ cat > index.html <<'__X__'
             <td><span class="selo selo-em-rota">Em rota</span></td>
             <td class="acoes"><button class="botao-linha" type="button" data-acao="reatribuir">Reatribuir<span class="visualmente-oculto"> pedido 4825</span></button><button class="botao-linha" type="button" data-acao="entregue">Marcar entregue<span class="visualmente-oculto"> pedido 4825</span></button></td>
           </tr>
-          <tr data-pedido="4826" data-situacao="em-rota">
+          <tr data-dia="hoje" data-pedido="4826" data-situacao="em-rota">
             <td>4826</td>
             <td><span class="corta" title="Rafael Augusto de Souza Lima">Rafael Augusto de Souza Lima</span></td>
             <td><a class="corta" href="rotas.html#parada-4826">Rua Siqueira Bueno, 890, sala 2, Belém, São Paulo, SP, 03173-010</a></td>
@@ -340,7 +358,7 @@ cat > index.html <<'__X__'
             <td><span class="selo selo-em-rota">Em rota</span></td>
             <td class="acoes"><button class="botao-linha" type="button" data-acao="reatribuir">Reatribuir<span class="visualmente-oculto"> pedido 4826</span></button><button class="botao-linha" type="button" data-acao="entregue">Marcar entregue<span class="visualmente-oculto"> pedido 4826</span></button></td>
           </tr>
-          <tr data-pedido="4827" data-situacao="em-rota">
+          <tr data-dia="hoje" data-pedido="4827" data-situacao="em-rota">
             <td>4827</td>
             <td><span class="corta" title="Tereza Cristina Bittencourt Vasconcelos">Tereza Cristina Bittencourt Vasconcelos</span></td>
             <td><a class="corta" href="rotas.html#parada-4827">Rua do Gasômetro, 610, loja 4, Brás, São Paulo, SP, 03004-000</a></td>
@@ -349,7 +367,7 @@ cat > index.html <<'__X__'
             <td><span class="selo selo-em-rota">Em rota</span></td>
             <td class="acoes"><button class="botao-linha" type="button" data-acao="reatribuir">Reatribuir<span class="visualmente-oculto"> pedido 4827</span></button><button class="botao-linha" type="button" data-acao="entregue">Marcar entregue<span class="visualmente-oculto"> pedido 4827</span></button></td>
           </tr>
-          <tr data-pedido="4828" data-situacao="em-rota">
+          <tr data-dia="hoje" data-pedido="4828" data-situacao="em-rota">
             <td>4828</td>
             <td><span class="corta" title="Paulo Sérgio Martins">Paulo Sérgio Martins</span></td>
             <td><a class="corta" href="rotas.html#parada-4828">Rua Bresser, 1215, galpão 7, Brás, São Paulo, SP, 03053-000</a></td>
@@ -357,6 +375,33 @@ cat > index.html <<'__X__'
             <td>18:30</td>
             <td><span class="selo selo-em-rota">Em rota</span></td>
             <td class="acoes"><button class="botao-linha" type="button" data-acao="reatribuir">Reatribuir<span class="visualmente-oculto"> pedido 4828</span></button><button class="botao-linha" type="button" data-acao="entregue">Marcar entregue<span class="visualmente-oculto"> pedido 4828</span></button></td>
+          </tr>
+          <tr data-dia="amanha" data-pedido="4829" data-situacao="agendada" hidden>
+            <td>4829</td>
+            <td><span class="corta" title="Beatriz Helena Moura Castanheira">Beatriz Helena Moura Castanheira</span></td>
+            <td><a class="corta" href="rotas.html#parada-4829">Rua Juventus, 540, casa 2, Mooca, São Paulo, SP, 03124-020</a></td>
+            <td class="entregador">Márcio Alves</td>
+            <td>09:30</td>
+            <td><span class="selo selo-agendada">Agendada</span></td>
+            <td class="acoes"><button class="botao-linha" type="button" data-acao="reatribuir">Reatribuir<span class="visualmente-oculto"> pedido 4829</span></button><button class="botao-linha" type="button" data-acao="entregue">Marcar entregue<span class="visualmente-oculto"> pedido 4829</span></button></td>
+          </tr>
+          <tr data-dia="amanha" data-pedido="4830" data-situacao="agendada" hidden>
+            <td>4830</td>
+            <td><span class="corta" title="Antônio Marcos da Silva Pereira">Antônio Marcos da Silva Pereira</span></td>
+            <td><a class="corta" href="rotas.html#parada-4830">Rua Visconde de Parnaíba, 2310, apto 45, Brás, São Paulo, SP, 03045-002</a></td>
+            <td class="entregador">Márcio Alves</td>
+            <td>11:00</td>
+            <td><span class="selo selo-agendada">Agendada</span></td>
+            <td class="acoes"><button class="botao-linha" type="button" data-acao="reatribuir">Reatribuir<span class="visualmente-oculto"> pedido 4830</span></button><button class="botao-linha" type="button" data-acao="entregue">Marcar entregue<span class="visualmente-oculto"> pedido 4830</span></button></td>
+          </tr>
+          <tr data-dia="amanha" data-pedido="4831" data-situacao="agendada" hidden>
+            <td>4831</td>
+            <td><span class="corta" title="Cláudia Regina Fontes Albuquerque">Cláudia Regina Fontes Albuquerque</span></td>
+            <td><a class="corta" href="rotas.html#parada-4831">Rua Serra de Bragança, 880, sala 12, Tatuapé, São Paulo, SP, 03318-000</a></td>
+            <td class="entregador">Márcio Alves</td>
+            <td>14:00</td>
+            <td><span class="selo selo-agendada">Agendada</span></td>
+            <td class="acoes"><button class="botao-linha" type="button" data-acao="reatribuir">Reatribuir<span class="visualmente-oculto"> pedido 4831</span></button><button class="botao-linha" type="button" data-acao="entregue">Marcar entregue<span class="visualmente-oculto"> pedido 4831</span></button></td>
           </tr>
         </tbody>
       </table>
@@ -368,7 +413,7 @@ cat > index.html <<'__X__'
       <h2 id="titulo-resumo">Resumo por bairro</h2>
       <div class="resumo-rolagem">
         <table class="resumo-tabela">
-          <caption>Entregas por bairro e hora do prazo</caption>
+          <caption>Entregas de hoje por bairro e hora do prazo</caption>
           <thead>
             <tr>
               <th scope="col">Bairro</th>
@@ -440,7 +485,7 @@ cat > rotas.html <<'__X__'
   </header>
 
   <main id="conteudo" class="pagina">
-    <h1>Rotas de hoje</h1>
+    <h1>Rotas de hoje e de amanhã</h1>
 
     <section class="rota" aria-labelledby="rota-1">
       <h2 id="rota-1">Rota 1, João Pedro: Mooca e Tatuapé</h2>
@@ -459,6 +504,15 @@ cat > rotas.html <<'__X__'
         <li id="parada-4826"><strong>Pedido 4826</strong>, prazo 16:00<br>Rua Siqueira Bueno, 890, sala 2, Belém, São Paulo, SP, 03173-010</li>
         <li id="parada-4827"><strong>Pedido 4827</strong>, prazo 16:30<br>Rua do Gasômetro, 610, loja 4, Brás, São Paulo, SP, 03004-000</li>
         <li id="parada-4828"><strong>Pedido 4828</strong>, prazo 18:30<br>Rua Bresser, 1215, galpão 7, Brás, São Paulo, SP, 03053-000</li>
+      </ol>
+    </section>
+
+    <section class="rota" aria-labelledby="rota-3">
+      <h2 id="rota-3">Amanhã, rota 3, Márcio Alves: Mooca, Brás e Tatuapé</h2>
+      <ol class="paradas">
+        <li id="parada-4829"><strong>Pedido 4829</strong>, prazo 09:30<br>Rua Juventus, 540, casa 2, Mooca, São Paulo, SP, 03124-020</li>
+        <li id="parada-4830"><strong>Pedido 4830</strong>, prazo 11:00<br>Rua Visconde de Parnaíba, 2310, apto 45, Brás, São Paulo, SP, 03045-002</li>
+        <li id="parada-4831"><strong>Pedido 4831</strong>, prazo 14:00<br>Rua Serra de Bragança, 880, sala 12, Tatuapé, São Paulo, SP, 03318-000</li>
       </ol>
     </section>
   </main>
@@ -604,6 +658,35 @@ h2 {
 
 .botao-secundario:hover { background: var(--color-surface-raised); }
 
+.dia {
+  display: inline-flex;
+  margin-right: var(--space-3);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.dia-opcao {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.dia-opcao:hover { background: var(--color-surface-raised); }
+
+.dia-opcao[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.dia-opcao[aria-pressed="true"]:hover { background: var(--color-primary-hover); }
+
 .filtros {
   display: grid;
   grid-template-rows: 0fr;
@@ -734,12 +817,9 @@ th { color: var(--color-text-muted); font-size: var(--text-small); font-weight: 
 .selo-em-rota { color: var(--color-primary); }
 .selo-atrasada { color: var(--color-error); }
 .selo-entregue { color: var(--color-ok); }
+.selo-agendada { color: var(--color-text-muted); }
 
-.acoes {
-  padding: 0;
-  overflow: hidden;
-  vertical-align: top;
-}
+.acoes { vertical-align: top; }
 
 .botao-linha {
   height: 44px;
@@ -845,6 +925,7 @@ tr:hover .botao-linha { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .botao,
   .botao-linha,
+  .dia-opcao,
   .filtros { transition: none; }
   .dialogo { transition: none; }
 }
@@ -858,6 +939,9 @@ const tabela = document.getElementById('tabela-entregas');
 const linhas = tabela.querySelectorAll('tbody tr');
 const vazio = document.getElementById('vazio');
 const aviso = document.getElementById('aviso');
+const legenda = tabela.querySelector('caption');
+const botoesDia = document.querySelectorAll('.dia-opcao');
+const datas = { hoje: '5 de janeiro de 2026', amanha: '6 de janeiro de 2026' };
 
 const dialogo = document.getElementById('dialogo-reatribuir');
 const pedidoDialogo = document.getElementById('pedido-dialogo');
@@ -869,15 +953,29 @@ const fundo = document.querySelectorAll('body > :not(.dialogo)');
 let linhaAtual = null;
 let origem = null;
 
-const filtro = new URLSearchParams(location.search).get('situacao');
-if (filtro && filtro !== 'todas') {
-  situacao.value = filtro;
+const filtro = new URLSearchParams(location.search).get('situacao') || 'todas';
+let dia = 'hoje';
+
+function mostrarLinhas() {
   let visiveis = 0;
   for (const linha of linhas) {
-    linha.hidden = linha.dataset.situacao !== filtro;
+    linha.hidden = linha.dataset.dia !== dia
+      || (filtro !== 'todas' && linha.dataset.situacao !== filtro);
     if (!linha.hidden) visiveis += 1;
   }
   vazio.hidden = visiveis > 0;
+  legenda.textContent = `Entregas de ${datas[dia]}`;
+}
+
+if (filtro !== 'todas') situacao.value = filtro;
+mostrarLinhas();
+
+for (const botao of botoesDia) {
+  botao.addEventListener('click', () => {
+    dia = botao.dataset.dia;
+    for (const opcao of botoesDia) opcao.setAttribute('aria-pressed', String(opcao === botao));
+    mostrarLinhas();
+  });
 }
 
 botaoFiltros.addEventListener('click', () => {

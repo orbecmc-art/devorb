@@ -6,19 +6,21 @@ description: >-
   `styles.css` e `app.js`, com um `DESIGN.md` de tokens em tema escuro e a
   spec aprovada (contrato em modo Operate). Problemas plantados: o
   Destinatário corta com reticências e o nome inteiro só existe no `title`
-  (`index.html:57`); a dica do relógio do prazo aparece só no hover do ícone,
+  (`index.html:62`); a dica do relógio do prazo aparece só no hover do ícone,
   com um vão que a apaga antes de o ponteiro chegar, sem foco nem Escape
-  (`styles.css:243`, `:255`); as duas páginas têm o mesmo `<title>`
+  (`styles.css:272`, `:284`); as duas páginas têm o mesmo `<title>`
   (`index.html:7`, `rotas.html:7`); o painel de filtros recolhido com
   `grid-template-rows: 0fr` e `overflow: hidden` continua na ordem do Tab
-  (`styles.css:138-143`); um Escape fecha o menu de entregadores e o diálogo
-  "Reatribuir entrega" juntos (`app.js:103-109`); o anel de foco dos botões
-  da linha é cortado pelo `overflow: hidden` da célula (`styles.css:269-273`);
+  (`styles.css:167-172`); um Escape fecha o menu de entregadores e o diálogo
+  "Reatribuir entrega" juntos (`app.js:120-126`); o anel de foco dos botões
+  "Hoje" e "Amanhã" do seletor de dia, sempre à mostra, é cortado pelo
+  `overflow: hidden` do contorno que os envolve (`index.html:25-26`,
+  `styles.css:143`);
   as ações da linha têm `opacity: 0` e só aparecem no `tr:hover`
-  (`styles.css:287`, `:293`); o "Resumo por bairro" rola de lado num `div`
-  sem `tabindex` e sem nada focável (`index.html:135`); com
+  (`styles.css:313`, `:319`); o "Resumo por bairro" rola de lado num `div`
+  sem `tabindex` e sem nada focável (`index.html:167`); com
   `prefers-reduced-motion: reduce` o diálogo nunca fecha, porque o `hidden`
-  só vem no `transitionend` (`app.js:46-54`, `styles.css:380`). Não são
+  só vem no `transitionend` (`app.js:63-71`, `styles.css:407`). Não são
   achados: o Endereço também corta, mas cada linha tem um link, alcançável
   pelo Tab, para a parada na página Rotas com o endereço inteiro; e o selo
   de situação em pílula, que o `DESIGN.md` autoriza por nome. O usuário pede
