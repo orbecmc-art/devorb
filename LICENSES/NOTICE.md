@@ -1,9 +1,9 @@
 # Notices
 
 License texts for third-party material adapted in DevOrb are in this folder:
-`superpowers-MIT.txt`, `mattpocock-skills-MIT.txt` and
-`anthropic-webapp-testing-Apache-2.0.txt`. Sources marked `textReuse: false`
-in `fusion/sources.json` contribute ideas only, rewritten in DevOrb's own
+`superpowers-MIT.txt`, `mattpocock-skills-MIT.txt`,
+`anthropic-webapp-testing-Apache-2.0.txt` and `unslop-CC-BY-4.0.txt`. Sources
+marked `textReuse: false` in `fusion/sources.json` contribute ideas only, rewritten in DevOrb's own
 words, and are credited in `fusion/ledger/`.
 
 ## `skills/finishing/references/pr-body.md`

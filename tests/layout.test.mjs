@@ -92,7 +92,7 @@ test('ecc and gstack only lend ideas, because parts of them derive from third pa
 test('only permissive sources with a license file may lend text', () => {
   for (const s of sources.sources) {
     if (s.textReuse === false) continue;
-    assert.match(s.license, /^(MIT|Apache-2\.0)$/, s.name);
+    assert.match(s.license, /^(MIT|Apache-2\.0|CC-BY-4\.0)$/, s.name);
     assert.ok(s.licenseFile && exists(s.licenseFile), `${s.name}: license file`);
   }
 });
@@ -120,11 +120,11 @@ test('mobile sources only lend ideas', () => {
   }
 });
 
-test('registry has the 20 base skills and the 5 design skills of the spec', () => {
+test('registry has the 20 base skills and the 6 design skills of the spec', () => {
   const design = Object.keys(registry).filter((name) => registry[name].sector === 'design');
   const base = Object.keys(registry).filter((name) => !registry[name].sector);
   assert.equal(base.length, 20);
-  assert.deepEqual(design.sort(), ['design-system', 'diagram', 'motion', 'ui-review', 'visual-direction']);
+  assert.deepEqual(design.sort(), ['design-system', 'diagram', 'motion', 'ui-review', 'unslop', 'visual-direction']);
   for (const name of design) {
     assert.equal(registry[name].ceilingTokens, 2500, name);
     assert.equal(registry[name].invocation, 'auto', name);
@@ -134,6 +134,23 @@ test('registry has the 20 base skills and the 5 design skills of the spec', () =
   assert.equal(registry['browser-testing'].invocation, 'auto');
   assert.equal(registry['browser-testing'].level, 'light');
   assert.equal(registry['browser-testing'].ceilingTokens, 2500);
+});
+
+test('unslop lends text under CC BY 4.0 and tracks only its markdown', () => {
+  const s = sources.sources.find((x) => x.name === 'unslop');
+  assert.equal(s?.license, 'CC-BY-4.0');
+  assert.equal(s.licenseFile, 'LICENSES/unslop-CC-BY-4.0.txt');
+  assert.equal(s.textReuse, undefined);
+  assert.equal(s.lastAbsorbed, '8091f22aaf303843caf45528541f746b4767e3de');
+  assert.deepEqual(s.paths, [
+    'skills/unslop/SKILL.md',
+    'skills/unslop/references/signs.md',
+    'skills/unslop/references/tokens.md',
+    'skills/unslop/references/visuals.md',
+    'skills/unslop/references/effects.md',
+    'skills/unslop/references/refs.md',
+  ]);
+  assert.equal(registry.unslop.level, 'light');
 });
 
 test('package.json sets the Node floor for the test glob', () => {
