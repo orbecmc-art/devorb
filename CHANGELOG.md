@@ -8,6 +8,8 @@
 - As outras dezessete ideias ficaram de fora: a skill de hoje já acha o que os casos plantaram, ou a ideia ficou sem cenário. Hash de senha rápido e sem sal continua nota de endurecimento, por decisão do dono. Os candidatos deixados ao dono estão em `fusion/ledger/security-audit.md`.
 - Rodou: nove chamadas da `compare.mjs`, US$ 31,52 com o juiz. `security-audit-texto-dirigido` ficou verde com a regra nova (100% nos dois braços) e `security-audit-pedidos` não regrediu.
 - Lacuna conhecida: `security-audit-loja-cupom` ainda não é portão estável. Na última chamada o braço DevOrb ficou em 50% e a `compare.mjs` imprimiu `accepted: false`. O grader 5 foi afrouxado depois disso (`75c8a88`) e nenhuma chamada paga rodou desde então.
+- Fontes: `gstack` e `motion-ai-kit` voltam a ser acompanhadas sem aviso de caminho sumido. Quatro caminhos tinham sido renomeados na origem: `verify/SKILL.md.tmpl` virou `build-check/SKILL.md.tmpl` no `gstack`, e os três de `plugins/motion/skills/motion/best-practices/` foram para `skills/animate/` no `motion-ai-kit`. `fusion/sources.json` passou a seguir os nomes novos, por decisão do dono. Os pinos ficam parados: nada foi absorvido, e a diferença de conteúdo fica para o ciclo mensal. Fecha a pendência da 1.18.1.
+- `tools/source-diff.mjs`: cada fonte ganha `movedPaths`, que diz para onde foi o caminho que sumiu (caminho antigo, caminho novo na ponta e commit da origem que renomeou). `missingPaths` não muda. Se a busca falhar, a fonte não cai e o erro aparece em `movedPathsError`. Oito testes novos. A skill `evolving` ainda não usa o campo.
 
 ## 1.19.0
 
