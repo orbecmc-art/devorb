@@ -70,6 +70,8 @@ Regras próprias só saem com decisão explícita do dono.
 
   O plano previa um terceiro corte, "even a small feature" para "even small", e a linha da rota com ", listed". O corte não entrou: `tests/bootstrap.test.mjs:106` fixa a frase "New work, even a small feature, enters through", posta pelo commit `3c6be1b` para o caso `flow-small-feature`. Os bytes saíram da linha nova, que perdeu ", listed". `SKILL.md` foi de 3.494 para 3.499 bytes. Os 17 casos existentes da skill não foram rodados de novo (decisão do dono, 2026-11-20): o risco de regressão desses cortes fica sem medição. Depois, a pedido do dono (2026-11-20), a suíte rodou: 17 de 17 casos em 100% em `devorb@6d16011`, só braço `devorb`, 2 rodadas, US$ 9,10 (`fusion/results/2026-11-20-using-devorb.md`).
 
+- **2026-12-07, skill `unslop`.** Rota nova na tabela: `Existing screen looks AI-made`, levando a `devorb:unslop`. Para caber em 3.500 bytes, saiu dos sinais de alerta a linha `"This doesn't need a formal skill"`. Ao contrário das edições anteriores, esta tira uma linha. A comparação de 18 casos de 2026-12-07 (os 17 anteriores mais `using-devorb-auto-unslop`) ficou em 100% em todos, sem regressão (`fusion/results/2026-12-07-using-devorb.md`). Se a linha volta é decisão do dono.
+
 ## Resultados (2026-11-11, Task 6)
 
 Opus 5.5, 3 rodadas por caso, `--ablation none`, com o braço `none`. Relatórios em `fusion/results/2026-11-11-using-devorb*.md`.

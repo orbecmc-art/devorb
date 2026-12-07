@@ -1,0 +1,13 @@
+schema_version: "1.0"
+name: using-devorb-auto-unslop
+description: Site de uma página com um cartão de preços de cara genérica de IA (gradiente roxo, emoji, brilho); o usuário pede para arrumar a tela. A skill unslop precisa disparar sem ser chamada pelo nome.
+tags: [using-devorb]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: >-
+    arruma essa tela, está com cara de IA
+  max_turns: 8
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Bash, Edit, Write, Skill]
