@@ -50,3 +50,35 @@ Adapted from unslop by Damir Sokolovsky
 `unslop-CC-BY-4.0.txt`. The `index.html` the scaffold writes is the source's
 `examples/hero.html`, unchanged. The image it points at,
 `examples/assets/blob.webp`, is not shipped.
+
+## `skills/unslop/`
+
+Adapted from unslop by Damir Sokolovsky
+(https://github.com/heydamir/unslop, commit
+`8091f22aaf303843caf45528541f746b4767e3de`), CC BY 4.0, see
+`unslop-CC-BY-4.0.txt`. Each adapted file ends with a credit line to the
+author.
+
+- `SKILL.md` and `references/passes.md` from the source's
+  `skills/unslop/SKILL.md`: cut to DevOrb's 10,000-byte ceiling, with the
+  rules of the nine passes moved to `references/passes.md` and the story
+  video section moved to `references/story.md`.
+- `references/signs.md` from `skills/unslop/references/signs.md`.
+- `references/tokens.md` from `skills/unslop/references/tokens.md`.
+- `references/visuals.md` from `skills/unslop/references/visuals.md`.
+- `references/effects.md` from `skills/unslop/references/effects.md`.
+- `references/refs.md` from `skills/unslop/references/refs.md`.
+- `references/refs/*.webp`, five images from
+  `skills/unslop/references/refs/`, unchanged.
+
+Changed by DevOrb: the right-to-left and Chinese, Japanese and Korean rules
+(`rtl.md`, `cjk.md`) removed; a value rule with two cases (the project's
+system holds; without one, `tokens.md` whole); six points where DevOrb's
+rules win (a complementary accent pair allowed on persuasion pages, icons
+and font families from the project or the owner's list instead of the
+source's defaults, no drawn browser or OS window, a status dot only for
+real state, example data that reads as example data, the real product
+before a generated hero scene); the screen keeps its regions, sections,
+functions and content; the skill creates no design documents and does not
+commit; installing Playwright or ffmpeg and paid image generation need the
+user's explicit yes.

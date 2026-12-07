@@ -153,6 +153,14 @@ test('unslop lends text under CC BY 4.0 and tracks only its markdown', () => {
   assert.equal(registry.unslop.level, 'light');
 });
 
+test('every adapted unslop file keeps the credit to its author', () => {
+  const text = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+  for (const f of ['SKILL.md', ...['passes', 'signs', 'tokens', 'visuals', 'effects', 'refs', 'story'].map((n) => `references/${n}.md`)]) {
+    assert.match(text(`skills/unslop/${f}`), /unslop by Damir Sokolovsky \(https:\/\/github\.com\/heydamir\/unslop, commit 8091f22, CC BY 4\.0\)/, f);
+  }
+  assert.match(text('LICENSES/NOTICE.md'), /## `skills\/unslop\/`/);
+});
+
 test('package.json sets the Node floor for the test glob', () => {
   assert.deepEqual(pkg.engines, { node: '>=22' });
 });
